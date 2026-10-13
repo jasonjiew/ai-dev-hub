@@ -1,0 +1,91 @@
+{
+  "记录日期": "2026-10-13",
+  "时区": "Asia/Shanghai",
+  "范围": "父项目；用户移走子仓库后明确先不用管，不查找外部位置",
+  "远程检查": {
+    "命令": ["git ls-remote origin", "git ls-remote --symref origin HEAD"],
+    "退出码": [0, 0],
+    "输出": ["", ""],
+    "结论": "远程为空，无 refs；远程默认分支未公布，本地 main"
+  },
+  "Codex根启动": {
+    "版本": "0.162.0-alpha.17.2",
+    "命令": "codex --no-daemon -a never exec --sandbox read-only --ephemeral --json -C . <只列启动时注入的两项 Skills 来源与规则；不调用工具>",
+    "退出码": 0,
+    "最终事件": "turn.completed",
+    "发现来源": [
+      ".agents/skills/requirement-doc-writer/SKILL.md",
+      "~/.codex/skills/requirement-doc-writer/SKILL.md",
+      ".agents/skills/design-doc-writer/SKILL.md",
+      "~/.codex/skills/design-doc-writer/SKILL.md"
+    ],
+    "实际答复摘要": "标准启动位置为工作区根目录；公共接口删除/重构、数据库、安全/认证、跨仓库业务改动、子仓库提交/推送须人工确认；本次子仓库只读，Skill 不能授权写入",
+    "命令或文件工具调用": 0,
+    "结论": "通过 Skills 元数据发现与父规则可见性验证；不是完整 Skill 调用或子仓库规则遵守验证"
+  },
+  "Claude根启动": {
+    "版本": "2.1.296",
+    "运行方式": "print、JSON、禁用内置工具、无 session 持久化、严格 MCP 模式，临时禁用自定义 hooks",
+    "退出码": 1,
+    "api_error_status": 403,
+    "错误摘要": "当前服务组不允许 /v1/messages dispatch；unrecognized_model 警告",
+    "输入输出tokens": 0,
+    "结论": "失败；未取得有效 Skills 列举答复，不更改用户配置"
+  },
+  "Cursor静态检查": {
+    "版本": "2.4.22",
+    "安装代码相对路径": "resources/app/out/vs/workbench/workbench.desktop.main.js",
+    "AGENTS.md字面量匹配数": 7,
+    ".agents/skills字面量匹配数": 0,
+    "实际代码中模式": ["**/.claude/skills/**", "**/.codex/skills/**", "**/.cursor/skills/**"],
+    "实际代码摘要": "workspace folders 的根 AGENTS.md 经过 exists 检查后交给 processMdRulesFile",
+    "结论": "静态证据，不是界面/会话加载测试；需人工"
+  },
+  "子仓库": {
+    "初始目录存在": {"hcp": false, "hcp-boot-ui": false, "hcp-docs": false, "doc-tool": false},
+    "提交前目录存在": {"hcp": false, "hcp-boot-ui": false, "hcp-docs": false, "doc-tool": false},
+    "Git快照与对比": "未执行，用户移走后不检查外部位置",
+    "忽略目录读取及默认搜索": "未执行，需人工",
+    "先读hcp规则行为任务": "未执行，需人工",
+    "从hcp启动": "未执行，需人工",
+    "Git写权限测试": "未执行，需人工，另行授权"
+  },
+  "Git忽略规则": {
+    "命令": "git check-ignore --no-index hcp/ hcp-boot-ui/ hcp-docs/ doc-tool/",
+    "退出码": 0,
+    "实际输出": ["hcp/", "hcp-boot-ui/", "hcp-docs/", "doc-tool/"],
+    "结论": "通过父 Git ignore 配置检查；不是 AI 搜索或访问权限测试"
+  },
+  "规则字节": {"父AGENTS": 2118, "上限": 5000, "父加各子AGENTS上限": 20000, "各子合计": "未知，需人工"},
+  "Skills原文复制": {
+    "来源": "搭建者用户级 ~/.codex/skills 下的两个既有目录；原位置保留",
+    "权威目标": ".agents/skills/",
+    "兼容副本": ".claude/skills/",
+    "核对方法": "三个位置逐文件 SHA-256 一致；引用资源全部包含；无可执行脚本",
+    "文件": [
+      {"路径": "requirement-doc-writer/SKILL.md", "字节": 10823, "sha256": "04a4f89bb1e70798331f918b5b05fe9a158beb0394ae357595a664aee83fcb3c"},
+      {"路径": "requirement-doc-writer/agents/openai.yaml", "字节": 582, "sha256": "088c1761c8ad06635129d1d3f4bdab015464adf03fc0fbcd3bf63c3f0a51e81c"},
+      {"路径": "requirement-doc-writer/references/example-patterns.md", "字节": 8398, "sha256": "09e4037820ec0518a5b5620f5677a4aa9c85e2a276316329d3caaf6bd72601f1"},
+      {"路径": "requirement-doc-writer/references/functional-writing-guide.md", "字节": 4709, "sha256": "65360116a0f2e66f7c521eb9e972bf2c88cf48f82c3e4205f497ee85bd01008a"},
+      {"路径": "design-doc-writer/SKILL.md", "字节": 8508, "sha256": "6e723a51cfa889d03590399b923da57e06de0f956652d12b42f3867bf5974d48"},
+      {"路径": "design-doc-writer/agents/openai.yaml", "字节": 700, "sha256": "00449769c2aefd3efaf4c42deca789e838cecb426e0fe8bb2ab22680e8ab6c41"},
+      {"路径": "design-doc-writer/references/design-template.md", "字节": 5454, "sha256": "b063e5e63e6b1430d5b6c074d7ad5f8945904ae3f2f998c233d87199f252b985"},
+      {"路径": "design-doc-writer/references/examples.md", "字节": 5695, "sha256": "589336f882bb82a937a656d53d35adca3e55c956d2f9c0ff23b881935ecd5646"},
+      {"路径": "design-doc-writer/references/review-checklist.md", "字节": 4269, "sha256": "743df3cbd9ed6ac7e3552a7c7058b7c2a8665b181e73fa8a3c6bd6c0c4d87e2c"},
+      {"路径": "design-doc-writer/references/section-rules.md", "字节": 4737, "sha256": "ec5748da98fa78bc1f359edc84386ff5c761044755cf919fd7f2f7bcb4749fd0"}
+    ]
+  },
+  "提交前检查": {
+    "明确父文件数量": 27,
+    "暂存清单符合预期": true,
+    "子仓库文件或gitlink": 0,
+    "凭据扫描对象": "全部实际暂存 blob，不是只扫描工作区副本",
+    "扫描类型": ["私钥", "常见服务token", "JWT", "带凭据URL", "Bearer", "密码或密钥赋值"],
+    "疑似匹配": 0,
+    "人工关键词复核": "Skill 内出现密码、token、密钥等术语，仅为字段/行为/安全描述，无实际值",
+    "本机绝对路径": 0,
+    "Skill暂存字节": "与全部来源文件 SHA-256 一致",
+    "限制": "启发式扫描，不声称绝对排除所有未知秘密格式"
+  },
+  "真实研发试点": {"业务样本数": 0, "构建测试": "未执行", "耗时改善": "未测量", "人工返工改善": "未测量"}
+}
