@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "facts_path": "D:\\ai_flow_space\\evidence\\tasks\\2026-10-14-ventilator-bind\\incident-facts.json",
+  "facts_sha256": "55701c90cd0cdd17aed40bc28aa6c97becfb3f15bb7b2157c7fd07493bc7b461",
+  "task_id": "2026-10-14-ventilator-bind",
+  "facts_consistency": "passed",
+  "errors": [],
+  "routing": {
+    "scenario": "bug",
+    "security_level": "L1",
+    "report_mode": "draft"
+  },
+  "delivery": {
+    "implementation": {
+      "status": "done",
+      "source_ids": [
+        "E-investigation"
+      ],
+      "reason": "历史已实现，未重新执行"
+    },
+    "static_checks": {
+      "status": "passed",
+      "check_ids": [
+        "C-static"
+      ],
+      "reason": "原会话静态自查"
+    },
+    "runtime_checks": {
+      "status": "not-run",
+      "check_ids": [
+        "C-runtime"
+      ],
+      "reason": "历史与本次均未执行子仓库测试"
+    },
+    "deployment": {
+      "status": "not-run",
+      "check_ids": [
+        "C-deployment"
+      ],
+      "reason": "未部署"
+    },
+    "customer_recovery": {
+      "status": "not-run",
+      "check_ids": [
+        "C-recovery"
+      ],
+      "reason": "未确认恢复"
+    },
+    "document_checks": {
+      "status": "passed",
+      "check_ids": [
+        "C-document"
+      ],
+      "reason": "仅导入历史文档QA"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "evidence/fault-reports/2026-10-14-ventilator-bind/研发故障分析报告 飞畅小程序呼吸机V1绑定错误码回归 评审稿.docx",
+      "kind": "legacy-draft-docx",
+      "sha256": "1f3241d56f6b899c900e67c41dc7bdb98ecd96d7c38086e338e1befcfa625b62",
+      "source_ids": [
+        "E-report-audit"
+      ]
+    }
+  ],
+  "open_todos": [
+    {
+      "id": "T-nacc",
+      "text": "正式NACC结论、负责人、定级记录、报告编号与签审",
+      "owner": null,
+      "due": null,
+      "status": "open",
+      "blocks_final": true,
+      "source_ids": []
+    },
+    {
+      "id": "T-runtime",
+      "text": "获准环境执行原请求、9个新增场景、V2/边界回归并取得版本匹配原报告",
+      "owner": null,
+      "due": null,
+      "status": "open",
+      "blocks_final": true,
+      "source_ids": []
+    },
+    {
+      "id": "T-site",
+      "text": "现场版本、发布/发生/响应/恢复时间、实际影响规模与客户恢复确认",
+      "owner": null,
+      "due": null,
+      "status": "open",
+      "blocks_final": true,
+      "source_ids": []
+    }
+  ],
+  "meaning": "Consistency only; no commands executed, no approval or recovery implied."
+}

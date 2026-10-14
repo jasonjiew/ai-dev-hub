@@ -1,0 +1,119 @@
+{
+  "verification": {
+    "resource_checks": {
+      "date": "2026-10-14",
+      "checks": {
+        "resource_links": 87,
+        "compatibility_files": 15,
+        "basic_skill_metadata": [
+          {
+            "name": "workspace-bug-diagnosis",
+            "status": "passed",
+            "scope": "basic frontmatter only; built-in YAML validator blocked"
+          },
+          {
+            "name": "workspace-change-review",
+            "status": "passed",
+            "scope": "basic frontmatter only; built-in YAML validator blocked"
+          },
+          {
+            "name": "fault-analysis-report-writer",
+            "status": "passed",
+            "scope": "basic frontmatter only; built-in YAML validator blocked"
+          }
+        ],
+        "root_agents_bytes": 3595,
+        "facts_and_sources_consistent": true,
+        "historical_report_hash_unchanged": true
+      },
+      "errors": [],
+      "status": "passed",
+      "builtin_skill_validator": "blocked: installed yaml module lacks safe_load/YAMLError; no packages installed",
+      "script_sha256": "33a52ed058a21268285eb091ec46cc3f80599bb41b7e0b6ec3ccb90102e01bf6",
+      "schema_sha256": "b9b11f6a1cc4ac4830678adadd9a2d40254cae8ba8f4503c937246dfeef1248a",
+      "tool_preflight": {
+        "python": "C:\\Users\\18098\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "doc_tool_cli": null,
+        "cli_file_present": false,
+        "word_registered": true,
+        "libreoffice_path": null,
+        "pdftoppm_path": "C:\\Users\\18098\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\poppler\\Library\\bin\\pdftoppm.EXE",
+        "python_packages": {
+          "yaml": false,
+          "win32com": false,
+          "docx": true
+        },
+        "runtime_verified": false,
+        "meaning": "Static discovery only. No CLI/Word process, build, install or rendering executed."
+      }
+    },
+    "repository_protection": [
+      {
+        "diagnostics": [
+          "warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it"
+        ],
+        "repository": "hcp",
+        "metadata_and_status_unchanged": true
+      },
+      {
+        "diagnostics": [],
+        "repository": "hcp-boot-ui",
+        "metadata_and_status_unchanged": true
+      },
+      {
+        "diagnostics": [],
+        "repository": "hcp-docs",
+        "metadata_and_status_unchanged": true
+      },
+      {
+        "diagnostics": [],
+        "repository": "doc-tool",
+        "metadata_and_status_unchanged": true
+      }
+    ],
+    "parent_unit_regression": {
+      "source": "工具实际输出：Ran 22 tests in 0.062s; OK",
+      "schema_sha256": "b9b11f6a1cc4ac4830678adadd9a2d40254cae8ba8f4503c937246dfeef1248a",
+      "tests": 22,
+      "script_sha256": "33a52ed058a21268285eb091ec46cc3f80599bb41b7e0b6ec3ccb90102e01bf6",
+      "failures": 0,
+      "status": "passed",
+      "command": "bundled Python -B -m unittest discover -s D:/ai_flow_space/scripts/tests -p test_*.py",
+      "errors": 0
+    },
+    "parent_tracked_diff_check": {
+      "status": "passed",
+      "scope": "本次改动的父规则/README与三项Skill及兼容副本的已跟踪diff；不包含既有threat-modeling差异",
+      "exit_code": 0
+    },
+    "independent_forward_test": {
+      "script_sha256": "33a52ed058a21268285eb091ec46cc3f80599bb41b7e0b6ec3ccb90102e01bf6",
+      "followup_precision_finding": 1,
+      "status": "passed",
+      "initial_findings": 3,
+      "scope": "独立Agent只读父规则及内存样例，未访问子仓库；不等同业务回归",
+      "schema_sha256": "b9b11f6a1cc4ac4830678adadd9a2d40254cae8ba8f4503c937246dfeef1248a",
+      "findings_resolved": 4,
+      "final_fractional_timestamp_samples": 2,
+      "requests": 5
+    }
+  },
+  "scope": "parent-workspace-only",
+  "remaining": [
+    "DOC_TOOL_CLI可信便携路径未配置，宿主工具验收另行维护",
+    "内置quick_validate的宿主Python/YAML环境未修复，已完成基本元信息和行为检查",
+    "原故障正式NACC/签审、现场版本/时间、业务回归和客户恢复尚待证据",
+    "模板自动缓存/增量渲染/自动清理仅制定契约，未实现，不作为已完成能力",
+    "未做运行耗时/人工基线试点，不声称提效比例"
+  ],
+  "delivery": {
+    "parent_validation": "passed",
+    "portable_cli_word_acceptance": "not-run",
+    "builtin_skill_yaml_validation": "blocked",
+    "child_build_test_document_generation": "not-run",
+    "commit_push": "not-run",
+    "parent_workflow_implementation": "done",
+    "historical_incident_runtime_deployment_recovery": "not-run"
+  },
+  "date": "2026-10-14"
+}

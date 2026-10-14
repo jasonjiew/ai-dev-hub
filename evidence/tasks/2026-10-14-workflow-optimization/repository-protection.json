@@ -1,0 +1,114 @@
+{
+  "scope": "Git metadata/status only; not complete file content verification and not test evidence",
+  "comparison": [
+    {
+      "diagnostics": [
+        "warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it"
+      ],
+      "repository": "hcp",
+      "metadata_and_status_unchanged": true
+    },
+    {
+      "diagnostics": [],
+      "repository": "hcp-boot-ui",
+      "metadata_and_status_unchanged": true
+    },
+    {
+      "diagnostics": [],
+      "repository": "hcp-docs",
+      "metadata_and_status_unchanged": true
+    },
+    {
+      "diagnostics": [],
+      "repository": "doc-tool",
+      "metadata_and_status_unchanged": true
+    }
+  ],
+  "repositories": [
+    {
+      "schemaVersion": 1,
+      "repository": "D:/ai_flow_space/hcp",
+      "gitVersion": "git version 2.45.1.windows.1",
+      "head": "c6f041f06ceb0b8f287e77fde81bc9ea553d318e",
+      "branch": "master",
+      "detachedHead": false,
+      "baseRef": "",
+      "base": null,
+      "committedBaseToHead": [],
+      "statusPorcelainV1": [
+        " M AGENTS.md",
+        " D \"docs/\\347\\254\\254\\344\\270\\211\\346\\226\\271\\350\\275\\254\\345\\217\\221\\346\\216\\247\\345\\210\\266\\345\\217\\260\\346\\235\\203\\351\\231\\220\\347\\237\\251\\351\\230\\265.md\"",
+        " D \"docs/\\347\\254\\254\\344\\270\\211\\346\\226\\271\\350\\275\\254\\345\\217\\221\\350\\277\\220\\347\\273\\264\\346\\211\\213\\345\\206\\214.md\"",
+        " M hcp-device/hcp-device-biz/src/main/java/com/kscloud/hcp/device/service/impl/VentilatorBindingService.java",
+        " M hcp-device/hcp-device-biz/src/test/java/com/kscloud/hcp/device/service/impl/ThirdDataServiceImplVentilatorBindingTest.java",
+        " D \"\\345\\272\\267\\345\\260\\232\\344\\272\\221\\345\\271\\263\\345\\217\\260\\345\\215\\225\\345\\205\\203\\346\\265\\213\\350\\257\\225\\350\\247\\204\\350\\214\\203.md\"",
+        "?? docs/UNIT_TEST_GUIDE.md",
+        "?? docs/security/",
+        "?? tools/"
+      ],
+      "staged": [],
+      "unstaged": [
+        "M\tAGENTS.md",
+        "D\t\"docs/\\347\\254\\254\\344\\270\\211\\346\\226\\271\\350\\275\\254\\345\\217\\221\\346\\216\\247\\345\\210\\266\\345\\217\\260\\346\\235\\203\\351\\231\\220\\347\\237\\251\\351\\230\\265.md\"",
+        "D\t\"docs/\\347\\254\\254\\344\\270\\211\\346\\226\\271\\350\\275\\254\\345\\217\\221\\350\\277\\220\\347\\273\\264\\346\\211\\213\\345\\206\\214.md\"",
+        "M\thcp-device/hcp-device-biz/src/main/java/com/kscloud/hcp/device/service/impl/VentilatorBindingService.java",
+        "M\thcp-device/hcp-device-biz/src/test/java/com/kscloud/hcp/device/service/impl/ThirdDataServiceImplVentilatorBindingTest.java",
+        "D\t\"\\345\\272\\267\\345\\260\\232\\344\\272\\221\\345\\271\\263\\345\\217\\260\\345\\215\\225\\345\\205\\203\\346\\265\\213\\350\\257\\225\\350\\247\\204\\350\\214\\203.md\""
+      ],
+      "diagnostics": [
+        "warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it"
+      ],
+      "verification": "not-run; Git metadata is not test or build evidence"
+    },
+    {
+      "schemaVersion": 1,
+      "repository": "D:/ai_flow_space/hcp-boot-ui",
+      "gitVersion": "git version 2.45.1.windows.1",
+      "head": "94ff87b0883586b7a278294918247396caf775c0",
+      "branch": "master",
+      "detachedHead": false,
+      "baseRef": "",
+      "base": null,
+      "committedBaseToHead": [],
+      "statusPorcelainV1": [
+        "?? AGENTS.md"
+      ],
+      "staged": [],
+      "unstaged": [],
+      "diagnostics": [],
+      "verification": "not-run; Git metadata is not test or build evidence"
+    },
+    {
+      "schemaVersion": 1,
+      "repository": "D:/ai_flow_space/hcp-docs",
+      "gitVersion": "git version 2.45.1.windows.1",
+      "head": "9cdb8061163852fa6e992a20fda175b9625325ff",
+      "branch": "main",
+      "detachedHead": false,
+      "baseRef": "",
+      "base": null,
+      "committedBaseToHead": [],
+      "statusPorcelainV1": [],
+      "staged": [],
+      "unstaged": [],
+      "diagnostics": [],
+      "verification": "not-run; Git metadata is not test or build evidence"
+    },
+    {
+      "schemaVersion": 1,
+      "repository": "D:/ai_flow_space/doc-tool",
+      "gitVersion": "git version 2.45.1.windows.1",
+      "head": "30bce58e9b27d90b39bd62657bb51a631e995b6f",
+      "branch": "main",
+      "detachedHead": false,
+      "baseRef": "",
+      "base": null,
+      "committedBaseToHead": [],
+      "statusPorcelainV1": [],
+      "staged": [],
+      "unstaged": [],
+      "diagnostics": [],
+      "verification": "not-run; Git metadata is not test or build evidence"
+    }
+  ]
+}

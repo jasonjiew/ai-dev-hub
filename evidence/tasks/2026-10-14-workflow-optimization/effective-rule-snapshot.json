@@ -1,0 +1,42 @@
+{
+  "root": "D:\\ai_flow_space",
+  "rule_snapshot": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "0866c577d9067b73fcaea51616ce9a6c0160e7853c3b8d39f0e98cddf2c60db9"
+    },
+    {
+      "path": "WORKFLOW.md",
+      "sha256": "28ce071a98ce97069648fd1ca0c0d076ba3760f0ee00c32f31c49b43dd444ba7"
+    },
+    {
+      "path": "hcp/AGENTS.md",
+      "sha256": "c5869afebcf90262f045b1c8462402c1bb1e36a60e1bfe583f96c34923fd25af"
+    },
+    {
+      "path": "hcp-boot-ui/AGENTS.md",
+      "sha256": "1d9fa88bdd503f6ddb2b8c8ffb33d136466d23c615ec759bff28662b50fa540c"
+    },
+    {
+      "path": "hcp-docs/AGENTS.md",
+      "sha256": null
+    },
+    {
+      "path": "doc-tool/AGENTS.md",
+      "sha256": null
+    },
+    {
+      "path": ".agents/skills/workspace-bug-diagnosis/SKILL.md",
+      "sha256": "594e93305231fe7f4eb0181236602a07cc5c9c4e509b176cb5202df2850a0361"
+    },
+    {
+      "path": ".agents/skills/workspace-change-review/SKILL.md",
+      "sha256": "04f753363c5f5e2a7202bd07ca32d819d3d3e4b5dd72aeedcb835bc50bc197db"
+    },
+    {
+      "path": ".agents/skills/fault-analysis-report-writer/SKILL.md",
+      "sha256": "3cf5353e1303dd71b0479940fabd705791916d7a447ad7fb2157a3741c71c1a4"
+    }
+  ],
+  "meaning": "File snapshot only; not proof that a rule was loaded or authorization."
+}

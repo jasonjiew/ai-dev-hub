@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-14",
+  "checks": {
+    "resource_links": 87,
+    "compatibility_files": 15,
+    "basic_skill_metadata": [
+      {
+        "name": "workspace-bug-diagnosis",
+        "status": "passed",
+        "scope": "basic frontmatter only; built-in YAML validator blocked"
+      },
+      {
+        "name": "workspace-change-review",
+        "status": "passed",
+        "scope": "basic frontmatter only; built-in YAML validator blocked"
+      },
+      {
+        "name": "fault-analysis-report-writer",
+        "status": "passed",
+        "scope": "basic frontmatter only; built-in YAML validator blocked"
+      }
+    ],
+    "root_agents_bytes": 3595,
+    "facts_and_sources_consistent": true,
+    "historical_report_hash_unchanged": true
+  },
+  "errors": [],
+  "status": "passed",
+  "builtin_skill_validator": "blocked: installed yaml module lacks safe_load/YAMLError; no packages installed",
+  "script_sha256": "33a52ed058a21268285eb091ec46cc3f80599bb41b7e0b6ec3ccb90102e01bf6",
+  "schema_sha256": "b9b11f6a1cc4ac4830678adadd9a2d40254cae8ba8f4503c937246dfeef1248a",
+  "tool_preflight": {
+    "python": "C:\\Users\\18098\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "doc_tool_cli": null,
+    "cli_file_present": false,
+    "word_registered": true,
+    "libreoffice_path": null,
+    "pdftoppm_path": "C:\\Users\\18098\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\poppler\\Library\\bin\\pdftoppm.EXE",
+    "python_packages": {
+      "yaml": false,
+      "win32com": false,
+      "docx": true
+    },
+    "runtime_verified": false,
+    "meaning": "Static discovery only. No CLI/Word process, build, install or rendering executed."
+  }
+}
