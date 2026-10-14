@@ -44,27 +44,34 @@ This skill standardizes the end-to-end security threat modeling workflow, STRIDE
 
 ## 2. CLI Tooling Reference
 
-The enterprise engine is located at `tools/threat_dragon_engine/`.
+The enterprise engine is located at `hcp/tools/threat_dragon_engine/`.
 
 ### 2.1 Full Compilation & Health Check Pipeline
 ```bash
-# Execute build, risk register generation, and Ajv schema validation in one step
-python -m tools.threat_dragon_engine.cli all --project hcp
+# Execute from workspace root:
+python -m hcp.tools.threat_dragon_engine.cli all --project hcp \
+  --model-out hcp/docs/security/threat-model/threat-model.json \
+  --model-sync evidence/threat-modeling/threat-model-full.json \
+  --report-out hcp/docs/security/threat-model/risk-register.md \
+  --schema hcp/docs/security/threat-model/threat-dragon-v2.schema.json
+
+# Or execute inside subproject hcp/:
+cd hcp && python -m tools.threat_dragon_engine.cli all --project hcp
 ```
 
 ### 2.2 Rebuild Threat Model JSON
 ```bash
-python -m tools.threat_dragon_engine.cli build \
+python -m hcp.tools.threat_dragon_engine.cli build \
   --project hcp \
-  --out docs/security/threat-model/threat-model.json \
-  --sync-to hcp/docs/security/threat-model/threat-model.json
+  --out hcp/docs/security/threat-model/threat-model.json \
+  --sync-to evidence/threat-modeling/threat-model-full.json
 ```
 
 ### 2.3 Health & Schema Validation (CI/CD Quality Gate)
 ```bash
-python -m tools.threat_dragon_engine.cli check \
-  --model docs/security/threat-model/threat-model.json \
-  --schema docs/security/threat-model/threat-dragon-v2.schema.json
+python -m hcp.tools.threat_dragon_engine.cli check \
+  --model hcp/docs/security/threat-model/threat-model.json \
+  --schema hcp/docs/security/threat-model/threat-dragon-v2.schema.json
 ```
 Checks:
 - `0` dangling flow endpoints (source/target cell existence).

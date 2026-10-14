@@ -2,3 +2,8 @@
 /hcp-boot-ui/
 /hcp-docs/
 /doc-tool/
+
+# Intermediate artifacts & caches
+_work/
+*.py[cod]
+__pycache__/

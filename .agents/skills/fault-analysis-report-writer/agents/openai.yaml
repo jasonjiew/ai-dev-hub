@@ -1,0 +1,4 @@
+interface:
+  display_name: "研发故障分析报告写作"
+  short_description: "依据单一事实生成12章故障技术评审稿或NACC正式稿，分开记录证据与审批"
+  default_prompt: "使用 $fault-analysis-report-writer，根据已有事实编写真实故障的12章技术评审稿；NACC定级和审批未齐保留TODO，正式归档前核实来源，DOCX按实际授权与工具能力生成。"

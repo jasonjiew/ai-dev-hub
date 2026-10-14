@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "task_id": "2000-01-01-example",
+  "date": "2000-01-01",
+  "title": "模板：复制后填写真实任务，示例日期不是执行证据",
+  "routing": {"scenario": "bug", "security_level": "none", "report_mode": "none"},
+  "scope": {"allowed": [], "prohibited": [], "authorization_sources": []},
+  "repositories": [],
+  "rule_snapshot": [],
+  "sources": [],
+  "claims": [],
+  "checks": [],
+  "delivery": {
+    "implementation": {"status": "not-run", "source_ids": [], "reason": "待填写"},
+    "static_checks": {"status": "not-run", "check_ids": [], "reason": "未执行"},
+    "runtime_checks": {"status": "not-run", "check_ids": [], "reason": "未执行"},
+    "deployment": {"status": "not-run", "check_ids": [], "reason": "未执行"},
+    "customer_recovery": {"status": "not-run", "check_ids": [], "reason": "未执行"}
+  },
+  "todos": [],
+  "artifacts": [],
+  "extensions": {"is_template": true}
+}

@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0",
+  "task_id": "2026-10-14-ventilator-bind",
+  "date": "2026-10-14",
+  "title": "呼吸机V1绑定171/172回归：历史调查事实导入",
+  "routing": {
+    "scenario": "bug",
+    "security_level": "L1",
+    "report_mode": "draft"
+  },
+  "scope": {
+    "allowed": [
+      "历史会话获准恢复V1绑定行为及生成父目录报告；本文件只迁入当时事实"
+    ],
+    "prohibited": [
+      "本次不据历史授权改业务代码",
+      "未获准提交/推送/部署",
+      "历史会话禁止子仓库构建/测试/文档生成"
+    ],
+    "authorization_sources": [
+      "evidence/2026-10-14-ventilator-bind-171-172.md 记录的当时用户‘请帮我修复’与报告请求；不作为本次新的代码授权"
+    ]
+  },
+  "repositories": [
+    {
+      "path": "hcp",
+      "head": "c6f041f06ceb0b8f287e77fde81bc9ea553d318e",
+      "base": "c58d592c5400bf45e709a798c9940c14c29cddab 与父提交3348c52d0723a1cf0ddd0309da2d0d333489a4f7",
+      "diff_scope": "历史修复：VentilatorBindingService.java与ThirdDataServiceImplVentilatorBindingTest.java，+193/-15，未提交"
+    }
+  ],
+  "rule_snapshot": [],
+  "sources": [
+    {
+      "id": "E-investigation",
+      "type": "document",
+      "locator": "evidence/2026-10-14-ventilator-bind-171-172.md",
+      "sha256": "0a6eb5b86b961074532301ced34d57e972c4181020098072727cd8a7ec08cf23"
+    },
+    {
+      "id": "E-customer",
+      "type": "user-feedback",
+      "locator": "evidence/2026-10-14-ventilator-bind-171-172.md#客户影响与报告口径补充（2026-10-14）",
+      "sha256": "0a6eb5b86b961074532301ced34d57e972c4181020098072727cd8a7ec08cf23"
+    },
+    {
+      "id": "E-report-audit",
+      "type": "document",
+      "locator": "evidence/fault-reports/2026-10-14-ventilator-bind/_work/delivery-audit.json",
+      "sha256": "6a286613d0293033b15e747606034b849c743ca2727d5ebed2c31b6768558de5"
+    },
+    {
+      "id": "E-workflow-review",
+      "type": "document",
+      "locator": "evidence/2026-10-14-ventilator-bind-workflow-review.md",
+      "sha256": "68033a33e25181a394d96991e56ad20ce675211d444e5605c5a0ed467e5e0983"
+    }
+  ],
+  "claims": [
+    {
+      "id": "F-root-cause",
+      "kind": "static",
+      "text": "共用模式感知逻辑使V1同维度重复绑定从设备优先172变为患者模式171；静态根因证据来自c58d592c5及调用链，尚未运行复现。",
+      "source_ids": [
+        "E-investigation"
+      ]
+    },
+    {
+      "id": "F-customer-effect",
+      "kind": "reported",
+      "text": "用户反馈飞畅小程序将172按重复绑定成功处理；变为171后直接报错，后续功能受阻。未提供客户端源码、请求响应或现场日志作独立验证。",
+      "source_ids": [
+        "E-customer"
+      ]
+    },
+    {
+      "id": "F-implementation",
+      "kind": "static",
+      "text": "历史修复改1个生产文件和1个既有测试文件，新增9个展开场景，实际执行0个；本轮导入没有重新修改或验证这些代码。",
+      "source_ids": [
+        "E-investigation",
+        "E-workflow-review"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "C-static",
+      "kind": "static",
+      "status": "passed",
+      "version": "历史hcp HEAD c6f041f06ceb0b8f287e77fde81bc9ea553d318e + 两文件193/15未提交差异",
+      "environment": "原会话Windows工作区；本轮从记录导入",
+      "method": "原记录git diff --check与实际diff自查，不是独立评审",
+      "exit_code": 0,
+      "executed_cases": null,
+      "source_ids": [
+        "E-investigation"
+      ],
+      "reason": "历史静态结果，本轮未重跑"
+    },
+    {
+      "id": "C-runtime",
+      "kind": "runtime",
+      "status": "not-run",
+      "version": "历史修复差异",
+      "environment": null,
+      "method": null,
+      "exit_code": null,
+      "executed_cases": 0,
+      "source_ids": [],
+      "reason": "原会话禁止子仓库构建/测试；没有Surefire或运行报告",
+      "case_counts": {
+        "total": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "C-deployment",
+      "kind": "deployment",
+      "status": "not-run",
+      "version": null,
+      "environment": null,
+      "method": null,
+      "exit_code": null,
+      "executed_cases": null,
+      "source_ids": [],
+      "reason": "未执行部署，无现场版本/发布记录"
+    },
+    {
+      "id": "C-recovery",
+      "kind": "customer-recovery",
+      "status": "not-run",
+      "version": null,
+      "environment": null,
+      "method": null,
+      "exit_code": null,
+      "executed_cases": null,
+      "source_ids": [],
+      "reason": "尚无客户恢复确认"
+    },
+    {
+      "id": "C-document",
+      "kind": "document",
+      "status": "passed",
+      "version": "原报告SHA256 1f3241d56f6b899c900e67c41dc7bdb98ecd96d7c38086e338e1befcfa625b62",
+      "environment": "原会话Word/Poppler；本轮未渲染",
+      "method": "原报告ZIP/XML/章节/TOC及最终9页视觉核对；模板原14页曾全查",
+      "exit_code": null,
+      "executed_cases": null,
+      "source_ids": [
+        "E-report-audit",
+        "E-workflow-review"
+      ],
+      "reason": "仅文档QA，不提升代码/恢复状态"
+    }
+  ],
+  "delivery": {
+    "implementation": {
+      "status": "done",
+      "source_ids": [
+        "E-investigation"
+      ],
+      "reason": "历史已实现，未重新执行"
+    },
+    "static_checks": {
+      "status": "passed",
+      "check_ids": [
+        "C-static"
+      ],
+      "reason": "原会话静态自查"
+    },
+    "runtime_checks": {
+      "status": "not-run",
+      "check_ids": [
+        "C-runtime"
+      ],
+      "reason": "历史与本次均未执行子仓库测试"
+    },
+    "deployment": {
+      "status": "not-run",
+      "check_ids": [
+        "C-deployment"
+      ],
+      "reason": "未部署"
+    },
+    "customer_recovery": {
+      "status": "not-run",
+      "check_ids": [
+        "C-recovery"
+      ],
+      "reason": "未确认恢复"
+    },
+    "document_checks": {
+      "status": "passed",
+      "check_ids": [
+        "C-document"
+      ],
+      "reason": "仅导入历史文档QA"
+    }
+  },
+  "incident": {
+    "actual_impact": "confirmed",
+    "impact_source_ids": [
+      "E-customer"
+    ],
+    "nacc": {
+      "status": "unknown",
+      "authority": null,
+      "source_ids": []
+    },
+    "report_scope": {
+      "status": "confirmed",
+      "text": "用户确认采用‘适用于研发部负责分析的NACC故障’口径；不是正式NACC定级记录",
+      "source_ids": [
+        "E-customer"
+      ]
+    },
+    "metadata": {
+      "report_no": null,
+      "report_date": "2026-10-14",
+      "author": null,
+      "reviewer": null,
+      "approver": null
+    },
+    "approvals": [],
+    "timeline": [
+      {
+        "event": "git-commit",
+        "value": "2026-06-17T19:41:02+08:00",
+        "source_ids": [
+          "E-investigation"
+        ]
+      },
+      {
+        "event": "merge",
+        "value": "2026-07-23T10:58:47+08:00",
+        "source_ids": [
+          "E-investigation"
+        ]
+      },
+      {
+        "event": "incident-onset",
+        "value": null,
+        "source_ids": []
+      },
+      {
+        "event": "deployment",
+        "value": null,
+        "source_ids": []
+      },
+      {
+        "event": "customer-recovery",
+        "value": null,
+        "source_ids": []
+      }
+    ]
+  },
+  "todos": [
+    {
+      "id": "T-nacc",
+      "text": "正式NACC结论、负责人、定级记录、报告编号与签审",
+      "owner": null,
+      "due": null,
+      "status": "open",
+      "blocks_final": true,
+      "source_ids": []
+    },
+    {
+      "id": "T-runtime",
+      "text": "获准环境执行原请求、9个新增场景、V2/边界回归并取得版本匹配原报告",
+      "owner": null,
+      "due": null,
+      "status": "open",
+      "blocks_final": true,
+      "source_ids": []
+    },
+    {
+      "id": "T-site",
+      "text": "现场版本、发布/发生/响应/恢复时间、实际影响规模与客户恢复确认",
+      "owner": null,
+      "due": null,
+      "status": "open",
+      "blocks_final": true,
+      "source_ids": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "evidence/fault-reports/2026-10-14-ventilator-bind/研发故障分析报告 飞畅小程序呼吸机V1绑定错误码回归 评审稿.docx",
+      "kind": "legacy-draft-docx",
+      "sha256": "1f3241d56f6b899c900e67c41dc7bdb98ecd96d7c38086e338e1befcfa625b62",
+      "source_ids": [
+        "E-report-audit"
+      ]
+    }
+  ],
+  "extensions": {
+    "imported_on": "2026-10-14",
+    "import_only": true,
+    "historical_rule_snapshot_available": false,
+    "notes": "当前规则不能冒充历史规则快照；保留原报告/原审计不回写。NACC口径确认与正式定级审批分开。",
+    "planned_new_cases": 9,
+    "contract_table": [
+      {
+        "entry": "V1",
+        "condition": "设备冲突（含同时患者冲突）",
+        "expected_code": 172,
+        "caller_effect": "飞畅按重复绑定成功处理，来源用户反馈"
+      },
+      {
+        "entry": "V1",
+        "condition": "仅患者冲突",
+        "expected_code": 171,
+        "caller_effect": "冲突错误，未独立核实客户端"
+      },
+      {
+        "entry": "V1",
+        "condition": "患者缺失",
+        "expected_code": 174
+      },
+      {
+        "entry": "V2 PATIENT_BOUND",
+        "condition": "同维度重复",
+        "expected_code": 171
+      },
+      {
+        "entry": "V2 DEVICE_ONLY",
+        "condition": "同维度重复",
+        "expected_code": 172
+      }
+    ],
+    "verification_card": "verification-card.md"
+  }
+}

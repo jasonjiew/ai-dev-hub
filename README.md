@@ -43,6 +43,8 @@ Set-Location ai-dev-hub
 工作区根目录/
 ├─ AGENTS.md           # AI 规则与场景路由
 ├─ WORKFLOW.md         # 研发流程与交付底线
+├─ workflows/          # 按需展开：变更/调查/文档流、事实契约、工具链
+├─ scripts/workflow.py # 标准库只读事实校验/摘要、规则快照、能力发现
 ├─ README.md           # 项目使用说明
 ├─ CLAUDE.md           # 仅 @AGENTS.md
 ├─ .gitignore
@@ -52,23 +54,36 @@ Set-Location ai-dev-hub
 │  ├─ design-doc-writer/
 │  ├─ workspace-bug-diagnosis/
 │  ├─ workspace-change-review/  # 含只读 Git 取证脚本
-│  └─ threat-modeling/          # OWASP Threat Dragon & STRIDE 威胁建模与风险台账
+│  ├─ threat-modeling/          # OWASP Threat Dragon & STRIDE 威胁建模与风险台账
+│  └─ fault-analysis-report-writer/  # 技术评审稿 / NACC 正式稿
 ├─ .claude/skills/     # Claude 兼容副本
-└─ evidence/           # 来源、兼容与验证记录
+└─ evidence/           # 来源、兼容与验证；templates/为示例，tasks/为真实任务
 ```
 
-规则与流程分别维护在 `AGENTS.md`、`WORKFLOW.md`；工具入口只处理发现路径和兼容差异。Skills 只维护 `.agents/skills/`，禁止独立修改兼容副本或复制另一工具的权限配置。父项目不保存业务代码或业务 spec。
+规则与流程分别维护在 `AGENTS.md`、`WORKFLOW.md`；前后端编码约束分别维护在 [后端 AGENTS](hcp/AGENTS.md)、[前端 AGENTS](hcp-boot-ui/AGENTS.md)。工具入口只处理发现路径和兼容差异。Skills 只维护 `.agents/skills/`，禁止独立修改兼容副本或复制另一工具的权限配置。父项目不保存业务代码或业务 spec。
 
 ## 日常使用
 
-任务请求应包含目标仓库/模块、输入资料及版本、目标与验收条件、授权范围。处理子项目前先读其已有 `AGENTS.md`；不存在则说明，不代建。
+任务请求应包含目标仓库/模块、输入资料及版本、目标与验收条件、授权范围。处理子项目前先读其已有 `AGENTS.md`；不存在则说明，除非用户明确要求创建或完善该仓库规则，否则不代建。
 
-| 任务 | 流程入口 |
-| --- | --- |
-| 新需求、需求或设计变化 | [新需求](WORKFLOW.md#新需求) |
-| Bug 定位与修复 | [Bug 修复](WORKFLOW.md#bug-修复) |
-| 安全、认证、权限或敏感数据变化 | [安全变更](WORKFLOW.md#安全变更)，叠加需求或 Bug 路径 |
-| 代码/接口梳理、测试数据、MR 与验证证据 | [重复工作复用](WORKFLOW.md#重复工作复用) |
+Bug 调查优先复用已有缺陷/OpenSpec/task 记录；没有载体时使用 [Bug 记录模板](evidence/templates/bug-investigation.md)，在调查中持续记录假设、安全线索、版本和实际验证，交付时给记录链接。编码前核对职责归属、现有复用和必要改动点，见 [编码改动](WORKFLOW.md#编码改动)。本轮复盘、开源候选及落地范围见 [工具流与编码约束复盘](evidence/tool-flow-review-2026-10-14.md)。
+
+八类场景入口见 [AGENTS 路由](AGENTS.md#场景路由)。[变更流](workflows/change.md) 处理新功能、重构、协议对接；[调查流](workflows/investigation.md) 处理 Bug 与安全整改；[文档流](workflows/document.md) 处理方案评审、文档维护/验证回复、培训复盘和故障报告。只加载所处阶段，不默认将其他场景套入新功能流程。
+
+客户故障要求报告时默认出未定级/未批准技术评审稿，正式 NACC 归档另核对定级/签审证据。按 [事实契约](workflows/task-contract.md) 用单一 JSON 交接，分开实现、静态、运行、部署和客户恢复；模板与旧占位记录不当作真实执行。已有 [排除清单](evidence/legacy-exclusions.json) 保留历史文件并明确替代来源。
+
+父工具命令只读、使用 Python 标准库，不执行事实中的命令、不安装依赖、不启动 Word/子仓库工具：
+
+```powershell
+python '<工作区绝对路径>/scripts/workflow.py' snapshot --root '<工作区绝对路径>' --rule 'hcp/AGENTS.md'
+python '<工作区绝对路径>/scripts/workflow.py' validate '<任务事实文件绝对路径>'
+python '<工作区绝对路径>/scripts/workflow.py' summary '<任务事实文件绝对路径>'
+python '<工作区绝对路径>/scripts/workflow.py' doctor
+```
+
+事实一致性通过不代表故障已恢复。事实来源实例见 [本次故障导入](evidence/tasks/2026-10-14-ventilator-bind/incident-facts.json)，是历史证据迁入而非重新运行回归。工具部署与最终渲染边界见 [文档工具链](workflows/document-toolchain.md)；缺依赖交独立维护任务，禁止每份报告复制 engine/deps。
+
+扩展新场景优先复用三类执行流，只加该场景特殊输入/验收，信息放 extensions；新增核心状态或报告闸门才升级 schema、校验和行为样例，不累加常驻规则。优化范围与实际校验见 [本轮交付记录](evidence/tasks/2026-10-14-workflow-optimization/changes.md)。
 
 业务文档落点与确认顺序以 [WORKFLOW.md](WORKFLOW.md) 为准；Skill 不提供写入、提交或推送授权。
 
@@ -79,6 +94,7 @@ Set-Location ai-dev-hub
 | `workspace-bug-diagnosis` | [SKILL.md](.agents/skills/workspace-bug-diagnosis/SKILL.md) | 反向追踪根因、正常对照与单假设取证 |
 | `workspace-change-review` | [SKILL.md](.agents/skills/workspace-change-review/SKILL.md) | 只读审查、baseline 同步检查、GitLab MR 草稿和验证证据 |
 | `threat-modeling` | [SKILL.md](.agents/skills/threat-modeling/SKILL.md) | 基于真实代码证据的 STRIDE 威胁建模、Threat Dragon 原生模型与风险台账维护 |
+| `fault-analysis-report-writer` | [SKILL.md](.agents/skills/fault-analysis-report-writer/SKILL.md) | 真实影响且要求报告时生成12章技术评审稿；正式 NACC 归档核实定级/审批；DOCX依实际授权，开发自查不用此模板 |
 
 按任务选择 Skill，无强制调用顺序。核对同名 Skill 的来源路径，使用项目版本。Skills 包含原文与引用资源，不自带 DOCX 编辑/渲染能力；未知事实标 TODO，未执行的验证不得写成通过。
 
@@ -102,6 +118,7 @@ Copy-Item -LiteralPath '.agents/skills/design-doc-writer' -Destination '.claude/
 Copy-Item -LiteralPath '.agents/skills/workspace-bug-diagnosis' -Destination '.claude/skills' -Recurse -Force
 Copy-Item -LiteralPath '.agents/skills/workspace-change-review' -Destination '.claude/skills' -Recurse -Force
 Copy-Item -LiteralPath '.agents/skills/threat-modeling' -Destination '.claude/skills' -Recurse -Force
+Copy-Item -LiteralPath '.agents/skills/fault-analysis-report-writer' -Destination '.claude/skills' -Recurse -Force
 ```
 
 复制不会删除过期资源，需按文件清单处理并重新比较；随后开新会话验证实际加载。重名异内容的来源先列差异，等待人工选择，不覆盖未知内容。
@@ -137,9 +154,9 @@ Git 取证在明确的单仓库目录执行，输出到标准输出；从权威 
 
 具体发现目录、官方来源、版本差异和软链接限制见 [兼容与验证明细](evidence/2026-10-14.md)。云端只检出子仓库时，父规则获取与版本固定方式为 TODO(待团队确认)，不能依赖本地父目录或个人 Skills。
 
-## 验证摘要
+## 初始配置验证摘要（历史记录）
 
-详细证据：[初始配置记录](evidence/2026-10-13.json)、[兼容与行为记录](evidence/2026-10-14.md)。
+以下是初始配置时的记录，不代表当前文件大小、Skill数量或本轮结果。详细证据：[初始配置记录](evidence/2026-10-13.json)、[兼容与行为记录](evidence/2026-10-14.md)；当前验证见本轮交付记录。
 
 | 检查 | 结果 |
 | --- | --- |

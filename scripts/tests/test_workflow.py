@@ -1,0 +1,238 @@
+"""Synthetic regression of evidence semantics; no child repository access."""
+
+import copy
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+SCRIPT = Path(__file__).resolve().parents[1] / "workflow.py"
+spec = importlib.util.spec_from_file_location("workflow", SCRIPT)
+workflow = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(workflow)
+
+
+def base():
+    facts = workflow.load_json(workflow.ROOT / "evidence/templates/task-facts.json")
+    facts["extensions"] = {}
+    return facts
+
+
+def runtime_facts():
+    facts = base()
+    facts["sources"] = [{"id": "E1", "type": "execution", "locator": "synthetic test result", "sha256": None}]
+    facts["checks"] = [{"id": "C1", "kind": "runtime", "status": "passed", "version": "synthetic-v1",
+                        "environment": "synthetic", "method": "synthetic regression", "exit_code": 0,
+                        "executed_cases": 1, "source_ids": ["E1"], "reason": None,
+                        "case_counts": {"total": 1, "failures": 0, "errors": 0, "skipped": 0}}]
+    facts["delivery"]["runtime_checks"] = {"status": "passed", "check_ids": ["C1"], "reason": None}
+    return facts
+
+
+def report_facts(mode="draft"):
+    facts = base()
+    facts["routing"]["report_mode"] = mode
+    facts["sources"] = [{"id": "E1", "type": "approval", "locator": "synthetic approval", "sha256": None}]
+    facts["incident"] = {
+        "actual_impact": "confirmed", "impact_source_ids": ["E1"],
+        "nacc": {"status": "unknown", "authority": None, "source_ids": []},
+        "report_scope": {"status": "unknown", "text": None, "source_ids": []},
+        "metadata": {"report_no": None, "report_date": None, "author": None, "reviewer": None, "approver": None},
+        "approvals": [], "timeline": []}
+    return facts
+
+
+def final_facts():
+    facts = report_facts("final")
+    incident = facts["incident"]
+    incident["nacc"] = {"status": "confirmed", "authority": "synthetic quality manager", "source_ids": ["E1"]}
+    incident["report_scope"] = {"status": "confirmed", "text": "synthetic confirmed scope", "source_ids": ["E1"]}
+    incident["metadata"] = {"report_no": "SYNTHETIC-001", "report_date": "2000-01-01",
+                            "author": "A", "reviewer": "B", "approver": "C"}
+    incident["site"] = {"version": "synthetic onsite v1", "environment": "synthetic customer site", "source_ids": ["E1"]}
+    incident["timeline"] = [{"event": "discovered", "value": "2000-01-01", "source_ids": ["E1"]}]
+    incident["approvals"] = [{"role": role, "person": incident["metadata"][role], "source_ids": ["E1"]}
+                             for role in ("author", "reviewer", "approver")]
+    for stage in ("static_checks", "runtime_checks", "deployment", "customer_recovery"):
+        facts["delivery"][stage] = {"status": "not-applicable", "check_ids": [], "reason": "Synthetic archival scenario; no software action"}
+    return facts
+
+
+class FactsTests(unittest.TestCase):
+    def assert_rejected(self, facts, message):
+        self.assertTrue(any(message in x for x in workflow.validate_facts(facts)), message)
+
+    def test_eight_scenarios_can_use_lightweight_contract(self):
+        for scenario in ("feature", "bug", "security-remediation", "research", "refactor",
+                         "integration", "document-maintenance", "training"):
+            with self.subTest(scenario=scenario):
+                facts = base()
+                facts["routing"]["scenario"] = scenario
+                self.assertEqual([], workflow.validate_facts(facts))
+
+    def test_unapproved_draft_is_allowed_but_final_is_rejected(self):
+        facts = report_facts()
+        self.assertEqual([], workflow.validate_facts(facts))
+        facts["routing"]["report_mode"] = "final"
+        self.assert_rejected(facts, "NACC decision")
+        self.assert_rejected(facts, "approval evidence")
+
+    def test_impact_is_not_inferred_from_report_request(self):
+        facts = report_facts()
+        facts["incident"]["actual_impact"] = "unknown"
+        self.assert_rejected(facts, "actual impact")
+
+    def test_complete_final_requires_no_blocking_open_todo(self):
+        facts = final_facts()
+        self.assertEqual([], workflow.validate_facts(facts))
+        facts["todos"] = [{"id": "T1", "text": "Missing recovery evidence", "owner": None,
+                           "due": None, "status": "open", "blocks_final": True, "source_ids": []}]
+        self.assert_rejected(facts, "blocking TODO")
+        facts["todos"][0]["status"] = "closed"
+        self.assert_rejected(facts, "closed without evidence")
+
+    def test_approval_person_must_match_metadata(self):
+        facts = final_facts()
+        facts["incident"]["approvals"][1]["person"] = "Other"
+        self.assert_rejected(facts, "metadata/approval mismatch")
+
+    def test_unfinished_formal_report_needs_approved_follow_up(self):
+        facts = final_facts()
+        facts["delivery"]["customer_recovery"]["status"] = "not-run"
+        facts["delivery"]["customer_recovery"]["reason"] = "Customer has not replied"
+        self.assert_rejected(facts, "approved follow-up evidence")
+        facts["todos"] = [{"id": "T1", "text": "Obtain customer recovery confirmation", "owner": "A",
+                           "due": "2000-01-02", "status": "open", "blocks_final": False, "source_ids": []}]
+        facts["incident"]["remaining_work_approval"] = {"authority": "C", "source_ids": ["E1"],
+                                                       "follow_up": [{"stage": "customer_recovery", "todo_id": "T1"}]}
+        self.assertEqual([], workflow.validate_facts(facts))
+        self.assertEqual("not-run", facts["delivery"]["customer_recovery"]["status"])
+
+    def test_final_missing_site_version_cannot_be_bypassed_by_signatures(self):
+        facts = final_facts()
+        del facts["incident"]["site"]
+        facts["incident"]["timeline"] = []
+        self.assert_rejected(facts, "actual site version")
+        self.assert_rejected(facts, "actual site timeline")
+
+    def test_approval_must_cover_each_unfinished_stage_with_open_work(self):
+        facts = final_facts()
+        for stage in ("runtime_checks", "customer_recovery"):
+            facts["delivery"][stage] = {"status": "not-run", "check_ids": [], "reason": "pending"}
+        facts["todos"] = [{"id": "T1", "text": "follow up", "owner": "A", "due": "2000-01-02",
+                           "status": "open", "blocks_final": False, "source_ids": []}]
+        facts["incident"]["remaining_work_approval"] = {"authority": "C", "source_ids": ["E1"],
+                                                       "follow_up": [{"stage": "customer_recovery", "todo_id": "T1"}]}
+        self.assert_rejected(facts, "cover every unfinished stage")
+        facts["incident"]["remaining_work_approval"]["follow_up"].append({"stage": "runtime_checks", "todo_id": "T1"})
+        facts["todos"][0].update(status="closed", source_ids=["E1"])
+        self.assert_rejected(facts, "open TODO")
+
+    def test_git_time_is_not_site_time_and_invalid_time_is_not_a_fact(self):
+        facts = report_facts()
+        facts["sources"][0]["type"] = "git"
+        facts["incident"]["timeline"] = [{"event": "incident-onset", "value": "2000-01-01", "source_ids": ["E1"]}]
+        self.assert_rejected(facts, "Git metadata cannot")
+        facts["incident"]["timeline"][0]["value"] = "2000-02-30"
+        self.assert_rejected(facts, "real ISO date")
+
+    def test_duplicate_json_keys_are_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "ambiguous.json"
+            path.write_text('{"status":"failed","status":"passed"}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+                workflow.load_json(path)
+
+    def test_fractional_site_times_keep_original_precision(self):
+        facts = report_facts()
+        for value in ("2000-01-01T09:00:00.123+08:00", "2000-01-01T09:00:00.123456Z"):
+            with self.subTest(value=value):
+                facts["incident"]["timeline"] = [{"event": "discovered", "value": value, "source_ids": ["E1"]}]
+                self.assertEqual([], workflow.validate_facts(facts))
+                self.assertEqual(value, facts["incident"]["timeline"][0]["value"])
+
+    def test_zero_or_skipped_only_tests_cannot_pass(self):
+        facts = runtime_facts()
+        for total, skipped in ((0, 0), (9, 9)):
+            with self.subTest(total=total):
+                facts["checks"][0]["executed_cases"] = 0
+                facts["checks"][0]["case_counts"].update(total=total, skipped=skipped)
+                self.assert_rejected(facts, "zero/unknown executed cases")
+
+    def test_test_failure_ignored_by_build_is_not_passed(self):
+        facts = runtime_facts()
+        facts["checks"][0]["case_counts"]["failures"] = 1
+        self.assert_rejected(facts, "failures/errors cannot be passed")
+
+    def test_document_qa_cannot_promote_runtime(self):
+        facts = runtime_facts()
+        facts["checks"][0]["kind"] = "document"
+        self.assert_rejected(facts, "wrong check kind")
+
+    def test_failed_check_cannot_be_hidden_from_stage(self):
+        facts = runtime_facts()
+        failure = copy.deepcopy(facts["checks"][0])
+        failure.update(id="C2", status="failed", exit_code=1)
+        facts["checks"].append(failure)
+        self.assert_rejected(facts, "not a selected subset")
+        facts["delivery"]["runtime_checks"]["check_ids"].append("C2")
+        self.assert_rejected(facts, "cannot promote")
+
+    def test_not_run_cannot_have_execution_result(self):
+        facts = runtime_facts()
+        facts["checks"][0]["status"] = "not-run"
+        facts["checks"][0]["reason"] = "prohibited"
+        self.assert_rejected(facts, "unexecuted state has executed cases")
+        self.assert_rejected(facts, "not-run has an exit code")
+
+    def test_version_and_evidence_are_required_for_passed(self):
+        facts = runtime_facts()
+        facts["checks"][0]["version"] = None
+        facts["checks"][0]["source_ids"] = ["Missing"]
+        self.assert_rejected(facts, "executed result needs")
+        self.assert_rejected(facts, "unknown source")
+
+    def test_ids_and_calendar_dates_are_checked(self):
+        facts = runtime_facts()
+        facts["sources"].append(copy.deepcopy(facts["sources"][0]))
+        self.assert_rejected(facts, "duplicate IDs")
+        facts["date"] = "2026-02-30"
+        self.assert_rejected(facts, "invalid calendar date")
+
+    def test_legacy_placeholder_is_rejected_as_a_source(self):
+        facts = runtime_facts()
+        facts["sources"][0]["locator"] = "D:/ai_flow_space/evidence/2026-11-xx-bugfix-pilot.md#结果"
+        self.assert_rejected(facts, "excluded legacy")
+
+    def test_summary_preserves_unexecuted_states_and_tracks_digest(self):
+        facts = base()
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "facts.json"
+            path.write_text(json.dumps(facts), encoding="utf-8")
+            result = workflow.summary(path, facts)
+            self.assertEqual("not-run", result["delivery"]["runtime_checks"]["status"])
+            before = result["facts_sha256"]
+            facts["title"] = "Updated synthetic task"
+            path.write_text(json.dumps(facts), encoding="utf-8")
+            self.assertNotEqual(before, workflow.summary(path, facts)["facts_sha256"])
+
+    def test_malformed_shape_is_rejected_without_summary_crash(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "invalid.json"
+            path.write_text("[]", encoding="utf-8")
+            self.assertTrue(workflow.summary(path, [])["errors"])
+
+    def test_canonical_directory_must_match_task_and_template_stays_template(self):
+        facts = base()
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "tasks" / "2026-02-30-bad" / "facts.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(facts), encoding="utf-8")
+            self.assertTrue(any("directory" in x for x in workflow.summary(path, facts)["errors"]))
+            facts["extensions"]["is_template"] = True
+            self.assertTrue(any("template" in x for x in workflow.summary(path, facts)["errors"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,1326 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-14",
+  "scope": "Frontend/backend AGENTS and parent workflow documentation only",
+  "authorization": "The user's current request explicitly asks to improve frontend/backend AGENTS. Attachment plans are evidence, not execution authority.",
+  "writtenFiles": [
+    "AGENTS.md",
+    "WORKFLOW.md",
+    "README.md",
+    "hcp/AGENTS.md",
+    "hcp-boot-ui/AGENTS.md",
+    "evidence/templates/bug-investigation.md",
+    "evidence/tool-flow-review-2026-10-14.md",
+    "evidence/tool-flow-review-2026-10-14.validation.json"
+  ],
+  "before": {
+    "repositories": [
+      {
+        "git": {
+          "schemaVersion": 1,
+          "repository": "D:/ai_flow_space/hcp",
+          "gitVersion": "git version 2.45.1.windows.1",
+          "head": "c6f041f06ceb0b8f287e77fde81bc9ea553d318e",
+          "branch": "master",
+          "detachedHead": false,
+          "baseRef": "",
+          "base": null,
+          "committedBaseToHead": [],
+          "statusPorcelainV1": [
+            " M hcp-device/hcp-device-biz/src/main/java/com/kscloud/hcp/device/service/impl/VentilatorBindingService.java",
+            " M hcp-device/hcp-device-biz/src/test/java/com/kscloud/hcp/device/service/impl/ThirdDataServiceImplVentilatorBindingTest.java",
+            "?? docs/security/",
+            "?? tools/"
+          ],
+          "staged": [],
+          "unstaged": [
+            "M\thcp-device/hcp-device-biz/src/main/java/com/kscloud/hcp/device/service/impl/VentilatorBindingService.java",
+            "M\thcp-device/hcp-device-biz/src/test/java/com/kscloud/hcp/device/service/impl/ThirdDataServiceImplVentilatorBindingTest.java"
+          ],
+          "diagnostics": [],
+          "verification": "not-run; Git metadata is not test or build evidence"
+        },
+        "protectedFiles": [
+          {
+            "path": "hcp-device/hcp-device-biz/src/main/java/com/kscloud/hcp/device/service/impl/VentilatorBindingService.java",
+            "sha256": "de1eabb1e6b973b98ec918762ae399365501a216253eb26b0472c1599c2fdb2e"
+          },
+          {
+            "path": "hcp-device/hcp-device-biz/src/test/java/com/kscloud/hcp/device/service/impl/ThirdDataServiceImplVentilatorBindingTest.java",
+            "sha256": "c0e9c7b2e2e8e87be179f34e31cbe858858adc63cde9b082c2a090df11c191e1"
+          },
+          {
+            "path": "tools/__init__.py",
+            "sha256": "b13fe24ba715ad6d5501a99790630d5101af6ca9d2845b816a7fddc471b71689"
+          },
+          {
+            "path": "tools/threat_dragon_engine/__init__.py",
+            "sha256": "d3c103521c354e42e475f8fe5ed2cfc6f43aca1dd3c1019e6882674445f31b08"
+          },
+          {
+            "path": "tools/threat_dragon_engine/cli.py",
+            "sha256": "833ea78f0830327e8eead8ff39ce911a7674bff1344f59b3664b8037de28df11"
+          },
+          {
+            "path": "tools/threat_dragon_engine/projects/__init__.py",
+            "sha256": "f0c0af0601c419239e9da7cac3d72b7b312717a06b69f10f085a95546dae8093"
+          },
+          {
+            "path": "tools/threat_dragon_engine/sync/__init__.py",
+            "sha256": "af7f902d2542c9493d7240ba97b31649503fd350e4fb7c9f570aac896a681dc9"
+          },
+          {
+            "path": "tools/threat_dragon_engine/sync/merger.py",
+            "sha256": "ab3ddc6d7ff08257cc5f06c880a04af8ae9702796367513381f6eac0ea61bf51"
+          },
+          {
+            "path": "tools/threat_dragon_engine/reporter/__init__.py",
+            "sha256": "8f121220210e1a661996fc8a95f09fc355a1a8508bbf97ed7e5602772bd7c4bc"
+          },
+          {
+            "path": "tools/threat_dragon_engine/reporter/markdown.py",
+            "sha256": "f029732438b4ea10b3121866c0f0904e90ea2c8b0a043a365b4755840373695b"
+          },
+          {
+            "path": "tools/threat_dragon_engine/layout/__init__.py",
+            "sha256": "15124e15c561b83e5d056760868619f5b88ecab823850c0f0a58eefa9eaa7480"
+          },
+          {
+            "path": "tools/threat_dragon_engine/layout/router.py",
+            "sha256": "49bfea09010d33882218e7c07f6e7f26ecbf80c0495a6a404db3c707bfab316c"
+          },
+          {
+            "path": "tools/threat_dragon_engine/layout/engine.py",
+            "sha256": "a0ac4a4a8967e29309caffb476af13c3027c0b0b2e42ccdb5edbbc21e35771f7"
+          },
+          {
+            "path": "tools/threat_dragon_engine/projects/hcp/__init__.py",
+            "sha256": "08f9d4e8079c31c1c7847b3a112991ae84f194b4b291e294d7d789fe282afa39"
+          },
+          {
+            "path": "tools/threat_dragon_engine/projects/hcp/data.py",
+            "sha256": "5bef0310989bf8d305cfe256c3d17f4a2d971dbfa326e1099a8e42f32db873c3"
+          },
+          {
+            "path": "tools/threat_dragon_engine/core/stride.py",
+            "sha256": "fec957bd77e50545ce73c27e5730d667569fbcd67e2eb7fc387aea225cc63af5"
+          },
+          {
+            "path": "tools/threat_dragon_engine/core/models.py",
+            "sha256": "7781ea85dd86f0d24df175dc06e1acb3b88175ec4b31e3558e967308523d5908"
+          },
+          {
+            "path": "tools/threat_dragon_engine/core/validator.py",
+            "sha256": "c9d3b78871638e4a74c2560e8d996ceec30a932cfbcb0301c2bd07157f08066a"
+          },
+          {
+            "path": "tools/threat_dragon_engine/core/__init__.py",
+            "sha256": "61db8fc7ef2877f2f42a4c43ef098811bfb725032ee30425695035c19dfa1d87"
+          },
+          {
+            "path": "docs/security/threat-model/validation.md",
+            "sha256": "7f8e47fc56706cba39a5f452702d678e24f3645750a281c953cf4034cb1d8b9b"
+          },
+          {
+            "path": "docs/security/threat-model/threat-report.md",
+            "sha256": "6de2f21982cf772c1ad1381b049987c5c07c3e0527c9c9f1974448d13944cc93"
+          },
+          {
+            "path": "docs/security/threat-model/threat-model.json",
+            "sha256": "7abf93163948e00803ac065d6c32b8702fb9171ba365dcd67eb02e7f5711923a"
+          },
+          {
+            "path": "docs/security/threat-model/threat-dragon-v2.schema.json",
+            "sha256": "9567284b86199dbc33276deb68e2ff92a4c23c8de2c50af4f7927719c950489d"
+          },
+          {
+            "path": "docs/security/threat-model/sync_to_ai_flow_space.py",
+            "sha256": "d0ea010246e354c88fa396f33c8c6c3772baadafc68f017f5a9ea645f3be9d2c"
+          },
+          {
+            "path": "docs/security/threat-model/risk-register.md",
+            "sha256": "cf56a79a8fc87b7d438a0799ac29d9a4c42be2ee05de974a6fbd3961222a694a"
+          },
+          {
+            "path": "docs/security/threat-model/README.md",
+            "sha256": "bc73da53b9039d99b0f771863b5bdce2dc0799d18ef8f9b8b9dfe4ff89f441f3"
+          },
+          {
+            "path": "docs/security/threat-model/generate_hcp_threat_model.py",
+            "sha256": "3e6a9f3dfb483aee5cfed28cce177cae49d1ae7f6e32cb6ffc8486921ad84a50"
+          },
+          {
+            "path": "docs/security/threat-model/check_model_health.py",
+            "sha256": "b32d747cc143e8353318d4b0a6ce523ba51023c855e25e9903c9dad74d1a4e40"
+          }
+        ],
+        "gitMetadata": [
+          {
+            "path": "HEAD",
+            "sha256": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10"
+          },
+          {
+            "path": "index",
+            "sha256": "c9e00152460600ee9b34e35640f2ae4a3e73120c4c82b18bf69df4e9c4fecb15"
+          },
+          {
+            "path": "packed-refs",
+            "sha256": "2d31f1e2f0f3c054504fc6abb87b430c1b4fbd22a4cf42d924f021b13cf9d44b"
+          },
+          {
+            "path": "refs/heads/master",
+            "sha256": "7784b9f223ca287a055809acd903cfe9799e5b893cc729ccc96b2ffc02ceff3d"
+          },
+          {
+            "path": "refs/remotes/origin/HEAD",
+            "sha256": "cdc65e67690c4c6475174e5ec662b70655246a2f3924354778835ab3be70aa76"
+          }
+        ]
+      },
+      {
+        "git": {
+          "schemaVersion": 1,
+          "repository": "D:/ai_flow_space/hcp-boot-ui",
+          "gitVersion": "git version 2.45.1.windows.1",
+          "head": "94ff87b0883586b7a278294918247396caf775c0",
+          "branch": "master",
+          "detachedHead": false,
+          "baseRef": "",
+          "base": null,
+          "committedBaseToHead": [],
+          "statusPorcelainV1": [],
+          "staged": [],
+          "unstaged": [],
+          "diagnostics": [],
+          "verification": "not-run; Git metadata is not test or build evidence"
+        },
+        "protectedFiles": [],
+        "gitMetadata": [
+          {
+            "path": "HEAD",
+            "sha256": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10"
+          },
+          {
+            "path": "index",
+            "sha256": "b950014e4f5f7c1e26ffb17fd4e9d83020ea60e6fb60a5196ee2b000bdc73f8f"
+          },
+          {
+            "path": "packed-refs",
+            "sha256": "73097b96733f77729fddb32f8ad3437bbbe357a84fc8a4437d10f24c710d95a6"
+          },
+          {
+            "path": "refs/heads/master",
+            "sha256": "f01eb846c0e5a298aa1fdddebc433a47bb437c6b8f0f576848e97e867f612c0f"
+          },
+          {
+            "path": "refs/remotes/origin/HEAD",
+            "sha256": "cdc65e67690c4c6475174e5ec662b70655246a2f3924354778835ab3be70aa76"
+          }
+        ]
+      },
+      {
+        "git": {
+          "schemaVersion": 1,
+          "repository": "D:/ai_flow_space/hcp-docs",
+          "gitVersion": "git version 2.45.1.windows.1",
+          "head": "9cdb8061163852fa6e992a20fda175b9625325ff",
+          "branch": "main",
+          "detachedHead": false,
+          "baseRef": "",
+          "base": null,
+          "committedBaseToHead": [],
+          "statusPorcelainV1": [],
+          "staged": [],
+          "unstaged": [],
+          "diagnostics": [],
+          "verification": "not-run; Git metadata is not test or build evidence"
+        },
+        "protectedFiles": [],
+        "gitMetadata": [
+          {
+            "path": "HEAD",
+            "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"
+          },
+          {
+            "path": "index",
+            "sha256": "58b81db896a32adb0e2587b404b61151b2d29bcb228ed5491eb5df23099d74f8"
+          },
+          {
+            "path": "packed-refs",
+            "sha256": "d536ca770fd1c21d4963082b6501bee25ff9a26d77d91a3bea1c00325abd50a1"
+          },
+          {
+            "path": "refs/heads/main",
+            "sha256": "7dddc478190edbe2d0c14f539620d6a8000b5b0f0b206e1efc0eda01df3f212f"
+          },
+          {
+            "path": "refs/remotes/origin/HEAD",
+            "sha256": "2bb6a24aa0fc6c484100f5d51a29bbad841cd2c755f5d93faa204e5dbb4eb2b4"
+          }
+        ]
+      },
+      {
+        "git": {
+          "schemaVersion": 1,
+          "repository": "D:/ai_flow_space/doc-tool",
+          "gitVersion": "git version 2.45.1.windows.1",
+          "head": "30bce58e9b27d90b39bd62657bb51a631e995b6f",
+          "branch": "main",
+          "detachedHead": false,
+          "baseRef": "",
+          "base": null,
+          "committedBaseToHead": [],
+          "statusPorcelainV1": [],
+          "staged": [],
+          "unstaged": [],
+          "diagnostics": [],
+          "verification": "not-run; Git metadata is not test or build evidence"
+        },
+        "protectedFiles": [],
+        "gitMetadata": [
+          {
+            "path": "HEAD",
+            "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"
+          },
+          {
+            "path": "index",
+            "sha256": "1303b65907fdacddd1841398e51b8a8bf158510123945101741df9960f06019b"
+          },
+          {
+            "path": "packed-refs",
+            "sha256": "39a0c8c0595d70dba437dd8e725ddb518079964deb7ad8b24596d9ff1d85da52"
+          },
+          {
+            "path": "refs/heads/main",
+            "sha256": "84bea0b036d1c3b6875d001624d045e656ae65c6dc1aa02d02687c5f46a49d89"
+          },
+          {
+            "path": "refs/remotes/origin/HEAD",
+            "sha256": "2bb6a24aa0fc6c484100f5d51a29bbad841cd2c755f5d93faa204e5dbb4eb2b4"
+          },
+          {
+            "path": "refs/remotes/origin/main",
+            "sha256": "84bea0b036d1c3b6875d001624d045e656ae65c6dc1aa02d02687c5f46a49d89"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "77708e089472206ae87944cd6eafbfb87e9597eb877548b8c8612fd9a1890f41",
+        "bytes": 2247,
+        "lines": 26
+      },
+      {
+        "path": "WORKFLOW.md",
+        "sha256": "f72286509ee997e14d96a0dc9a3ff6bf95749313a34b45b8d92863e591bac544",
+        "bytes": 10513,
+        "lines": 95
+      },
+      {
+        "path": "README.md",
+        "sha256": "549e667707c58055a17fd539934efd70ce106f2758a92f5b5667b566fef351a3",
+        "bytes": 11056,
+        "lines": 179
+      },
+      {
+        "path": "hcp/AGENTS.md",
+        "sha256": "0b1f09aac5ecdda72dff62e30e502e7bc8442978c232616124cc2581773211c3",
+        "bytes": 21367,
+        "lines": 396
+      }
+    ],
+    "frontendAgentsExists": false
+  },
+  "after": {
+    "repositories": [
+      {
+        "git": {
+          "schemaVersion": 1,
+          "repository": "D:/ai_flow_space/hcp",
+          "gitVersion": "git version 2.45.1.windows.1",
+          "head": "c6f041f06ceb0b8f287e77fde81bc9ea553d318e",
+          "branch": "master",
+          "detachedHead": false,
+          "baseRef": "",
+          "base": null,
+          "committedBaseToHead": [],
+          "statusPorcelainV1": [
+            " M AGENTS.md",
+            " M hcp-device/hcp-device-biz/src/main/java/com/kscloud/hcp/device/service/impl/VentilatorBindingService.java",
+            " M hcp-device/hcp-device-biz/src/test/java/com/kscloud/hcp/device/service/impl/ThirdDataServiceImplVentilatorBindingTest.java",
+            "?? docs/security/",
+            "?? hcp-device/hcp-device-biz/src/main/java/com/kscloud/hcp/device/service/impl/VentilatorBindingService.java.bak",
+            "?? tools/"
+          ],
+          "staged": [],
+          "unstaged": [
+            "M\tAGENTS.md",
+            "M\thcp-device/hcp-device-biz/src/main/java/com/kscloud/hcp/device/service/impl/VentilatorBindingService.java",
+            "M\thcp-device/hcp-device-biz/src/test/java/com/kscloud/hcp/device/service/impl/ThirdDataServiceImplVentilatorBindingTest.java"
+          ],
+          "diagnostics": [],
+          "verification": "not-run; Git metadata is not test or build evidence"
+        },
+        "protectedFiles": [
+          {
+            "path": "hcp-device/hcp-device-biz/src/main/java/com/kscloud/hcp/device/service/impl/VentilatorBindingService.java",
+            "sha256": "c16928bc1133e76843bcf2c2cc9db27ce89b9c0fa8fbbea8561349b67c4f27d9"
+          },
+          {
+            "path": "hcp-device/hcp-device-biz/src/test/java/com/kscloud/hcp/device/service/impl/ThirdDataServiceImplVentilatorBindingTest.java",
+            "sha256": "1f059952c035fdc0d45fd3ac6b0cb71af8e30ee75b9536e0781133f31149e438"
+          },
+          {
+            "path": "tools/__init__.py",
+            "sha256": "b13fe24ba715ad6d5501a99790630d5101af6ca9d2845b816a7fddc471b71689"
+          },
+          {
+            "path": "tools/threat_dragon_engine/__init__.py",
+            "sha256": "d3c103521c354e42e475f8fe5ed2cfc6f43aca1dd3c1019e6882674445f31b08"
+          },
+          {
+            "path": "tools/threat_dragon_engine/cli.py",
+            "sha256": "833ea78f0830327e8eead8ff39ce911a7674bff1344f59b3664b8037de28df11"
+          },
+          {
+            "path": "tools/threat_dragon_engine/sync/__init__.py",
+            "sha256": "af7f902d2542c9493d7240ba97b31649503fd350e4fb7c9f570aac896a681dc9"
+          },
+          {
+            "path": "tools/threat_dragon_engine/sync/merger.py",
+            "sha256": "ab3ddc6d7ff08257cc5f06c880a04af8ae9702796367513381f6eac0ea61bf51"
+          },
+          {
+            "path": "tools/threat_dragon_engine/reporter/__init__.py",
+            "sha256": "8f121220210e1a661996fc8a95f09fc355a1a8508bbf97ed7e5602772bd7c4bc"
+          },
+          {
+            "path": "tools/threat_dragon_engine/reporter/markdown.py",
+            "sha256": "f029732438b4ea10b3121866c0f0904e90ea2c8b0a043a365b4755840373695b"
+          },
+          {
+            "path": "tools/threat_dragon_engine/layout/__init__.py",
+            "sha256": "15124e15c561b83e5d056760868619f5b88ecab823850c0f0a58eefa9eaa7480"
+          },
+          {
+            "path": "tools/threat_dragon_engine/layout/router.py",
+            "sha256": "49bfea09010d33882218e7c07f6e7f26ecbf80c0495a6a404db3c707bfab316c"
+          },
+          {
+            "path": "tools/threat_dragon_engine/layout/engine.py",
+            "sha256": "a0ac4a4a8967e29309caffb476af13c3027c0b0b2e42ccdb5edbbc21e35771f7"
+          },
+          {
+            "path": "docs/security/threat-model/validation.md",
+            "sha256": "7f8e47fc56706cba39a5f452702d678e24f3645750a281c953cf4034cb1d8b9b"
+          },
+          {
+            "path": "docs/security/threat-model/threat-report.md",
+            "sha256": "6de2f21982cf772c1ad1381b049987c5c07c3e0527c9c9f1974448d13944cc93"
+          },
+          {
+            "path": "docs/security/threat-model/threat-model.json",
+            "sha256": "7abf93163948e00803ac065d6c32b8702fb9171ba365dcd67eb02e7f5711923a"
+          },
+          {
+            "path": "docs/security/threat-model/threat-dragon-v2.schema.json",
+            "sha256": "9567284b86199dbc33276deb68e2ff92a4c23c8de2c50af4f7927719c950489d"
+          },
+          {
+            "path": "docs/security/threat-model/sync_to_ai_flow_space.py",
+            "sha256": "d0ea010246e354c88fa396f33c8c6c3772baadafc68f017f5a9ea645f3be9d2c"
+          },
+          {
+            "path": "docs/security/threat-model/risk-register.md",
+            "sha256": "cf56a79a8fc87b7d438a0799ac29d9a4c42be2ee05de974a6fbd3961222a694a"
+          },
+          {
+            "path": "docs/security/threat-model/README.md",
+            "sha256": "bc73da53b9039d99b0f771863b5bdce2dc0799d18ef8f9b8b9dfe4ff89f441f3"
+          },
+          {
+            "path": "docs/security/threat-model/generate_hcp_threat_model.py",
+            "sha256": "3e6a9f3dfb483aee5cfed28cce177cae49d1ae7f6e32cb6ffc8486921ad84a50"
+          },
+          {
+            "path": "docs/security/threat-model/check_model_health.py",
+            "sha256": "b32d747cc143e8353318d4b0a6ce523ba51023c855e25e9903c9dad74d1a4e40"
+          },
+          {
+            "path": "tools/threat_dragon_engine/core/__init__.py",
+            "sha256": "61db8fc7ef2877f2f42a4c43ef098811bfb725032ee30425695035c19dfa1d87"
+          },
+          {
+            "path": "tools/threat_dragon_engine/projects/__init__.py",
+            "sha256": "f0c0af0601c419239e9da7cac3d72b7b312717a06b69f10f085a95546dae8093"
+          },
+          {
+            "path": "tools/threat_dragon_engine/core/validator.py",
+            "sha256": "c9d3b78871638e4a74c2560e8d996ceec30a932cfbcb0301c2bd07157f08066a"
+          },
+          {
+            "path": "tools/threat_dragon_engine/core/stride.py",
+            "sha256": "fec957bd77e50545ce73c27e5730d667569fbcd67e2eb7fc387aea225cc63af5"
+          },
+          {
+            "path": "tools/threat_dragon_engine/core/models.py",
+            "sha256": "7781ea85dd86f0d24df175dc06e1acb3b88175ec4b31e3558e967308523d5908"
+          },
+          {
+            "path": "tools/threat_dragon_engine/projects/hcp/__init__.py",
+            "sha256": "08f9d4e8079c31c1c7847b3a112991ae84f194b4b291e294d7d789fe282afa39"
+          },
+          {
+            "path": "tools/threat_dragon_engine/projects/hcp/data.py",
+            "sha256": "5bef0310989bf8d305cfe256c3d17f4a2d971dbfa326e1099a8e42f32db873c3"
+          }
+        ],
+        "gitMetadata": [
+          {
+            "path": "HEAD",
+            "sha256": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10"
+          },
+          {
+            "path": "index",
+            "sha256": "bbe062a4f59a6d7c7ca5188243549b3c6e50caa8778a0561c5a8fb8c9bc313aa"
+          },
+          {
+            "path": "packed-refs",
+            "sha256": "2d31f1e2f0f3c054504fc6abb87b430c1b4fbd22a4cf42d924f021b13cf9d44b"
+          },
+          {
+            "path": "refs/heads/master",
+            "sha256": "7784b9f223ca287a055809acd903cfe9799e5b893cc729ccc96b2ffc02ceff3d"
+          },
+          {
+            "path": "refs/remotes/origin/HEAD",
+            "sha256": "cdc65e67690c4c6475174e5ec662b70655246a2f3924354778835ab3be70aa76"
+          }
+        ]
+      },
+      {
+        "git": {
+          "schemaVersion": 1,
+          "repository": "D:/ai_flow_space/hcp-boot-ui",
+          "gitVersion": "git version 2.45.1.windows.1",
+          "head": "94ff87b0883586b7a278294918247396caf775c0",
+          "branch": "master",
+          "detachedHead": false,
+          "baseRef": "",
+          "base": null,
+          "committedBaseToHead": [],
+          "statusPorcelainV1": [
+            "?? AGENTS.md"
+          ],
+          "staged": [],
+          "unstaged": [],
+          "diagnostics": [],
+          "verification": "not-run; Git metadata is not test or build evidence"
+        },
+        "protectedFiles": [],
+        "gitMetadata": [
+          {
+            "path": "HEAD",
+            "sha256": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10"
+          },
+          {
+            "path": "index",
+            "sha256": "b950014e4f5f7c1e26ffb17fd4e9d83020ea60e6fb60a5196ee2b000bdc73f8f"
+          },
+          {
+            "path": "packed-refs",
+            "sha256": "73097b96733f77729fddb32f8ad3437bbbe357a84fc8a4437d10f24c710d95a6"
+          },
+          {
+            "path": "refs/heads/master",
+            "sha256": "f01eb846c0e5a298aa1fdddebc433a47bb437c6b8f0f576848e97e867f612c0f"
+          },
+          {
+            "path": "refs/remotes/origin/HEAD",
+            "sha256": "cdc65e67690c4c6475174e5ec662b70655246a2f3924354778835ab3be70aa76"
+          }
+        ]
+      },
+      {
+        "git": {
+          "schemaVersion": 1,
+          "repository": "D:/ai_flow_space/hcp-docs",
+          "gitVersion": "git version 2.45.1.windows.1",
+          "head": "9cdb8061163852fa6e992a20fda175b9625325ff",
+          "branch": "main",
+          "detachedHead": false,
+          "baseRef": "",
+          "base": null,
+          "committedBaseToHead": [],
+          "statusPorcelainV1": [],
+          "staged": [],
+          "unstaged": [],
+          "diagnostics": [],
+          "verification": "not-run; Git metadata is not test or build evidence"
+        },
+        "protectedFiles": [],
+        "gitMetadata": [
+          {
+            "path": "HEAD",
+            "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"
+          },
+          {
+            "path": "index",
+            "sha256": "58b81db896a32adb0e2587b404b61151b2d29bcb228ed5491eb5df23099d74f8"
+          },
+          {
+            "path": "packed-refs",
+            "sha256": "d536ca770fd1c21d4963082b6501bee25ff9a26d77d91a3bea1c00325abd50a1"
+          },
+          {
+            "path": "refs/heads/main",
+            "sha256": "7dddc478190edbe2d0c14f539620d6a8000b5b0f0b206e1efc0eda01df3f212f"
+          },
+          {
+            "path": "refs/remotes/origin/HEAD",
+            "sha256": "2bb6a24aa0fc6c484100f5d51a29bbad841cd2c755f5d93faa204e5dbb4eb2b4"
+          }
+        ]
+      },
+      {
+        "git": {
+          "schemaVersion": 1,
+          "repository": "D:/ai_flow_space/doc-tool",
+          "gitVersion": "git version 2.45.1.windows.1",
+          "head": "30bce58e9b27d90b39bd62657bb51a631e995b6f",
+          "branch": "main",
+          "detachedHead": false,
+          "baseRef": "",
+          "base": null,
+          "committedBaseToHead": [],
+          "statusPorcelainV1": [],
+          "staged": [],
+          "unstaged": [],
+          "diagnostics": [],
+          "verification": "not-run; Git metadata is not test or build evidence"
+        },
+        "protectedFiles": [],
+        "gitMetadata": [
+          {
+            "path": "HEAD",
+            "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"
+          },
+          {
+            "path": "index",
+            "sha256": "1303b65907fdacddd1841398e51b8a8bf158510123945101741df9960f06019b"
+          },
+          {
+            "path": "packed-refs",
+            "sha256": "39a0c8c0595d70dba437dd8e725ddb518079964deb7ad8b24596d9ff1d85da52"
+          },
+          {
+            "path": "refs/heads/main",
+            "sha256": "84bea0b036d1c3b6875d001624d045e656ae65c6dc1aa02d02687c5f46a49d89"
+          },
+          {
+            "path": "refs/remotes/origin/HEAD",
+            "sha256": "2bb6a24aa0fc6c484100f5d51a29bbad841cd2c755f5d93faa204e5dbb4eb2b4"
+          },
+          {
+            "path": "refs/remotes/origin/main",
+            "sha256": "84bea0b036d1c3b6875d001624d045e656ae65c6dc1aa02d02687c5f46a49d89"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "9eb32d62e102b079ef6a8a83d4abf2e919fc886fce7a100a1f7dc317d8eecb9d",
+        "bytes": 3360,
+        "lines": 30
+      },
+      {
+        "path": "WORKFLOW.md",
+        "sha256": "bbc6e96686b7c676e1cc57eceb42386e63922e9f5a4c8c0fd707a6d772879f03",
+        "bytes": 13388,
+        "lines": 110
+      },
+      {
+        "path": "README.md",
+        "sha256": "ce4a68622dfe86c75d2d67a0ac8165c1f670f911008ce0eb09915f511413b76a",
+        "bytes": 11705,
+        "lines": 181
+      },
+      {
+        "path": "hcp/AGENTS.md",
+        "sha256": "1d8baf40861a8d12b51e0ef548ab1b1e8c3070358eb97546a95a7457107a7c3e",
+        "bytes": 15644,
+        "lines": 150
+      },
+      {
+        "path": "hcp-boot-ui/AGENTS.md",
+        "sha256": "ff299c2f93a0fb06947a8a0dad42d8a41c7b5c274e309421a709f9cdd5bfa198",
+        "bytes": 13554,
+        "lines": 120
+      },
+      {
+        "path": "evidence/templates/bug-investigation.md",
+        "sha256": "ab091c18182d0c70f018cb8da8c5bb9c7d6cdc68f00774cfc0be8d2650743003",
+        "bytes": 4250,
+        "lines": 70
+      },
+      {
+        "path": "evidence/tool-flow-review-2026-10-14.md",
+        "sha256": "d9de3179b118e96a5065c8455eaddb73056569a7741ec3e6e1a16258aa085660",
+        "bytes": 16136,
+        "lines": 125
+      }
+    ],
+    "frontendAgentsExists": true
+  },
+  "checksStatus": "Documentation static checks passed; backend workspace state change observed",
+  "documentChecks": {
+    "documentsChecked": 7,
+    "localLinksChecked": 45,
+    "headingAnchorsChecked": 11,
+    "localLinkFailures": [],
+    "fenceFailures": [],
+    "utf8": [
+      {
+        "file": "AGENTS.md",
+        "validUtf8": true,
+        "bytes": 3360
+      },
+      {
+        "file": "WORKFLOW.md",
+        "validUtf8": true,
+        "bytes": 13388
+      },
+      {
+        "file": "README.md",
+        "validUtf8": true,
+        "bytes": 11705
+      },
+      {
+        "file": "hcp/AGENTS.md",
+        "validUtf8": true,
+        "bytes": 15644
+      },
+      {
+        "file": "hcp-boot-ui/AGENTS.md",
+        "validUtf8": true,
+        "bytes": 13554
+      },
+      {
+        "file": "evidence/templates/bug-investigation.md",
+        "validUtf8": true,
+        "bytes": 4250
+      },
+      {
+        "file": "evidence/tool-flow-review-2026-10-14.md",
+        "validUtf8": true,
+        "bytes": 16136
+      }
+    ],
+    "gitDiffChecks": [
+      {
+        "repository": "D:\\ai_flow_space",
+        "exitCode": 0,
+        "output": []
+      },
+      {
+        "repository": "D:\\ai_flow_space\\hcp",
+        "exitCode": 0,
+        "output": []
+      }
+    ],
+    "rootAgentBytes": 3360,
+    "rootAgentBelowHistorical5000ByteLimit": true
+  },
+  "documentCheckCommand": "$ErrorActionPreference = 'Stop'\n$workspaceRootForChecks = 'D:\\ai_flow_space'\n$docPathsForChecks = @(\n    'AGENTS.md', 'WORKFLOW.md', 'README.md', 'hcp/AGENTS.md', 'hcp-boot-ui/AGENTS.md',\n    'evidence/templates/bug-investigation.md', 'evidence/tool-flow-review-2026-10-14.md'\n)\n$localLinkFailures = @()\n$fenceFailures = @()\n$linksChecked = 0\n$anchorChecks = 0\nforeach ($relativeDocPath in $docPathsForChecks) {\n    $absoluteDocPath = Join-Path $workspaceRootForChecks $relativeDocPath\n    $docText = Get-Content -Raw -LiteralPath $absoluteDocPath\n    if (([regex]::Matches($docText, '(?m)^(?:\\x60){3}').Count % 2) -ne 0) {\n        $fenceFailures += $relativeDocPath\n    }\n    foreach ($linkMatch in [regex]::Matches($docText, '(?<!\\!)\\[[^\\]]+\\]\\(([^)]+)\\)')) {\n        $linkTarget = $linkMatch.Groups[1].Value.Trim('<', '>')\n        if ($linkTarget -match '^(https?://|app://|codex://)') { continue }\n        $linksChecked++\n        $targetParts = $linkTarget -split '#', 2\n        $localTargetPath = if ($targetParts[0]) {\n            [System.IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $absoluteDocPath) $targetParts[0]))\n        } else { $absoluteDocPath }\n        if (!(Test-Path -LiteralPath $localTargetPath)) {\n            $localLinkFailures += [ordered]@{file=$relativeDocPath;target=$linkTarget;reason='missing target'}\n            continue\n        }\n        if ($targetParts.Count -eq 2 -and $localTargetPath -match '\\.md$') {\n            $anchorChecks++\n            $expectedAnchor = [System.Uri]::UnescapeDataString($targetParts[1])\n            $targetDocText = Get-Content -Raw -LiteralPath $localTargetPath\n            $anchorsInDoc = @(\n                foreach ($headingMatch in [regex]::Matches($targetDocText, '(?m)^#{1,6}\\s+(.+)$')) {\n                    $headingValue = $headingMatch.Groups[1].Value.Trim().ToLowerInvariant()\n                    ($headingValue -replace '[^\\p{L}\\p{N}\\p{M}\\-_\\s]', '' -replace '\\s+', '-')\n                }\n            )\n            if ($anchorsInDoc -notcontains $expectedAnchor) {\n                $localLinkFailures += [ordered]@{file=$relativeDocPath;target=$linkTarget;reason='missing heading anchor'}\n            }\n        }\n    }\n}\n$utf8Checks = @(\n    foreach ($relativeDocPath in $docPathsForChecks) {\n        $filePathForCheck = Join-Path $workspaceRootForChecks $relativeDocPath\n        $strictUtf8 = [System.Text.UTF8Encoding]::new($false, $true)\n        $null = $strictUtf8.GetString([System.IO.File]::ReadAllBytes($filePathForCheck))\n        [ordered]@{file=$relativeDocPath;validUtf8=$true;bytes=(Get-Item -LiteralPath $filePathForCheck).Length}\n    }\n)\n$env:GIT_OPTIONAL_LOCKS = '0'\n$gitDiffChecks = @(\n    foreach ($repoTargetForCheck in @('D:\\ai_flow_space', 'D:\\ai_flow_space\\hcp')) {\n        $scopeArgs = if ($repoTargetForCheck -eq 'D:\\ai_flow_space\\hcp') { @('--', 'AGENTS.md') } else { @() }\n        $diffCheckOutput = @(git -C $repoTargetForCheck -c core.fsmonitor=false -c diff.external= diff --check --no-ext-diff --no-textconv @scopeArgs 2>&1)\n        [ordered]@{repository=$repoTargetForCheck;exitCode=$LASTEXITCODE;output=@($diffCheckOutput | ForEach-Object {$_.ToString()})}\n    }\n)\n$rootAgentBytes = (Get-Item -LiteralPath 'D:\\ai_flow_space\\AGENTS.md').Length\n[ordered]@{\n    documentsChecked=$docPathsForChecks.Count\n    localLinksChecked=$linksChecked\n    headingAnchorsChecked=$anchorChecks\n    localLinkFailures=$localLinkFailures\n    fenceFailures=$fenceFailures\n    utf8=$utf8Checks\n    gitDiffChecks=$gitDiffChecks\n    rootAgentBytes=$rootAgentBytes\n    rootAgentBelowHistorical5000ByteLimit=($rootAgentBytes -lt 5000)\n} | ConvertTo-Json -Depth 8",
+  "repositoryChecks": [
+    {
+      "repository": "D:/ai_flow_space/hcp",
+      "headUnchanged": true,
+      "branchUnchanged": true,
+      "stagedUnchanged": true,
+      "gitMetadataUnchanged": false,
+      "gitMetadataChanges": [
+        {
+          "path": "index",
+          "before": "c9e00152460600ee9b34e35640f2ae4a3e73120c4c82b18bf69df4e9c4fecb15",
+          "after": "bbe062a4f59a6d7c7ca5188243549b3c6e50caa8778a0561c5a8fb8c9bc313aa"
+        }
+      ],
+      "protectedFileCount": 28,
+      "protectedUnchangedCount": 26,
+      "protectedFileChanges": [
+        {
+          "path": "hcp-device/hcp-device-biz/src/main/java/com/kscloud/hcp/device/service/impl/VentilatorBindingService.java",
+          "before": "de1eabb1e6b973b98ec918762ae399365501a216253eb26b0472c1599c2fdb2e",
+          "after": "c16928bc1133e76843bcf2c2cc9db27ce89b9c0fa8fbbea8561349b67c4f27d9"
+        },
+        {
+          "path": "hcp-device/hcp-device-biz/src/test/java/com/kscloud/hcp/device/service/impl/ThirdDataServiceImplVentilatorBindingTest.java",
+          "before": "c0e9c7b2e2e8e87be179f34e31cbe858858adc63cde9b082c2a090df11c191e1",
+          "after": "1f059952c035fdc0d45fd3ac6b0cb71af8e30ee75b9536e0781133f31149e438"
+        }
+      ],
+      "beforeStatus": [
+        " M hcp-device/hcp-device-biz/src/main/java/com/kscloud/hcp/device/service/impl/VentilatorBindingService.java",
+        " M hcp-device/hcp-device-biz/src/test/java/com/kscloud/hcp/device/service/impl/ThirdDataServiceImplVentilatorBindingTest.java",
+        "?? docs/security/",
+        "?? tools/"
+      ],
+      "afterStatus": [
+        " M AGENTS.md",
+        " M hcp-device/hcp-device-biz/src/main/java/com/kscloud/hcp/device/service/impl/VentilatorBindingService.java",
+        " M hcp-device/hcp-device-biz/src/test/java/com/kscloud/hcp/device/service/impl/ThirdDataServiceImplVentilatorBindingTest.java",
+        "?? docs/security/",
+        "?? hcp-device/hcp-device-biz/src/main/java/com/kscloud/hcp/device/service/impl/VentilatorBindingService.java.bak",
+        "?? tools/"
+      ],
+      "diagnostics": []
+    },
+    {
+      "repository": "D:/ai_flow_space/hcp-boot-ui",
+      "headUnchanged": true,
+      "branchUnchanged": true,
+      "stagedUnchanged": true,
+      "gitMetadataUnchanged": true,
+      "gitMetadataChanges": [],
+      "protectedFileCount": 0,
+      "protectedUnchangedCount": 0,
+      "protectedFileChanges": [],
+      "beforeStatus": [],
+      "afterStatus": [
+        "?? AGENTS.md"
+      ],
+      "diagnostics": []
+    },
+    {
+      "repository": "D:/ai_flow_space/hcp-docs",
+      "headUnchanged": true,
+      "branchUnchanged": true,
+      "stagedUnchanged": true,
+      "gitMetadataUnchanged": true,
+      "gitMetadataChanges": [],
+      "protectedFileCount": 0,
+      "protectedUnchangedCount": 0,
+      "protectedFileChanges": [],
+      "beforeStatus": [],
+      "afterStatus": [],
+      "diagnostics": []
+    },
+    {
+      "repository": "D:/ai_flow_space/doc-tool",
+      "headUnchanged": true,
+      "branchUnchanged": true,
+      "stagedUnchanged": true,
+      "gitMetadataUnchanged": true,
+      "gitMetadataChanges": [],
+      "protectedFileCount": 0,
+      "protectedUnchangedCount": 0,
+      "protectedFileChanges": [],
+      "beforeStatus": [],
+      "afterStatus": [],
+      "diagnostics": []
+    }
+  ],
+  "observedWorkspaceChange": "During checks the two pre-existing backend Bug diffs temporarily disappeared; a later snapshot showed modifications to both again and a new VentilatorBindingService.java.bak. Their hashes and the Git index differ from the opening snapshot. Cause is unverified. No task write call targeted those files or Git metadata, and no restore/stash/checkout/reset/cleanup was attempted. Snapshots are observations, not a guarantee of subsequent workspace state.",
+  "gitWritingCommandsRun": [],
+  "historicalCommitCheck": {
+    "repository": "D:/ai_flow_space/hcp",
+    "command": "git -C D:/ai_flow_space/hcp -c core.fsmonitor=false merge-base --is-ancestor c58d592c5 HEAD",
+    "exitCode": 0,
+    "proves": "Ancestry only; not approved business baseline or runtime reproduction"
+  },
+  "openSourceCandidates": [
+    {
+      "name": "TNG/ArchUnit",
+      "url": "https://github.com/TNG/ArchUnit",
+      "archived": false,
+      "defaultBranch": "main",
+      "license": "Apache-2.0",
+      "head": "a0640ffa3ea5806c4fbab0dfbd29e363646d0fa3",
+      "headDateUtc": "2026-10-13T07:34:32Z",
+      "createdAt": "2017-04-21T08:39:20Z"
+    },
+    {
+      "name": "javierbrea/eslint-plugin-boundaries",
+      "url": "https://github.com/javierbrea/eslint-plugin-boundaries",
+      "archived": false,
+      "defaultBranch": "master",
+      "license": "MIT",
+      "head": "50f2d3193ec571569a478c811ec83171a16d11a3",
+      "headDateUtc": "2026-08-09T18:39:25Z",
+      "createdAt": "2020-06-09T13:05:33Z"
+    },
+    {
+      "name": "kucherenko/jscpd",
+      "url": "https://github.com/kucherenko/jscpd",
+      "archived": false,
+      "defaultBranch": "master",
+      "license": "MIT",
+      "head": "19f2c88515a5d3089f27de98e17d5dc6bb47985b",
+      "headDateUtc": "2026-10-12T14:07:36Z",
+      "createdAt": "2013-05-29T06:19:20Z"
+    }
+  ],
+  "upstreamInspection": {
+    "archunit": {
+      "path": "build.gradle",
+      "commit": "a0640ffa3ea5806c4fbab0dfbd29e363646d0fa3",
+      "minSupportedJava": "1.8"
+    },
+    "boundaries": {
+      "path": "packages/eslint-plugin/package.json",
+      "commit": "50f2d3193ec571569a478c811ec83171a16d11a3",
+      "packageName": "@boundaries/eslint-plugin",
+      "sourceVersion": "7.2.0",
+      "nodeEngine": ">=18.18",
+      "eslintPeer": ">=6.0.0",
+      "publicationAndLocalCompatibility": "not-verified"
+    },
+    "crossEnv": {
+      "repository": "hcp-boot-ui",
+      "path": "package-lock.json",
+      "lockedVersion": "10.1.0",
+      "nodeEngine": ">=20"
+    }
+  },
+  "diagnosticAttempts": [
+    {
+      "operation": "Read npm lock using ConvertFrom-Json",
+      "status": "failed",
+      "reason": "Root empty-key property requires -AsHashtable in PowerShell",
+      "resolution": "Re-read with -AsHashtable; cross-env version/engine verified"
+    },
+    {
+      "operation": "First composite snapshot command",
+      "status": "failed-before-execution",
+      "reason": "PowerShell subexpression lacked closing parenthesis",
+      "resolution": "Corrected command; before snapshot captured successfully before any documentation edit"
+    },
+    {
+      "operation": "First document-check functions script",
+      "status": "failed-before-execution",
+      "reason": "Unescaped Markdown fence characters in JavaScript template string",
+      "resolution": "Used regex hex escape; corrected static check completed"
+    },
+    {
+      "operation": "Read refs/stash reflog during observed state-change investigation",
+      "status": "failed",
+      "reason": "refs/stash is not present; cannot use it to attribute the change",
+      "resolution": "Cause remains unverified; recorded hashes and status without recovery"
+    },
+    {
+      "operation": "Open ArchUnit FAQ and a boundaries migration/docs URL through web",
+      "status": "unavailable",
+      "resolution": "Used official user guide and fixed public source manifests; no installation"
+    }
+  ],
+  "notRun": [
+    "Child repository builds",
+    "Child repository tests",
+    "Application runtime reproduction",
+    "doc-tool CLI/portable package execution",
+    "Candidate quality-tool execution/CI integration",
+    "Rule discovery in a fresh desktop/CLI session",
+    "Productivity measurement"
+  ],
+  "limitations": [
+    "Historical 21/187 test claims were not re-executed or validated against original JUnit reports",
+    "No whole-repository safety/compatibility certification",
+    "Protected-file comparison covers 28 pre-existing backend files plus Git metadata/status, not every repository file",
+    "Static source entry points do not prove doc-tool runtime acceptance",
+    "Markdown checks are source checks, not rendered UI/desktop discovery checks"
+  ],
+  "intermediateAfter": {
+    "repositories": [
+      {
+        "git": {
+          "schemaVersion": 1,
+          "repository": "D:/ai_flow_space/hcp",
+          "gitVersion": "git version 2.45.1.windows.1",
+          "head": "c6f041f06ceb0b8f287e77fde81bc9ea553d318e",
+          "branch": "master",
+          "detachedHead": false,
+          "baseRef": "",
+          "base": null,
+          "committedBaseToHead": [],
+          "statusPorcelainV1": [
+            " M AGENTS.md",
+            "?? docs/security/",
+            "?? tools/"
+          ],
+          "staged": [],
+          "unstaged": [
+            "M\tAGENTS.md"
+          ],
+          "diagnostics": [],
+          "verification": "not-run; Git metadata is not test or build evidence"
+        },
+        "protectedFiles": [
+          {
+            "path": "hcp-device/hcp-device-biz/src/main/java/com/kscloud/hcp/device/service/impl/VentilatorBindingService.java",
+            "sha256": "ec8cdbf877b38d16ae438db87a6e33e6691ed4ae34d4e21165faa36047113c90"
+          },
+          {
+            "path": "hcp-device/hcp-device-biz/src/test/java/com/kscloud/hcp/device/service/impl/ThirdDataServiceImplVentilatorBindingTest.java",
+            "sha256": "32a3fb6d09f5258500c0149fa1690c1fc47eca2aa786025bd88561c991991e0a"
+          },
+          {
+            "path": "tools/__init__.py",
+            "sha256": "b13fe24ba715ad6d5501a99790630d5101af6ca9d2845b816a7fddc471b71689"
+          },
+          {
+            "path": "tools/threat_dragon_engine/__init__.py",
+            "sha256": "d3c103521c354e42e475f8fe5ed2cfc6f43aca1dd3c1019e6882674445f31b08"
+          },
+          {
+            "path": "docs/security/threat-model/validation.md",
+            "sha256": "7f8e47fc56706cba39a5f452702d678e24f3645750a281c953cf4034cb1d8b9b"
+          },
+          {
+            "path": "docs/security/threat-model/threat-report.md",
+            "sha256": "6de2f21982cf772c1ad1381b049987c5c07c3e0527c9c9f1974448d13944cc93"
+          },
+          {
+            "path": "docs/security/threat-model/threat-model.json",
+            "sha256": "7abf93163948e00803ac065d6c32b8702fb9171ba365dcd67eb02e7f5711923a"
+          },
+          {
+            "path": "docs/security/threat-model/threat-dragon-v2.schema.json",
+            "sha256": "9567284b86199dbc33276deb68e2ff92a4c23c8de2c50af4f7927719c950489d"
+          },
+          {
+            "path": "docs/security/threat-model/sync_to_ai_flow_space.py",
+            "sha256": "d0ea010246e354c88fa396f33c8c6c3772baadafc68f017f5a9ea645f3be9d2c"
+          },
+          {
+            "path": "docs/security/threat-model/risk-register.md",
+            "sha256": "cf56a79a8fc87b7d438a0799ac29d9a4c42be2ee05de974a6fbd3961222a694a"
+          },
+          {
+            "path": "docs/security/threat-model/README.md",
+            "sha256": "bc73da53b9039d99b0f771863b5bdce2dc0799d18ef8f9b8b9dfe4ff89f441f3"
+          },
+          {
+            "path": "docs/security/threat-model/generate_hcp_threat_model.py",
+            "sha256": "3e6a9f3dfb483aee5cfed28cce177cae49d1ae7f6e32cb6ffc8486921ad84a50"
+          },
+          {
+            "path": "docs/security/threat-model/check_model_health.py",
+            "sha256": "b32d747cc143e8353318d4b0a6ce523ba51023c855e25e9903c9dad74d1a4e40"
+          },
+          {
+            "path": "tools/threat_dragon_engine/cli.py",
+            "sha256": "833ea78f0830327e8eead8ff39ce911a7674bff1344f59b3664b8037de28df11"
+          },
+          {
+            "path": "tools/threat_dragon_engine/sync/__init__.py",
+            "sha256": "af7f902d2542c9493d7240ba97b31649503fd350e4fb7c9f570aac896a681dc9"
+          },
+          {
+            "path": "tools/threat_dragon_engine/sync/merger.py",
+            "sha256": "ab3ddc6d7ff08257cc5f06c880a04af8ae9702796367513381f6eac0ea61bf51"
+          },
+          {
+            "path": "tools/threat_dragon_engine/layout/__init__.py",
+            "sha256": "15124e15c561b83e5d056760868619f5b88ecab823850c0f0a58eefa9eaa7480"
+          },
+          {
+            "path": "tools/threat_dragon_engine/layout/router.py",
+            "sha256": "49bfea09010d33882218e7c07f6e7f26ecbf80c0495a6a404db3c707bfab316c"
+          },
+          {
+            "path": "tools/threat_dragon_engine/layout/engine.py",
+            "sha256": "a0ac4a4a8967e29309caffb476af13c3027c0b0b2e42ccdb5edbbc21e35771f7"
+          },
+          {
+            "path": "tools/threat_dragon_engine/projects/__init__.py",
+            "sha256": "f0c0af0601c419239e9da7cac3d72b7b312717a06b69f10f085a95546dae8093"
+          },
+          {
+            "path": "tools/threat_dragon_engine/reporter/__init__.py",
+            "sha256": "8f121220210e1a661996fc8a95f09fc355a1a8508bbf97ed7e5602772bd7c4bc"
+          },
+          {
+            "path": "tools/threat_dragon_engine/reporter/markdown.py",
+            "sha256": "f029732438b4ea10b3121866c0f0904e90ea2c8b0a043a365b4755840373695b"
+          },
+          {
+            "path": "tools/threat_dragon_engine/projects/hcp/__init__.py",
+            "sha256": "08f9d4e8079c31c1c7847b3a112991ae84f194b4b291e294d7d789fe282afa39"
+          },
+          {
+            "path": "tools/threat_dragon_engine/projects/hcp/data.py",
+            "sha256": "5bef0310989bf8d305cfe256c3d17f4a2d971dbfa326e1099a8e42f32db873c3"
+          },
+          {
+            "path": "tools/threat_dragon_engine/core/models.py",
+            "sha256": "7781ea85dd86f0d24df175dc06e1acb3b88175ec4b31e3558e967308523d5908"
+          },
+          {
+            "path": "tools/threat_dragon_engine/core/__init__.py",
+            "sha256": "61db8fc7ef2877f2f42a4c43ef098811bfb725032ee30425695035c19dfa1d87"
+          },
+          {
+            "path": "tools/threat_dragon_engine/core/validator.py",
+            "sha256": "c9d3b78871638e4a74c2560e8d996ceec30a932cfbcb0301c2bd07157f08066a"
+          },
+          {
+            "path": "tools/threat_dragon_engine/core/stride.py",
+            "sha256": "fec957bd77e50545ce73c27e5730d667569fbcd67e2eb7fc387aea225cc63af5"
+          }
+        ],
+        "gitMetadata": [
+          {
+            "path": "HEAD",
+            "sha256": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10"
+          },
+          {
+            "path": "index",
+            "sha256": "bbe062a4f59a6d7c7ca5188243549b3c6e50caa8778a0561c5a8fb8c9bc313aa"
+          },
+          {
+            "path": "packed-refs",
+            "sha256": "2d31f1e2f0f3c054504fc6abb87b430c1b4fbd22a4cf42d924f021b13cf9d44b"
+          },
+          {
+            "path": "refs/heads/master",
+            "sha256": "7784b9f223ca287a055809acd903cfe9799e5b893cc729ccc96b2ffc02ceff3d"
+          },
+          {
+            "path": "refs/remotes/origin/HEAD",
+            "sha256": "cdc65e67690c4c6475174e5ec662b70655246a2f3924354778835ab3be70aa76"
+          }
+        ]
+      },
+      {
+        "git": {
+          "schemaVersion": 1,
+          "repository": "D:/ai_flow_space/hcp-boot-ui",
+          "gitVersion": "git version 2.45.1.windows.1",
+          "head": "94ff87b0883586b7a278294918247396caf775c0",
+          "branch": "master",
+          "detachedHead": false,
+          "baseRef": "",
+          "base": null,
+          "committedBaseToHead": [],
+          "statusPorcelainV1": [
+            "?? AGENTS.md"
+          ],
+          "staged": [],
+          "unstaged": [],
+          "diagnostics": [],
+          "verification": "not-run; Git metadata is not test or build evidence"
+        },
+        "protectedFiles": [],
+        "gitMetadata": [
+          {
+            "path": "HEAD",
+            "sha256": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10"
+          },
+          {
+            "path": "index",
+            "sha256": "b950014e4f5f7c1e26ffb17fd4e9d83020ea60e6fb60a5196ee2b000bdc73f8f"
+          },
+          {
+            "path": "packed-refs",
+            "sha256": "73097b96733f77729fddb32f8ad3437bbbe357a84fc8a4437d10f24c710d95a6"
+          },
+          {
+            "path": "refs/heads/master",
+            "sha256": "f01eb846c0e5a298aa1fdddebc433a47bb437c6b8f0f576848e97e867f612c0f"
+          },
+          {
+            "path": "refs/remotes/origin/HEAD",
+            "sha256": "cdc65e67690c4c6475174e5ec662b70655246a2f3924354778835ab3be70aa76"
+          }
+        ]
+      },
+      {
+        "git": {
+          "schemaVersion": 1,
+          "repository": "D:/ai_flow_space/hcp-docs",
+          "gitVersion": "git version 2.45.1.windows.1",
+          "head": "9cdb8061163852fa6e992a20fda175b9625325ff",
+          "branch": "main",
+          "detachedHead": false,
+          "baseRef": "",
+          "base": null,
+          "committedBaseToHead": [],
+          "statusPorcelainV1": [],
+          "staged": [],
+          "unstaged": [],
+          "diagnostics": [],
+          "verification": "not-run; Git metadata is not test or build evidence"
+        },
+        "protectedFiles": [],
+        "gitMetadata": [
+          {
+            "path": "HEAD",
+            "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"
+          },
+          {
+            "path": "index",
+            "sha256": "58b81db896a32adb0e2587b404b61151b2d29bcb228ed5491eb5df23099d74f8"
+          },
+          {
+            "path": "packed-refs",
+            "sha256": "d536ca770fd1c21d4963082b6501bee25ff9a26d77d91a3bea1c00325abd50a1"
+          },
+          {
+            "path": "refs/heads/main",
+            "sha256": "7dddc478190edbe2d0c14f539620d6a8000b5b0f0b206e1efc0eda01df3f212f"
+          },
+          {
+            "path": "refs/remotes/origin/HEAD",
+            "sha256": "2bb6a24aa0fc6c484100f5d51a29bbad841cd2c755f5d93faa204e5dbb4eb2b4"
+          }
+        ]
+      },
+      {
+        "git": {
+          "schemaVersion": 1,
+          "repository": "D:/ai_flow_space/doc-tool",
+          "gitVersion": "git version 2.45.1.windows.1",
+          "head": "30bce58e9b27d90b39bd62657bb51a631e995b6f",
+          "branch": "main",
+          "detachedHead": false,
+          "baseRef": "",
+          "base": null,
+          "committedBaseToHead": [],
+          "statusPorcelainV1": [],
+          "staged": [],
+          "unstaged": [],
+          "diagnostics": [],
+          "verification": "not-run; Git metadata is not test or build evidence"
+        },
+        "protectedFiles": [],
+        "gitMetadata": [
+          {
+            "path": "HEAD",
+            "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"
+          },
+          {
+            "path": "index",
+            "sha256": "1303b65907fdacddd1841398e51b8a8bf158510123945101741df9960f06019b"
+          },
+          {
+            "path": "packed-refs",
+            "sha256": "39a0c8c0595d70dba437dd8e725ddb518079964deb7ad8b24596d9ff1d85da52"
+          },
+          {
+            "path": "refs/heads/main",
+            "sha256": "84bea0b036d1c3b6875d001624d045e656ae65c6dc1aa02d02687c5f46a49d89"
+          },
+          {
+            "path": "refs/remotes/origin/HEAD",
+            "sha256": "2bb6a24aa0fc6c484100f5d51a29bbad841cd2c755f5d93faa204e5dbb4eb2b4"
+          },
+          {
+            "path": "refs/remotes/origin/main",
+            "sha256": "84bea0b036d1c3b6875d001624d045e656ae65c6dc1aa02d02687c5f46a49d89"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "9eb32d62e102b079ef6a8a83d4abf2e919fc886fce7a100a1f7dc317d8eecb9d",
+        "bytes": 3360,
+        "lines": 30
+      },
+      {
+        "path": "WORKFLOW.md",
+        "sha256": "bbc6e96686b7c676e1cc57eceb42386e63922e9f5a4c8c0fd707a6d772879f03",
+        "bytes": 13388,
+        "lines": 110
+      },
+      {
+        "path": "README.md",
+        "sha256": "ce4a68622dfe86c75d2d67a0ac8165c1f670f911008ce0eb09915f511413b76a",
+        "bytes": 11705,
+        "lines": 181
+      },
+      {
+        "path": "hcp/AGENTS.md",
+        "sha256": "1d8baf40861a8d12b51e0ef548ab1b1e8c3070358eb97546a95a7457107a7c3e",
+        "bytes": 15644,
+        "lines": 150
+      },
+      {
+        "path": "hcp-boot-ui/AGENTS.md",
+        "sha256": "ff299c2f93a0fb06947a8a0dad42d8a41c7b5c274e309421a709f9cdd5bfa198",
+        "bytes": 13554,
+        "lines": 120
+      },
+      {
+        "path": "evidence/templates/bug-investigation.md",
+        "sha256": "ab091c18182d0c70f018cb8da8c5bb9c7d6cdc68f00774cfc0be8d2650743003",
+        "bytes": 4250,
+        "lines": 70
+      },
+      {
+        "path": "evidence/tool-flow-review-2026-10-14.md",
+        "sha256": "5460111870bd14ed65051c237d9a6a91f09c9736ee39caf034bec52f720caeb2",
+        "bytes": 15000,
+        "lines": 121
+      }
+    ],
+    "frontendAgentsExists": true
+  },
+  "finalFileChecks": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "9eb32d62e102b079ef6a8a83d4abf2e919fc886fce7a100a1f7dc317d8eecb9d",
+      "lines": 30,
+      "trailingWhitespaceLines": 0,
+      "finalNewline": true
+    },
+    {
+      "path": "WORKFLOW.md",
+      "sha256": "bbc6e96686b7c676e1cc57eceb42386e63922e9f5a4c8c0fd707a6d772879f03",
+      "lines": 110,
+      "trailingWhitespaceLines": 0,
+      "finalNewline": true
+    },
+    {
+      "path": "README.md",
+      "sha256": "ce4a68622dfe86c75d2d67a0ac8165c1f670f911008ce0eb09915f511413b76a",
+      "lines": 181,
+      "trailingWhitespaceLines": 0,
+      "finalNewline": true
+    },
+    {
+      "path": "hcp/AGENTS.md",
+      "sha256": "1d8baf40861a8d12b51e0ef548ab1b1e8c3070358eb97546a95a7457107a7c3e",
+      "lines": 150,
+      "trailingWhitespaceLines": 0,
+      "finalNewline": true
+    },
+    {
+      "path": "hcp-boot-ui/AGENTS.md",
+      "sha256": "ff299c2f93a0fb06947a8a0dad42d8a41c7b5c274e309421a709f9cdd5bfa198",
+      "lines": 120,
+      "trailingWhitespaceLines": 0,
+      "finalNewline": true
+    },
+    {
+      "path": "evidence/templates/bug-investigation.md",
+      "sha256": "ab091c18182d0c70f018cb8da8c5bb9c7d6cdc68f00774cfc0be8d2650743003",
+      "lines": 70,
+      "trailingWhitespaceLines": 0,
+      "finalNewline": true
+    },
+    {
+      "path": "evidence/tool-flow-review-2026-10-14.md",
+      "sha256": "d9de3179b118e96a5065c8455eaddb73056569a7741ec3e6e1a16258aa085660",
+      "lines": 125,
+      "trailingWhitespaceLines": 0,
+      "finalNewline": true
+    }
+  ]
+}
