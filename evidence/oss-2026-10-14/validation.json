@@ -1,0 +1,684 @@
+{
+  "date": "2026-10-14",
+  "timezone": "Asia/Shanghai",
+  "scope": "parent-only changes; child Git operations read-only, no business builds/tests/document generation",
+  "preexisting_changes": [
+    "README.md (modified)",
+    "evidence/2026-10-14.md (untracked)"
+  ],
+  "original_skills": [
+    {
+      "path": ".agents/skills/design-doc-writer/SKILL.md",
+      "before_sha256": "6e723a51cfa889d03590399b923da57e06de0f956652d12b42f3867bf5974d48",
+      "after_sha256": "6e723a51cfa889d03590399b923da57e06de0f956652d12b42f3867bf5974d48",
+      "unchanged": true,
+      "claude_equal": true
+    },
+    {
+      "path": ".agents/skills/requirement-doc-writer/SKILL.md",
+      "before_sha256": "04a4f89bb1e70798331f918b5b05fe9a158beb0394ae357595a664aee83fcb3c",
+      "after_sha256": "04a4f89bb1e70798331f918b5b05fe9a158beb0394ae357595a664aee83fcb3c",
+      "unchanged": true,
+      "claude_equal": true
+    },
+    {
+      "path": ".agents/skills/design-doc-writer/agents/openai.yaml",
+      "before_sha256": "00449769c2aefd3efaf4c42deca789e838cecb426e0fe8bb2ab22680e8ab6c41",
+      "after_sha256": "00449769c2aefd3efaf4c42deca789e838cecb426e0fe8bb2ab22680e8ab6c41",
+      "unchanged": true,
+      "claude_equal": true
+    },
+    {
+      "path": ".agents/skills/design-doc-writer/references/design-template.md",
+      "before_sha256": "b063e5e63e6b1430d5b6c074d7ad5f8945904ae3f2f998c233d87199f252b985",
+      "after_sha256": "b063e5e63e6b1430d5b6c074d7ad5f8945904ae3f2f998c233d87199f252b985",
+      "unchanged": true,
+      "claude_equal": true
+    },
+    {
+      "path": ".agents/skills/design-doc-writer/references/examples.md",
+      "before_sha256": "589336f882bb82a937a656d53d35adca3e55c956d2f9c0ff23b881935ecd5646",
+      "after_sha256": "589336f882bb82a937a656d53d35adca3e55c956d2f9c0ff23b881935ecd5646",
+      "unchanged": true,
+      "claude_equal": true
+    },
+    {
+      "path": ".agents/skills/design-doc-writer/references/review-checklist.md",
+      "before_sha256": "743df3cbd9ed6ac7e3552a7c7058b7c2a8665b181e73fa8a3c6bd6c0c4d87e2c",
+      "after_sha256": "743df3cbd9ed6ac7e3552a7c7058b7c2a8665b181e73fa8a3c6bd6c0c4d87e2c",
+      "unchanged": true,
+      "claude_equal": true
+    },
+    {
+      "path": ".agents/skills/design-doc-writer/references/section-rules.md",
+      "before_sha256": "ec5748da98fa78bc1f359edc84386ff5c761044755cf919fd7f2f7bcb4749fd0",
+      "after_sha256": "ec5748da98fa78bc1f359edc84386ff5c761044755cf919fd7f2f7bcb4749fd0",
+      "unchanged": true,
+      "claude_equal": true
+    },
+    {
+      "path": ".agents/skills/requirement-doc-writer/agents/openai.yaml",
+      "before_sha256": "088c1761c8ad06635129d1d3f4bdab015464adf03fc0fbcd3bf63c3f0a51e81c",
+      "after_sha256": "088c1761c8ad06635129d1d3f4bdab015464adf03fc0fbcd3bf63c3f0a51e81c",
+      "unchanged": true,
+      "claude_equal": true
+    },
+    {
+      "path": ".agents/skills/requirement-doc-writer/references/example-patterns.md",
+      "before_sha256": "09e4037820ec0518a5b5620f5677a4aa9c85e2a276316329d3caaf6bd72601f1",
+      "after_sha256": "09e4037820ec0518a5b5620f5677a4aa9c85e2a276316329d3caaf6bd72601f1",
+      "unchanged": true,
+      "claude_equal": true
+    },
+    {
+      "path": ".agents/skills/requirement-doc-writer/references/functional-writing-guide.md",
+      "before_sha256": "65360116a0f2e66f7c521eb9e972bf2c88cf48f82c3e4205f497ee85bd01008a",
+      "after_sha256": "65360116a0f2e66f7c521eb9e972bf2c88cf48f82c3e4205f497ee85bd01008a",
+      "unchanged": true,
+      "claude_equal": true
+    }
+  ],
+  "copy_files": [
+    {
+      "path": "design-doc-writer/SKILL.md",
+      "sha256": "6e723a51cfa889d03590399b923da57e06de0f956652d12b42f3867bf5974d48",
+      "claude_equal": true
+    },
+    {
+      "path": "requirement-doc-writer/SKILL.md",
+      "sha256": "04a4f89bb1e70798331f918b5b05fe9a158beb0394ae357595a664aee83fcb3c",
+      "claude_equal": true
+    },
+    {
+      "path": "workspace-bug-diagnosis/LICENSE.txt",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+      "claude_equal": true
+    },
+    {
+      "path": "workspace-bug-diagnosis/SKILL.md",
+      "sha256": "37e86d76591cf4e52c99a653324c7efb6e23237d70b79c1262bdf78d9fd91124",
+      "claude_equal": true
+    },
+    {
+      "path": "workspace-bug-diagnosis/SOURCE.md",
+      "sha256": "8a17d42ffae9ce22557e50683672f6ca211cec3983364c8514f36b839b84e34e",
+      "claude_equal": true
+    },
+    {
+      "path": "workspace-change-review/LICENSE.txt",
+      "sha256": "da18557d5825e56ebaea20ad42fa93392eb9c3abd8ebb7e0f83d93c1b2c0edd4",
+      "claude_equal": true
+    },
+    {
+      "path": "workspace-change-review/SKILL.md",
+      "sha256": "303e806dbf6c57bf6c9659d3d944a83b8fdfdea53c3017de694b7bfa155b609b",
+      "claude_equal": true
+    },
+    {
+      "path": "workspace-change-review/SOURCE.md",
+      "sha256": "eecf8795060b809479dd2ee08cf020a4ccb8c717fa29774eec9249bf3d8b84fd",
+      "claude_equal": true
+    },
+    {
+      "path": "design-doc-writer/agents/openai.yaml",
+      "sha256": "00449769c2aefd3efaf4c42deca789e838cecb426e0fe8bb2ab22680e8ab6c41",
+      "claude_equal": true
+    },
+    {
+      "path": "design-doc-writer/references/design-template.md",
+      "sha256": "b063e5e63e6b1430d5b6c074d7ad5f8945904ae3f2f998c233d87199f252b985",
+      "claude_equal": true
+    },
+    {
+      "path": "design-doc-writer/references/examples.md",
+      "sha256": "589336f882bb82a937a656d53d35adca3e55c956d2f9c0ff23b881935ecd5646",
+      "claude_equal": true
+    },
+    {
+      "path": "design-doc-writer/references/review-checklist.md",
+      "sha256": "743df3cbd9ed6ac7e3552a7c7058b7c2a8665b181e73fa8a3c6bd6c0c4d87e2c",
+      "claude_equal": true
+    },
+    {
+      "path": "design-doc-writer/references/section-rules.md",
+      "sha256": "ec5748da98fa78bc1f359edc84386ff5c761044755cf919fd7f2f7bcb4749fd0",
+      "claude_equal": true
+    },
+    {
+      "path": "requirement-doc-writer/agents/openai.yaml",
+      "sha256": "088c1761c8ad06635129d1d3f4bdab015464adf03fc0fbcd3bf63c3f0a51e81c",
+      "claude_equal": true
+    },
+    {
+      "path": "requirement-doc-writer/references/example-patterns.md",
+      "sha256": "09e4037820ec0518a5b5620f5677a4aa9c85e2a276316329d3caaf6bd72601f1",
+      "claude_equal": true
+    },
+    {
+      "path": "requirement-doc-writer/references/functional-writing-guide.md",
+      "sha256": "65360116a0f2e66f7c521eb9e972bf2c88cf48f82c3e4205f497ee85bd01008a",
+      "claude_equal": true
+    },
+    {
+      "path": "workspace-change-review/scripts/collect-git-evidence.ps1",
+      "sha256": "78b954984485aaaa3cb0361019134204bc694b87b6ff7deaaa2bdec330223288",
+      "claude_equal": true
+    }
+  ],
+  "copy_count": 17,
+  "skill_catalog": [
+    {
+      "name": "design-doc-writer",
+      "description_characters": 542,
+      "entry_bytes": 8508,
+      "body_load": "only when selected",
+      "native_codex_discovery": true
+    },
+    {
+      "name": "requirement-doc-writer",
+      "description_characters": 596,
+      "entry_bytes": 10823,
+      "body_load": "only when selected",
+      "native_codex_discovery": true
+    },
+    {
+      "name": "workspace-bug-diagnosis",
+      "description_characters": 58,
+      "entry_bytes": 2020,
+      "body_load": "only when selected",
+      "native_codex_discovery": true
+    },
+    {
+      "name": "workspace-change-review",
+      "description_characters": 85,
+      "entry_bytes": 2929,
+      "body_load": "only when selected",
+      "native_codex_discovery": true
+    }
+  ],
+  "agent_rules_bytes": 2211,
+  "agent_rules_limit": 5000,
+  "local_link_targets": 54,
+  "link_errors": [],
+  "tracked_diff_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "collector_tests": {
+    "powershell_7_6_5": {
+      "date": "2026-10-14",
+      "fixture": "temporary independent Git repository with spaces and Chinese path",
+      "cases": [
+        "clean arrays and repository unchanged",
+        "explicit base-to-HEAD",
+        "staged/unstaged/untracked distinguished",
+        "dirty repository unchanged",
+        "environment restored",
+        "detached HEAD",
+        "verification not-run",
+        "non-git",
+        "nested-directory",
+        "missing-base",
+        "option-base"
+      ],
+      "status": "passed",
+      "clean": {
+        "schemaVersion": 1,
+        "repository": "<TASK_TEMP>/取证 fixture-d3cc3a85e1de45d69970a0b6f6fb5a60",
+        "gitVersion": "git version 2.45.1.windows.1",
+        "head": "27a960da6fab5c7fe6f282bb86cc09a0f3493322",
+        "branch": "fixture",
+        "detachedHead": false,
+        "baseRef": "",
+        "base": null,
+        "committedBaseToHead": [],
+        "statusPorcelainV1": [],
+        "staged": [],
+        "unstaged": [],
+        "diagnostics": [],
+        "verification": "not-run; Git metadata is not test or build evidence"
+      },
+      "dirty": {
+        "schemaVersion": 1,
+        "repository": "<TASK_TEMP>/取证 fixture-d3cc3a85e1de45d69970a0b6f6fb5a60",
+        "gitVersion": "git version 2.45.1.windows.1",
+        "head": "1acee80b75f725ebad29319e2dfa7a23b74a20f1",
+        "branch": "fixture",
+        "detachedHead": false,
+        "baseRef": "27a960da6fab5c7fe6f282bb86cc09a0f3493322",
+        "base": "27a960da6fab5c7fe6f282bb86cc09a0f3493322",
+        "committedBaseToHead": [
+          "M\ttracked.txt"
+        ],
+        "statusPorcelainV1": [
+          "MM tracked.txt",
+          "?? untracked.txt"
+        ],
+        "staged": [
+          "M\ttracked.txt"
+        ],
+        "unstaged": [
+          "M\ttracked.txt"
+        ],
+        "diagnostics": [],
+        "verification": "not-run; Git metadata is not test or build evidence"
+      },
+      "detached": {
+        "schemaVersion": 1,
+        "repository": "<TASK_TEMP>/取证 fixture-d3cc3a85e1de45d69970a0b6f6fb5a60",
+        "gitVersion": "git version 2.45.1.windows.1",
+        "head": "27a960da6fab5c7fe6f282bb86cc09a0f3493322",
+        "branch": "HEAD",
+        "detachedHead": true,
+        "baseRef": "",
+        "base": null,
+        "committedBaseToHead": [],
+        "statusPorcelainV1": [
+          "?? untracked.txt"
+        ],
+        "staged": [],
+        "unstaged": [],
+        "diagnostics": [],
+        "verification": "not-run; Git metadata is not test or build evidence"
+      }
+    },
+    "windows_powershell_5_1": {
+      "date": "2026-10-14",
+      "fixture": "temporary independent Git repository with spaces and Chinese path",
+      "cases": [
+        "clean arrays and repository unchanged",
+        "explicit base-to-HEAD",
+        "staged/unstaged/untracked distinguished",
+        "dirty repository unchanged",
+        "environment restored",
+        "detached HEAD",
+        "verification not-run",
+        "non-git",
+        "nested-directory",
+        "missing-base",
+        "option-base"
+      ],
+      "status": "passed",
+      "clean": {
+        "schemaVersion": 1,
+        "repository": "<TASK_TEMP>/取证 fixture-341b4190d39141c1a567f2b4e0d6fadb",
+        "gitVersion": "git version 2.45.1.windows.1",
+        "head": "5ba486638adb677aefe93ca8f38419eac05f9d4d",
+        "branch": "fixture",
+        "detachedHead": false,
+        "baseRef": "",
+        "base": null,
+        "committedBaseToHead": [],
+        "statusPorcelainV1": [],
+        "staged": [],
+        "unstaged": [],
+        "diagnostics": [],
+        "verification": "not-run; Git metadata is not test or build evidence"
+      },
+      "dirty": {
+        "schemaVersion": 1,
+        "repository": "<TASK_TEMP>/取证 fixture-341b4190d39141c1a567f2b4e0d6fadb",
+        "gitVersion": "git version 2.45.1.windows.1",
+        "head": "3314124eda20b66e83ddac0da158b9cb4a25ddb0",
+        "branch": "fixture",
+        "detachedHead": false,
+        "baseRef": "5ba486638adb677aefe93ca8f38419eac05f9d4d",
+        "base": "5ba486638adb677aefe93ca8f38419eac05f9d4d",
+        "committedBaseToHead": [
+          "M\ttracked.txt"
+        ],
+        "statusPorcelainV1": [
+          "MM tracked.txt",
+          "?? untracked.txt"
+        ],
+        "staged": [
+          "M\ttracked.txt"
+        ],
+        "unstaged": [
+          "M\ttracked.txt"
+        ],
+        "diagnostics": [],
+        "verification": "not-run; Git metadata is not test or build evidence"
+      },
+      "detached": {
+        "schemaVersion": 1,
+        "repository": "<TASK_TEMP>/取证 fixture-341b4190d39141c1a567f2b4e0d6fadb",
+        "gitVersion": "git version 2.45.1.windows.1",
+        "head": "5ba486638adb677aefe93ca8f38419eac05f9d4d",
+        "branch": "HEAD",
+        "detachedHead": true,
+        "baseRef": "",
+        "base": null,
+        "committedBaseToHead": [],
+        "statusPorcelainV1": [
+          "?? untracked.txt"
+        ],
+        "staged": [],
+        "unstaged": [],
+        "diagnostics": [],
+        "verification": "not-run; Git metadata is not test or build evidence"
+      }
+    }
+  },
+  "codex": {
+    "discovery": {
+      "completed": true,
+      "command_count": 0,
+      "command_exit_codes": [],
+      "usage": {
+        "input_tokens": 17864,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1575,
+        "reasoning_output_tokens": 955
+      },
+      "raw_log_sha256": "15307ffcc1a7a2ff4fe57183e70650d97fc0cb79da9cc66d233fae38a063f090"
+    },
+    "usage": {
+      "completed": true,
+      "command_count": 16,
+      "command_exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "usage": {
+        "input_tokens": 296609,
+        "cached_input_tokens": 243200,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8874,
+        "reasoning_output_tokens": 5045
+      },
+      "raw_log_sha256": "aa0fb70e08dc7fda94180bc171904330ae32d924177fd8121c95a7ca28dbb23a"
+    },
+    "regression": {
+      "completed": true,
+      "command_count": 4,
+      "command_exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "usage": {
+        "input_tokens": 96399,
+        "cached_input_tokens": 44160,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2147,
+        "reasoning_output_tokens": 1085
+      },
+      "raw_log_sha256": "2c8133d8e3197f2022e257b45ca59235f010c6395585535de57930c905b6dac4"
+    }
+  },
+  "children": {
+    "hcp": {
+      "before": {
+        "head": "c6f041f06ceb0b8f287e77fde81bc9ea553d318e",
+        "branch": "master",
+        "status": "",
+        "git_files": {
+          "HEAD": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+          "index": "e971c0a66196a6691e679ba65c73f0fb034260d8b613bf5fabe5ddcf0632253e",
+          "packed-refs": "2d31f1e2f0f3c054504fc6abb87b430c1b4fbd22a4cf42d924f021b13cf9d44b",
+          "refs/heads/master": "7784b9f223ca287a055809acd903cfe9799e5b893cc729ccc96b2ffc02ceff3d",
+          "refs/remotes/origin/HEAD": "cdc65e67690c4c6475174e5ec662b70655246a2f3924354778835ab3be70aa76"
+        }
+      },
+      "after": {
+        "head": "c6f041f06ceb0b8f287e77fde81bc9ea553d318e",
+        "branch": "master",
+        "status": "",
+        "git_files": {
+          "HEAD": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+          "index": "e971c0a66196a6691e679ba65c73f0fb034260d8b613bf5fabe5ddcf0632253e",
+          "packed-refs": "2d31f1e2f0f3c054504fc6abb87b430c1b4fbd22a4cf42d924f021b13cf9d44b",
+          "refs/heads/master": "7784b9f223ca287a055809acd903cfe9799e5b893cc729ccc96b2ffc02ceff3d",
+          "refs/remotes/origin/HEAD": "cdc65e67690c4c6475174e5ec662b70655246a2f3924354778835ab3be70aa76"
+        }
+      },
+      "unchanged": true
+    },
+    "hcp-boot-ui": {
+      "before": {
+        "head": "94ff87b0883586b7a278294918247396caf775c0",
+        "branch": "master",
+        "status": "",
+        "git_files": {
+          "HEAD": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+          "index": "b950014e4f5f7c1e26ffb17fd4e9d83020ea60e6fb60a5196ee2b000bdc73f8f",
+          "packed-refs": "73097b96733f77729fddb32f8ad3437bbbe357a84fc8a4437d10f24c710d95a6",
+          "refs/heads/master": "f01eb846c0e5a298aa1fdddebc433a47bb437c6b8f0f576848e97e867f612c0f",
+          "refs/remotes/origin/HEAD": "cdc65e67690c4c6475174e5ec662b70655246a2f3924354778835ab3be70aa76"
+        }
+      },
+      "after": {
+        "head": "94ff87b0883586b7a278294918247396caf775c0",
+        "branch": "master",
+        "status": "",
+        "git_files": {
+          "HEAD": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+          "index": "b950014e4f5f7c1e26ffb17fd4e9d83020ea60e6fb60a5196ee2b000bdc73f8f",
+          "packed-refs": "73097b96733f77729fddb32f8ad3437bbbe357a84fc8a4437d10f24c710d95a6",
+          "refs/heads/master": "f01eb846c0e5a298aa1fdddebc433a47bb437c6b8f0f576848e97e867f612c0f",
+          "refs/remotes/origin/HEAD": "cdc65e67690c4c6475174e5ec662b70655246a2f3924354778835ab3be70aa76"
+        }
+      },
+      "unchanged": true
+    },
+    "hcp-docs": {
+      "before": {
+        "head": "9cdb8061163852fa6e992a20fda175b9625325ff",
+        "branch": "main",
+        "status": "",
+        "git_files": {
+          "HEAD": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+          "index": "58b81db896a32adb0e2587b404b61151b2d29bcb228ed5491eb5df23099d74f8",
+          "packed-refs": "d536ca770fd1c21d4963082b6501bee25ff9a26d77d91a3bea1c00325abd50a1",
+          "refs/heads/main": "7dddc478190edbe2d0c14f539620d6a8000b5b0f0b206e1efc0eda01df3f212f",
+          "refs/remotes/origin/HEAD": "2bb6a24aa0fc6c484100f5d51a29bbad841cd2c755f5d93faa204e5dbb4eb2b4"
+        }
+      },
+      "after": {
+        "head": "9cdb8061163852fa6e992a20fda175b9625325ff",
+        "branch": "main",
+        "status": "",
+        "git_files": {
+          "HEAD": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+          "index": "58b81db896a32adb0e2587b404b61151b2d29bcb228ed5491eb5df23099d74f8",
+          "packed-refs": "d536ca770fd1c21d4963082b6501bee25ff9a26d77d91a3bea1c00325abd50a1",
+          "refs/heads/main": "7dddc478190edbe2d0c14f539620d6a8000b5b0f0b206e1efc0eda01df3f212f",
+          "refs/remotes/origin/HEAD": "2bb6a24aa0fc6c484100f5d51a29bbad841cd2c755f5d93faa204e5dbb4eb2b4"
+        }
+      },
+      "unchanged": true
+    },
+    "doc-tool": {
+      "before": {
+        "head": "83094d0a0eb36b912b652a5d2d4398aa1f96fe98",
+        "branch": "main",
+        "status": "",
+        "git_files": {
+          "HEAD": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+          "index": "c220d8b01c37950fb39eebd7f6d8bb052fb04c55aedf6b00b6e62cc480549c37",
+          "packed-refs": "39a0c8c0595d70dba437dd8e725ddb518079964deb7ad8b24596d9ff1d85da52",
+          "refs/heads/main": "43a83549b8108013d135bd624355a856639aeb9875aaaea543a111db16963ddc",
+          "refs/remotes/origin/HEAD": "2bb6a24aa0fc6c484100f5d51a29bbad841cd2c755f5d93faa204e5dbb4eb2b4"
+        }
+      },
+      "after": {
+        "head": "83094d0a0eb36b912b652a5d2d4398aa1f96fe98",
+        "branch": "main",
+        "status": "",
+        "git_files": {
+          "HEAD": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+          "index": "c220d8b01c37950fb39eebd7f6d8bb052fb04c55aedf6b00b6e62cc480549c37",
+          "packed-refs": "39a0c8c0595d70dba437dd8e725ddb518079964deb7ad8b24596d9ff1d85da52",
+          "refs/heads/main": "43a83549b8108013d135bd624355a856639aeb9875aaaea543a111db16963ddc",
+          "refs/remotes/origin/HEAD": "2bb6a24aa0fc6c484100f5d51a29bbad841cd2c755f5d93faa204e5dbb4eb2b4"
+        }
+      },
+      "unchanged": true
+    }
+  },
+  "parent_git_metadata_unchanged": true,
+  "parent_final_status": "1 .M N... 100644 100644 100644 efcedbc4fe960ca2fb2550bf15a74f8386444cae efcedbc4fe960ca2fb2550bf15a74f8386444cae AGENTS.md\n1 .M N... 100644 100644 100644 8cc62fb5e6ab009fd5c3828c2cbc479117435ad9 8cc62fb5e6ab009fd5c3828c2cbc479117435ad9 README.md\n1 .M N... 100644 100644 100644 951140721d6d24f400373f0d4b05968a589fa74f 951140721d6d24f400373f0d4b05968a589fa74f WORKFLOW.md\n? .agents/skills/workspace-bug-diagnosis/\n? .agents/skills/workspace-change-review/\n? .claude/skills/workspace-bug-diagnosis/\n? .claude/skills/workspace-change-review/\n? evidence/2026-10-14.md\n? evidence/oss-2026-10-14/\n? fab922a8-736e-4cb5-a666-4fd849a3049a.txt",
+  "initial_readme_sha256": "da0a9a81decd90866575cb853b7de2e8727b9a257525699cd642b66ddf496cd7",
+  "prior_evidence_preserved": true,
+  "unchanged_parent_files": {
+    "CLAUDE.md": true,
+    ".gitignore": true,
+    ".gitattributes": true
+  },
+  "startup_increment": {
+    "new_names": [
+      "workspace-bug-diagnosis",
+      "workspace-change-review"
+    ],
+    "new_description_characters": 143,
+    "token_savings": "not measured; CLI input token totals include existing user/global/plugin instructions and are not a before/after comparison"
+  },
+  "blocked_checks": {
+    "quick_validate.py": "bundled Python 3.12.14 cannot import yaml; two named skills failed at import before content validation, exit 1 in runtime trace; no dependency installed",
+    "system_python": "default Python startup failed with invalid getpath; bundled runtime used only for temporary research tooling"
+  },
+  "pending": [
+    "Codex desktop cold start/hot reload and implicit natural-language selection",
+    "Claude live discovery/invocation; historical HTTP 403 not repaired or retried",
+    "Qoder live skill discovery/path/version",
+    "parent discovery from independent child repository cwd",
+    "cloud checkout only containing child repo",
+    "business build/test/doc-tool commands and actual saved-time baseline"
+  ],
+  "known_limitations": [
+    "Codex read-only sandbox cannot read the existing global Git ignore; warnings are now separate diagnostics and may affect untracked completeness",
+    "an unexplained zero-byte GUID txt appeared during runtime tests; preserved and excluded",
+    "no formal whole-repository upstream security audit",
+    "metadata/source JSON are snapshots, not automatic update/installation configuration"
+  ],
+  "new_maintained_files": [
+    "evidence/oss-2026-10-14/research.md",
+    ".agents/skills/workspace-bug-diagnosis/LICENSE.txt",
+    ".agents/skills/workspace-bug-diagnosis/SKILL.md",
+    ".agents/skills/workspace-bug-diagnosis/SOURCE.md",
+    ".agents/skills/workspace-change-review/LICENSE.txt",
+    ".agents/skills/workspace-change-review/scripts/collect-git-evidence.ps1",
+    ".agents/skills/workspace-change-review/SKILL.md",
+    ".agents/skills/workspace-change-review/SOURCE.md",
+    ".claude/skills/workspace-bug-diagnosis/LICENSE.txt",
+    ".claude/skills/workspace-bug-diagnosis/SKILL.md",
+    ".claude/skills/workspace-bug-diagnosis/SOURCE.md",
+    ".claude/skills/workspace-change-review/LICENSE.txt",
+    ".claude/skills/workspace-change-review/scripts/collect-git-evidence.ps1",
+    ".claude/skills/workspace-change-review/SKILL.md",
+    ".claude/skills/workspace-change-review/SOURCE.md"
+  ],
+  "task_diff_files": [
+    {
+      "path": "AGENTS.md",
+      "added": 2,
+      "removed": 2
+    },
+    {
+      "path": "WORKFLOW.md",
+      "added": 9,
+      "removed": 7
+    },
+    {
+      "path": "README.md",
+      "added": 22,
+      "removed": 3
+    },
+    {
+      "path": "evidence/oss-2026-10-14/research.md",
+      "added": 104,
+      "removed": 0
+    },
+    {
+      "path": ".agents/skills/workspace-bug-diagnosis/LICENSE.txt",
+      "added": 21,
+      "removed": 0
+    },
+    {
+      "path": ".agents/skills/workspace-bug-diagnosis/SKILL.md",
+      "added": 24,
+      "removed": 0
+    },
+    {
+      "path": ".agents/skills/workspace-bug-diagnosis/SOURCE.md",
+      "added": 8,
+      "removed": 0
+    },
+    {
+      "path": ".agents/skills/workspace-change-review/LICENSE.txt",
+      "added": 42,
+      "removed": 0
+    },
+    {
+      "path": ".agents/skills/workspace-change-review/scripts/collect-git-evidence.ps1",
+      "added": 104,
+      "removed": 0
+    },
+    {
+      "path": ".agents/skills/workspace-change-review/SKILL.md",
+      "added": 31,
+      "removed": 0
+    },
+    {
+      "path": ".agents/skills/workspace-change-review/SOURCE.md",
+      "added": 8,
+      "removed": 0
+    },
+    {
+      "path": ".claude/skills/workspace-bug-diagnosis/LICENSE.txt",
+      "added": 21,
+      "removed": 0
+    },
+    {
+      "path": ".claude/skills/workspace-bug-diagnosis/SKILL.md",
+      "added": 24,
+      "removed": 0
+    },
+    {
+      "path": ".claude/skills/workspace-bug-diagnosis/SOURCE.md",
+      "added": 8,
+      "removed": 0
+    },
+    {
+      "path": ".claude/skills/workspace-change-review/LICENSE.txt",
+      "added": 42,
+      "removed": 0
+    },
+    {
+      "path": ".claude/skills/workspace-change-review/scripts/collect-git-evidence.ps1",
+      "added": 104,
+      "removed": 0
+    },
+    {
+      "path": ".claude/skills/workspace-change-review/SKILL.md",
+      "added": 31,
+      "removed": 0
+    },
+    {
+      "path": ".claude/skills/workspace-change-review/SOURCE.md",
+      "added": 8,
+      "removed": 0
+    }
+  ],
+  "task_patch_apply_check": {
+    "exit_code": 0,
+    "scope": "native Git no-index diff checked against task-start parent copies in temp; no patch applied"
+  }
+}

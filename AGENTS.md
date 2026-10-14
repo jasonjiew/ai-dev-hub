@@ -7,9 +7,9 @@
 | 场景 | 流程入口 | 现有 Skill（按任务选用，无强制调用顺序） |
 | --- | --- | --- |
 | 新需求、需求或设计增量修改 | [WORKFLOW.md：新需求](WORKFLOW.md#新需求) | `.agents/skills/requirement-doc-writer/`、`.agents/skills/design-doc-writer/` |
-| Bug 定位、修复与回归 | [WORKFLOW.md：Bug 修复](WORKFLOW.md#bug-修复) | 确需修改需求或详设时选用上述文档 Skills |
-| 安全、权限、认证或敏感数据变更 | [WORKFLOW.md：安全变更](WORKFLOW.md#安全变更)（叠加对应需求或 Bug 路径） | 涉及文档变化时选用上述文档 Skills |
-| 代码与接口梳理、测试数据准备、MR 描述与验证证据 | [WORKFLOW.md：重复工作复用](WORKFLOW.md#重复工作复用) | 设计内容梳理可用 `design-doc-writer`；其余专用能力缺口见流程 TODO |
+| Bug 定位、修复与回归 | [WORKFLOW.md：Bug 修复](WORKFLOW.md#bug-修复) | `.agents/skills/workspace-bug-diagnosis/`；文档确需变化时选用上述文档 Skills |
+| 安全、权限、认证或敏感数据变更 | [WORKFLOW.md：安全变更](WORKFLOW.md#安全变更)（叠加对应需求或 Bug 路径） | `.agents/skills/threat-modeling/`；涉及文档变化时选用上述文档 Skills |
+| 代码与接口梳理、测试数据准备、审查、MR 描述与验证证据 | [WORKFLOW.md：重复工作复用](WORKFLOW.md#重复工作复用) | 审查/MR 证据用 `.agents/skills/workspace-change-review/`；设计内容梳理用 `design-doc-writer`；其他缺口见流程 TODO |
 
 ## 子项目入口
 
