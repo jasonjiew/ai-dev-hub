@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "name": "web-client",
+  "description": "WEB 客户端；不预设 Vue/React 及具体版本",
+  "skills": [
+    "workspace-bug-diagnosis",
+    "workspace-change-review",
+    "requirement-doc-writer",
+    "design-doc-writer",
+    "fault-analysis-report-writer",
+    "workflow-debug"
+  ],
+  "reviewReferences": [
+    "references/web.md"
+  ]
+}

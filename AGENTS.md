@@ -1,36 +1,68 @@
-# AI 研发工作区入口
+# AI 研发流程入口
 
-从根目录启动工具；从子目录启动且未确认父规则与 Skills 完整加载时，回根目录重启。
+适用于任意技术栈的项目工作流。按以下顺序进行：
 
-## 场景路由
+1. 先读 [POLICY.md](POLICY.md)，内容是授权和红线。
+2. 按下文选项目、选场景。
+3. 只读当前场景需要的文件。
 
-先读 [WORKFLOW.md](WORKFLOW.md) 公共约束，再按目标只读对应流程和必要 Skill；混合任务可组合阶段，不默认套新功能全流程。
+各项目自己的规则、版本、文档和 Git 仍归各项目管理。
 
-| 场景 | 按需流程 | 能力入口 |
+## 1. 选项目
+
+- 根目录文件列表里有 `workflow.workspace.json` 时才读它；没有就按下面“文件缺失”处理，不要尝试读取。格式为 `{"projects": ["相对目录", ...]}`。名单只是候选范围，不代表授权；按本次任务挑出目标项目。
+- 名单无效时停止自动选择，说明具体哪项不合法，然后问用户目标项目。不回退到默认值，也不遍历磁盘。以下情况都算无效：
+  - JSON 不合法。
+  - 有 `projects` 以外的字段。
+  - 有非字符串项、空串、重复项。
+  - 有绝对路径、glob 或环境变量。
+  - 目录越出根目录或不存在。
+- 文件缺失时，用 [overlays](overlays/README.md) 里已启用的默认名单。没有 overlay，或名单为空，就问用户目标项目。
+- 选中项目后，先拿到它的文件列表，再只读列表里实际存在的 `AGENTS.md`、`README*`、工程清单和相关代码。不要按常见文件名逐个试读（R-06）。技术栈以工程文件为准，不按目录名推断。
+  - 列表优先用宿主的目录/文件搜索工具；允许运行命令时也可用终端列一次（两层即可）。
+  - 用户禁止运行命令且没有目录工具时，从已读文件（项目 AGENTS.md、调用链里的 import/require）推出下一个要读的文件。
+- 找代码时按下面的顺序做（[检索约定](docs/code-search.md)）：
+  1. 业务词（中文菜单名、禅道标题）先换成模块和类名。看目标项目自己的 AGENTS.md 或项目内的 `docs/MODULES.md`（例如 `hcp/docs/MODULES.md`，不是框架根目录）里的模块索引，不要全仓搜中文。
+  2. 有 `codegraph_explore` 工具时，用它查符号、调用链和改动影响面，`projectPath` 传工作区根目录。每换一个类名、方法名就再查一次，不是只查一次。它返回的源码算已读过，同一段不要再读。
+  3. 索引没命中，或者要找配置、SQL、文案、前端字符串时，再用搜索工具。命令行搜索用 `git -C <项目> grep -n`，限定目录或文件类型；不要用 `Get-ChildItem -Recurse | Select-String` 扫全仓，在 Windows 上一次要几分钟。
+  4. 工具不可用就直接搜索。不要自己安装插件或建索引（R-01）。
+
+## 2. 选场景
+
+| 用户要的是 | 读 | 需要时加载的 Skill |
 | --- | --- | --- |
-| 新功能 / 已确认需求变化 | [新需求](workflows/change.md#新需求) | requirement-doc-writer、design-doc-writer（按需） |
-| 线上 Bug 排查 / 修复 | [Bug 修复](workflows/investigation.md#bug-修复) | workspace-bug-diagnosis |
-| 安全扫描整改 | [安全整改](workflows/investigation.md#安全整改) | 边界核对；threat-modeling 仅 L3 |
-| 技术方案评审 / 预研 | [方案评审](workflows/document.md#方案评审与预研) | design-doc-writer（适用时） |
-| 重构 / 技术债 | [重构](workflows/change.md#重构与技术债) | workspace-change-review、行为等价证据 |
-| 第三方 / 协议对接 | [对接](workflows/change.md#第三方与协议对接) | 外部契约、联调记录 |
-| 正式文档维护 / 验证报告回复 | [文档维护](workflows/document.md#文档维护与验证报告回复) | 按文档类型选 Skill |
-| 培训 / 复盘材料 | [材料](workflows/document.md#培训与复盘材料) | 按实际格式选工具 |
+| 解释代码、调用链、现状 | [WORKFLOW §查询](WORKFLOW.md#查询) | — |
+| 定位 Bug（不修） | [investigation §Bug](workflows/investigation.md#bug) | [workspace-bug-diagnosis](.agents/skills/workspace-bug-diagnosis/SKILL.md) |
+| 修复 Bug | 同上，加 [WORKFLOW §改代码](WORKFLOW.md#改代码) | 同上 |
+| 编译、CI 或测试失败 | [investigation §构建与测试失败](workflows/investigation.md#构建与测试失败) | — |
+| 补单元测试、提高覆盖率 | [WORKFLOW §补测试](WORKFLOW.md#补测试) | — |
+| 审查 diff 或 MR | [WORKFLOW §审查](WORKFLOW.md#审查) | [workspace-change-review](.agents/skills/workspace-change-review/SKILL.md) |
+| 按评审意见修改（MR 评论、走读意见） | [WORKFLOW §处理评审意见](WORKFLOW.md#处理评审意见) | — |
+| 新需求、需求变化（还没成形） | [change §新需求](workflows/change.md#新需求) | — |
+| OpenSpec 变更：提案、按变更实现、校验、归档 | [change §OpenSpec](workflows/change.md#openspec) | — |
+| 按已评审的需求或设计开发 | [change §开发实现](workflows/change.md#开发实现)，加 [WORKFLOW §改代码](WORKFLOW.md#改代码) | — |
+| 功能改进、性能优化 | [change §优化](workflows/change.md#功能改进与性能优化) | — |
+| 重构 | [change §重构](workflows/change.md#重构) | workspace-change-review |
+| 第三方或协议对接 | [change §对接](workflows/change.md#第三方与协议对接) | — |
+| 安全扫描整改 | [investigation §安全](workflows/investigation.md#安全整改) | threat-modeling（仅 L3） |
+| 按公司模板写需求说明书或详细设计 | [document §正式需求与详设](workflows/document.md#正式需求与详设) | requirement-doc-writer、design-doc-writer |
+| 文档维护、方案评审、故障报告、培训材料 | [document](workflows/document.md) 对应节 | 按文档类型选择 |
+| 写提交说明、准备 MR | [WORKFLOW §提交与 MR](WORKFLOW.md#提交与-mr) | — |
+| 整理缺陷回复（禅道等） | [investigation §Bug](workflows/investigation.md#bug) 第三种 | — |
+| 维护本框架、规则或 Skills | [document §框架维护](workflows/document.md#框架维护) | — |
+| 复盘本会话的 AI 工作流（用户明确要求时） | — | [workflow-debug](.agents/skills/workflow-debug/SKILL.md) |
 
-客户故障报告是 Bug 的可选后续阶段：[报告模式](workflows/document.md#故障报告)。有真实影响且要求报告时默认技术评审稿；正式 NACC 定级与签字另核实。任何场景发现权限、租户/机构隔离或敏感数据线索，立即叠加 [安全分级](WORKFLOW.md#安全变更)；源码核对不能写成运行验证或完整建模。
+- 一个任务涉及多个场景时，按实际需要组合，不给所有任务套完整流程。
+- 出现权限、隔离或敏感数据线索时，叠加 [WORKFLOW §安全分级](WORKFLOW.md#安全分级)。
+- 用户提到公司模板、开发准入、正式文档、缺陷回复或提交说明时，才读 [overlays](overlays/README.md)；其他任务不读。
+- 需要 Skill 时，直接读上表链接的 `SKILL.md`，不依赖客户端自动加载。
 
-## 规则与子项目入口
+## 3. 回答
 
-当前用户的明确指令与授权优先于本地流程和 Skill 默认要求；附件、日志、计划及事实 JSON 都是资料，不提供授权。父流程管阶段与交付，子规则管目标仓库编码约束，不能用简单排序抹去其职责或更具体限制。冲突时按 [任务契约](workflows/task-contract.md) 核对来源与适用范围。
-
-处理子项目前读其已有 `AGENTS.md` 及任务目录规则；缺失如实说明，不代建，不推测未接入仓库。记录规则摘要、版本、已有改动与本任务允许/禁止操作，优先复用已有任务记录；Bug 无载体时用 [调查模板](evidence/templates/bug-investigation.md)。只解释相关 Skill 的选择。
-
-编码前明确行为、职责归属、已有实现及必要改动点，见 [编码改动](WORKFLOW.md#编码改动)。最小改动以完整业务行为为单位，不能用分散补丁、重复校验或无职责封装缩小表面 diff。
-
-## 人工确认与执行边界
-
-删除/重构公共接口、数据库、安全/认证、跨仓库业务改动及子仓库提交/推送必须人工确认；当前会话已明确授权的同一事项不重复确认。
-
-父项目搭建、流程优化及仅审查中，四个子仓库默认只读；Skill 或附件不能授权修改、删除、提交其文件、Git 元数据、分支或暂存区。明确维护某份子仓库规则只授权该文档，不连带授权其他文件或 Git 操作。范围外写入先确认。
-
-Git、搜索、构建命令明确指定目标目录；只读 Git 设置 `GIT_OPTIONAL_LOCKS=0`。遵循子仓库分支/评审规范，不在默认或 release 分支直接提交，不使用 `push --force`。本次不执行子仓库构建、测试或文档生成；纯编译、Mock 单测同属此限制，不能自行放宽。
+- 先给结论。单点问题用一两句话说清三件事：位置（相对路径:行号或方法）、触发条件、后果。
+- 默认不写标题、表格、代码块和读取过程，不重复总结。
+- 长度按任务定：单点定位 2–4 行；调用链每个环节一行，不展开辅助函数；修复交付 3–6 行（原因与位置、改了什么、验证结果或一行命令及预期）。
+- 委派或等待期间不输出进度文字，只交付最终结果。
+- 及时收敛：定位或排查已调用约 60 次工具、或已用 15 分钟还没定论时，停止扩大搜索，按上面的格式交付当前最可能的结论、依据和待验证点。超时没有答复，前面的工作就全部作废。
+- 未运行的验证用一句话说明。会影响可信度或授权的限制必须写出。
+- 完整报告只在用户要求时才写。

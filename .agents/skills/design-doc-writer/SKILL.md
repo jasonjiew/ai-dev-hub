@@ -1,9 +1,18 @@
 ---
 name: design-doc-writer
-description: "write, complete, or review chinese detailed design documents for konsung health-cloud systems. preserve a clear hierarchy from endpoint and product line to each page or module, then use exactly six implementation-oriented sections: 功能描述, 流程图, 时序图, 数据流图, 方法设计, 核心逻辑. adapt the technical content to the actual code, interfaces, data, transactions, concurrency, security, compatibility, and maintenance needs; mark unknown facts TODO. use when requirements, code, drafts, or review comments need to become developer-maintainable detailed design."
+description: "编写、补全或审查康尚健康云详细设计。适用于依据需求、代码或评审意见，按公司固定六块结构说明模块实现、调用链与核心规则。公司专用。"
+metadata:
+  scope: company
+  overlay: overlays/company
 ---
 
 # 康尚详细设计文档写作
+
+**何时用**
+
+- 只用于已确认采用固定六块结构的康尚健康云详设。普通技术方案、其他项目的详设和 IEC 受控材料，沿用各自的[已确认模板](../../../overlays/company/standards.md#技术方案与模板)，不互相套用。
+- 用户要正式正文时，按适用结构完整给出，不因“简洁回答”删掉必需块。
+- 方法和图表自检、AI 内容审查、公司真实人员批准，分别记状态（R-10）。
 
 生成、补全或审查康尚健康云系列详细设计文档。文档面向开发、联调、测试定位和后续维护，不复写需求文档的页面交互说明。
 
@@ -33,80 +42,20 @@ description: "write, complete, or review chinese detailed design documents for k
 
 ## 二、六个固定设计块
 
-### 功能描述
+生成/补全六块内容时读 [六块写作规则](references/section-rules.md)，套用 [固定模板](references/design-template.md)，需要多端示例时读 [示例](references/examples.md)；审查时按需读 [审查清单](references/review-checklist.md)。下表仅导航，不改变六块标题或文档模板：
 
-说明模块的设计定位与实现边界，至少包含：
-
-- 设计编号、功能编号、用户需求编号；缺失时标 `TODO`。
-- 页面/模块入口、路由、触发方、适用角色和数据权限范围。
-- 页面组件或业务能力与实现职责的映射。
-- 真实代码位置、主要依赖、数据对象和存储落点。
-- 本模块负责什么、不负责什么，以及与相邻模块的边界。
-
-字段较多时使用“功能行为/字段或组件/实现说明/异常与边界”表，不把字段清单拆成标题。
-
-### 流程图
-
-描述可执行的业务处理流程：
-
-- 从真实入口开始，到页面反馈、响应或异步处理结束。
-- 包含权限、参数、状态等关键校验，以及成功和失败分支。
-- 多种业务行为可在同一图中分支；图过密时允许在本块内放多张图，但不新增标题。
-- 图后用普通文字说明关键判断，避免只放图不解释。
-
-### 时序图
-
-描述真实参与方和调用顺序：
-
-- 参与方可包括页面/客户端、Controller、Service、Mapper、数据库、缓存、消息组件、设备或外部系统。
-- 标出请求、校验、查询/写入、事务提交、异步投递、响应及失败返回。
-- 简单页面也保留本块，用精简时序表达主调用链；不得为了凑参与方虚构外部系统。
-- 代码无法确认的参与方或方法名使用 `TODO`。
-
-### 数据流图
-
-说明数据如何进入、转换、存储和输出：
-
-- 标注输入数据、DTO/查询条件、领域处理、VO/响应、日志或消息等中间形态。
-- 标注真实数据库表、缓存、文件、消息主题或外部数据源；未知写 `TODO`。
-- 区分读链路与写链路，体现数据权限、字典转换、脱敏、聚合或过滤节点。
-- 图后说明数据来源、主要转换和最终落点。
-
-### 方法设计
-
-用表格覆盖实际调用链中的入口和核心方法。推荐列：
-
-| 层级/入口 | 方法或接口 | 输入 | 输出 | 主要职责 | 事务/权限/副作用 |
-| --- | --- | --- | --- | --- | --- |
-
-- WEB/移动端：前端入口、请求封装、Controller、Service、Mapper/Repository。
-- 设备端：协议入口、编解码、处理器、消息生产/消费、持久化方法。
-- 第三方：开放接口、鉴权/验签、业务服务、回调/转发、幂等处理。
-- 必须以代码、接口定义或可靠资料为依据；无法确认的方法名标 `TODO`。
-
-### 核心逻辑
-
-写开发和维护必须掌握的实现规则，优先用“序号/设计规则/关注点”表。根据实际功能覆盖：
-
-- 数据范围、权限、租户或组织隔离。
-- 查询组合、排序、分页、字典映射和空值处理。
-- 新增/修改/删除、状态流转、事务边界和关联数据一致性。
-- 幂等、唯一约束、并发控制、锁、重复提交和覆盖优先级。
-- 异常、超时、重试、补偿、告警、审计和用户反馈。
-- 版本、型号、模式、历史数据和灰度兼容。
-- 签名、加密、脱敏、日志安全和敏感字段保护。
-- 性能容量、批次、超时和监控要求；未知值标 `TODO`。
+| 固定块（顺序不变） | 要回答的问题 |
+| --- | --- |
+| 功能描述 | 编号、入口、角色/数据范围、实现定位与职责边界 |
+| 流程图 | 真实入口到成功/失败出口，关键判断是什么 |
+| 时序图 | 谁按什么顺序调用，事务/异步/返回边界在哪里 |
+| 数据流图 | 输入如何转换、读写哪些实际存储、输出到哪里 |
+| 方法设计 | 实际入口/方法、输入输出、职责与权限/副作用 |
+| 核心逻辑 | 本模块相关的业务、兼容、并发、安全与异常规则 |
 
 ## 三、端差异只改变内容，不改变六块结构
 
-| 端 | 方法设计与核心逻辑重点 |
-| --- | --- |
-| WEB端 | 页面入口、API、控制器、服务、数据访问；字段映射、权限、分页、事务和交互失败恢复 |
-| 移动端 | 客户端入口、开放接口、签名/时间戳/时区/多语言；网络异常、缓存和版本兼容 |
-| 设备端 | 连接、帧解析、校验、加解密、消息链路、数据落库；坏包、重连、幂等和协议兼容 |
-| 第三方 | 开放接口、鉴权验签、绑定/转发/回调、幂等键和失败语义；外部依赖、重试与审计 |
-
-端差异通过六块内部的图、表和规则体现，不增加“接口设计”“安全需求”“算法设计”等页面级同级标题。相关内容分别并入方法设计或核心逻辑。
+WEB、移动、设备、第三方的重点见六块写作规则中的端差异表。通过六块内部的图、表与规则表达，不加“接口设计”“安全需求”“算法设计”等页面级同级标题；它们归入方法设计或核心逻辑。未知保持 TODO，代码现状/建议设计不冒充批准结论。
 
 ## 四、工作模式
 
@@ -122,7 +71,7 @@ description: "write, complete, or review chinese detailed design documents for k
 4. 为每个目标模块建立且仅建立六个固定四级标题。
 5. 将页面行为、字段、接口、方法、数据和维护规则归入相应块，不复制需求文档目录。
 6. 校验六块中的图、表、方法名、数据名和术语互相一致。
-7. 修改 DOCX 时执行渲染或本地 Word 视觉检查，确认编号、分页、表格、图示和页眉页脚无异常。
+7. 获准修改 DOCX 时执行渲染或本地 Word 视觉检查，确认编号、分页、表格、图示和页眉页脚；未执行就说明限制，不能称版式通过。未要求/允许生成时只交正文或审查意见。
 
 ## 六、审查原则
 
@@ -133,16 +82,8 @@ description: "write, complete, or review chinese detailed design documents for k
 - 一致性：图、表、正文、接口名、方法名、数据对象与编号是否一致。
 - 边界：未知事实是否标 `TODO`，是否避免把产品需求、验收措辞当实现设计。
 
-详细检查见 [references/review-checklist.md](references/review-checklist.md)。
 
-## 七、参考文件
-
-- [references/design-template.md](references/design-template.md)：固定六块模板。
-- [references/section-rules.md](references/section-rules.md)：六块内容边界与分级规则。
-- [references/examples.md](references/examples.md)：多端内容适配示例。
-- [references/review-checklist.md](references/review-checklist.md)：详细设计审查清单。
-
-## 八、最终输出
+## 七、最终输出
 
 - `generate`：给出可直接写入目标文档的完整设计内容。
 - `complete`：交付修改后的完整文档，并概述修改模块和验证结果。

@@ -1,3 +1,0 @@
-* text=auto eol=lf
-/.agents/skills/** -text whitespace=cr-at-eol
-/.claude/skills/** -text whitespace=cr-at-eol

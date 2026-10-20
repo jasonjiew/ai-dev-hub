@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "name": "java-service",
+  "description": "Java 服务端；版本和命令仍以目标项目构建清单为准",
+  "skills": [
+    "workspace-bug-diagnosis",
+    "workspace-change-review",
+    "requirement-doc-writer",
+    "design-doc-writer",
+    "fault-analysis-report-writer",
+    "workflow-debug"
+  ],
+  "reviewReferences": [
+    "references/java.md"
+  ]
+}

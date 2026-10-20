@@ -1,9 +1,18 @@
 ---
 name: requirement-doc-writer
-description: "write detailed functional requirement content for konsung (康尚) health-cloud requirement documents (KF-2090 软件需求说明书) in chinese. preserve or create a clear hierarchy from endpoint and product line to page/module, real subfunctions, and atomic field/behavior requirements; derive subfunction headings from the actual page or workflow instead of a fixed checklist. works across WEB端, 移动端, 设备端, and 第三方, using the existing document's identifiers, tables, validation, edge cases, and acceptance criteria. use when an outline or draft needs structured, testable, implementation-ready functional detail."
+description: "编写或补全康尚 KF-2090 软件需求说明书的功能需求。适用于将需求要点、页面或草稿细化为分层的字段、行为与验收标准，沿用公司编号和表格。公司专用，普通需求澄清不用。"
+metadata:
+  scope: company
+  overlay: overlays/company
 ---
 
 # 康尚功能需求文档写作 (Requirement Doc Writer)
+
+**何时用**
+
+- 目标项目已采用 KF-2090 需求格式（看已有文档，或[公司模板范围](../../../overlays/company/standards.md#技术方案与模板)），并且用户要正式的需求文本。普通澄清和草案走 [change §新需求](../../../workflows/change.md#新需求)，不用本 Skill。
+- 端和产品线从已有工程和文档获取，不要求用户先选。“WEB(PC)”沿用原术语，指浏览器端，不代表 C#/.NET 桌面项目。
+- 草稿和内容自检都不等于评审通过（R-10）。
 
 为康尚《软件需求说明书》（KF-2090-1-001）编写详细功能需求，覆盖 **WEB端(PC) / 移动端(安卓·iOS) / 设备端 / 第三方** 多端。把粗糙输入扩写成**可评审、可研发、可测试**的需求，不重造整份 PRD。
 
@@ -29,7 +38,7 @@ description: "write detailed functional requirement content for konsung (康尚)
    - 端：WEB(PC) / 移动端 / 设备端 / 第三方
    - 类型：CRUD列表、表单、搜索筛选、报表详情图表、多步流程、配置绑定、上传异步、协议交互
 3. 产出到字段级和行为级，不停在页面级描述。
-4. 缺失信息记入「待确认项」，不停下。
+4. 缺失信息记入「待确认项」，继续不依赖答案的草稿；影响关键行为、验收或执行范围的缺口先集中确认，不以默认值替用户决策。
 5. 需求与实现分离：写可观察行为、规则、验收标准，不规定接口/表/框架（除非用户要求）。
 
 ## 需求文档主干结构
@@ -124,43 +133,9 @@ description: "write detailed functional requirement content for konsung (康尚)
 - 非功能要求编号：`Techweb-T-`、`Security-S-`、`Compatible-C-`、`Log-Monitor-`、`Compliance-C-`。
 - 用户已有编号体系必须延续；完全没有时用一致占位 `REQ-<模块>-001` 并说明。
 
-## 页面交互需求写作（WEB/移动端共性）
+## 按端与功能类型展开
 
-按控件/行为写清，五类高频：
-
-对 WEB 页面，以下五类不仅是检查维度，也是默认的操作子标题；不要把多个类别合并到一个标题中。
-
-### 搜索
-字段名、控件类型、精确/模糊、必填可选、长度格式、默认值、清空/重置行为、点击搜索后行为（筛选+重置到第1页）。
-
-### 列表
-展示列、格式化（日期 `yyyy-MM-dd HH:mm:ss`）、空值显示 `-`、排序方向与空值处理、操作列按状态显隐、行交互、分页/懒加载。
-
-### 表单（新增/编辑/查看）
-逐字段：标签、控件、必填可选、长度范围格式单位、默认值、可编辑/只读、自动计算/联动、跨字段校验、新增vs编辑vs查看差异；动态规则（创建后不可变、租户/机构/语言差异、值映射）。
-
-### 操作/按钮（保存/提交/确认/关闭/解绑/分配/生成报告）
-触发条件、前置条件、确认提示、成功结果、失败反馈、操作后页面行为（刷新/跳转/按钮显隐）。避免"完成操作"，写确切可见结果。
-
-### 报表/详情/图表
-布局块、汇总指标、指标定义与公式、日期范围、精度/舍入/截断、图表类型与坐标轴、模式差异、loading、下载/打印进度。公式与模式分支要显式。
-
-## 兼容与边界需求（跨端高频，务必显式）
-
-出现版本/型号/模式差异或超范围时，单独建节，用明确规则语言：
-
-- 版本分支：`结果集 1.1.1 版本以下…`、`1.1.1 及以上…`。
-- 模式分支：`模式为 APAP 和 S-Auto 才显示`。
-- 超范围：显示 `-` 或 `/`、上边界约束/下边界剔除、空值排前/排后。
-- 兼容顺序：`只兼容发 4 之前的顺序错乱`。
-
-边界表：`参数项 | 正常范围 | 超限返回 | 验收标准`。
-
-## 移动端 / 设备端 / 第三方 需求要点
-
-- 移动端：注册/登录/绑定等，关注多语言、时区、签名鉴权、注销后不可重复注册等端特有规则。
-- 设备端/协议类：交互顺序（如 `01→02→03→04`）、时效（如 `<60秒`）、跨开机重试、预库存等，明细可用 `需求标识|描述|数据类型|输入限制|验收标准`。
-- 第三方：先写业务模式说明表（模式/说明/适用场景/关键规则），再写能力需求表（`需求标识|产品需求|验收标准|备注`），并单列异常与边界处理表。
+需要字段细化、页面交互、兼容/边界或移动端/设备/第三方规则时，读 [功能写作指南](references/functional-writing-guide.md)；需要具体形态再读 [示例](references/example-patterns.md)。只展开实际存在的能力，不把示例、五类检查或候选默认当成每个页面都必须具备的业务功能。
 
 ## 验收标准规则
 
@@ -168,6 +143,8 @@ description: "write detailed functional requirement content for konsung (康尚)
 避免：`支持相关操作`、`正确展示数据`、`友好提示`。
 
 ## 缺省默认（用户未指定，重要处标为假设）
+
+以下仅作**候选（待确认）**，已有批准版本/项目规则优先。使用任何一项都显式标记假设或待确认；草稿可继续，但未经确认不进入批准 baseline，也不据此编码或扩大权限：
 
 文本输入默认可选；清空重置为默认；搜索后重置到第1页；表格空值 `-`；日期 `yyyy-MM-dd HH:mm:ss`；保存先校验必填；关闭不保存未提交修改；破坏性操作需二次确认；长耗时操作显示 loading。
 
@@ -185,8 +162,3 @@ description: "write detailed functional requirement content for konsung (康尚)
 ## 风格约束
 
 默认简体中文；有示例时匹配其粒度语气；多用名词与可观察动词；UI/详情优先用表格；每行需求原子化；模块复杂拆子节；产品线缩写与编号体系与现有文档一致，不临时另造。
-
-参考文件：
-
-- [references/functional-writing-guide.md](references/functional-writing-guide.md)：粗输入 → 详细需求行 + 跨端页面交互/兼容共性
-- [references/example-patterns.md](references/example-patterns.md)：各端各类型的真实需求模式

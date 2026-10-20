@@ -1,111 +1,20 @@
 ---
 name: threat-modeling
-description: Enterprise security threat modeling and OWASP Threat Dragon engineering skill. Use when conducting security threat modeling, STRIDE risk assessment, generating/updating Threat Dragon models, optimizing diagram layouts, running schema validations, or performing incremental threat synchronization.
+description: "仅在需要 L3 完整安全建模时，基于当前获准仓库的真实证据进行信任边界、数据流与 STRIDE 分析；不把 HCP 引擎或新依赖作为所有项目的前提。"
 license: Apache-2.0
-compatibility: Python 3.8+, Node.js (with Ajv)
 metadata:
   author: HCP Security Architecture Team
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
-# Enterprise Threat Modeling & Threat Dragon Tooling Skill
+# 完整威胁建模（按需 L3）
 
-This skill standardizes the end-to-end security threat modeling workflow, STRIDE analysis, and OWASP Threat Dragon (`Threat-Dragon-ng v2.6.x`) model lifecycle management.
+普通安全线索先按 [公共安全分级](../../../WORKFLOW.md#安全分级) 做与风险相称的源码边界核对；只有新信任边界/认证架构、系统性隔离变化或用户明确需要完整模型时才用本 Skill。读取本方法不授权安全配置或系统改造。
 
----
+1. 明确本次主体、资源、信任边界、敏感信息与实际获准仓库；未获准外部实现停在已确认接口契约。
+2. 沿真实入口、身份/租户/机构来源、校验与持久层画数据流；威胁与代码/资料来源对应，架构风险、源码事实、运行缺陷分开。
+3. 按 STRIDE 识别主体、处理、数据流与存储风险，记录触发条件、影响、已有控制、未知和最小验证；不凭关键词断言漏洞。
+4. 模型沿目标项目已有工具/格式增量维护，保留人工布局、标注和处置状态；未知引擎先输出可审阅建模资料，不安装或复制工具。
+5. 正常/拒绝/边界与授权到期验证仅在获准环境执行，模型结构校验不能替代真实工具拒绝、审批或风险接受。
 
-## 1. Core Principles
-
-1. **Evidence-Based Modeling**:
-   - Every identified threat, entry point, and data flow must be grounded in actual source code (e.g. annotations `@Inner(false)`, filter configurations, crypto utilities, and database operations).
-   - Differentiate strictly between confirmed code vulnerabilities and architectural boundary risks.
-
-2. **Clean Layered Topology (Anti-Spider-Web Layout)**:
-   - Always organize diagrams into clear architectural tiers from left to right:
-     - `Col 0`: External Actors & Clients (Actors)
-     - `Col 1`: Ingress Gateways & Protocol Handlers (Gateways/Netty)
-     - `Col 2`: Message Bus & API Aggregation/BFF (BFF & Pipelines)
-     - `Col 3`: Core Domain Microservices (Domain Services)
-     - `Col 4`: Persistent Storage & Database Clusters (Databases)
-     - `Col 5`: External Cloud Integrations & Egress Boundaries (External Cloud)
-   - Never allow long-distance lines to cross through intermediate components. Use dedicated horizontal corridor waypoints (`vertices`) or adjacent column routing.
-
-3. **STRIDE-per-Element Compliance**:
-   - Flows: `T` (Tampering), `I` (Information disclosure), `D` (Denial of service).
-   - Stores: `T`, `R` (Repudiation), `I`, `D`.
-   - Actors: `S` (Spoofing), `R`.
-   - Processes: All STRIDE categories (`S`, `T`, `R`, `I`, `D`, `E`).
-
-4. **Zero-Destruction Bidirectional Maintenance**:
-   - Never overwrite manual GUI adjustments (dragged positions, custom annotations, 'Mitigated' statuses).
-   - Use the built-in `merge` command to reconcile code-derived models with GUI-modified models.
-
----
-
-## 2. CLI Tooling Reference
-
-The enterprise engine is located at `hcp/tools/threat_dragon_engine/`.
-
-### 2.1 Full Compilation & Health Check Pipeline
-```bash
-# Execute from workspace root:
-python -m hcp.tools.threat_dragon_engine.cli all --project hcp \
-  --model-out hcp/docs/security/threat-model/threat-model.json \
-  --model-sync evidence/threat-modeling/threat-model-full.json \
-  --report-out hcp/docs/security/threat-model/risk-register.md \
-  --schema hcp/docs/security/threat-model/threat-dragon-v2.schema.json
-
-# Or execute inside subproject hcp/:
-cd hcp && python -m tools.threat_dragon_engine.cli all --project hcp
-```
-
-### 2.2 Rebuild Threat Model JSON
-```bash
-python -m hcp.tools.threat_dragon_engine.cli build \
-  --project hcp \
-  --out hcp/docs/security/threat-model/threat-model.json \
-  --sync-to evidence/threat-modeling/threat-model-full.json
-```
-
-### 2.3 Health & Schema Validation (CI/CD Quality Gate)
-```bash
-python -m hcp.tools.threat_dragon_engine.cli check \
-  --model hcp/docs/security/threat-model/threat-model.json \
-  --schema hcp/docs/security/threat-model/threat-dragon-v2.schema.json
-```
-Checks:
-- `0` dangling flow endpoints (source/target cell existence).
-- `0` dangling ports.
-- `0` orphaned threats.
-- String-based scores (`score: "20"`).
-- Official OWASP Threat Dragon v2.6.x JSON Schema compliance via Ajv.
-
-### 2.4 Update Markdown Risk Register
-```bash
-python -m tools.threat_dragon_engine.cli report \
-  --project hcp \
-  --out docs/security/threat-model/risk-register.md \
-  --sync-to hcp/docs/security/threat-model/risk-register.md
-```
-
-### 2.5 Reconcile Manual GUI Edits (Merge)
-```bash
-python -m tools.threat_dragon_engine.cli merge \
-  --base-model docs/security/threat-model/threat-model.json \
-  --gui-model path/to/threat-model-edited-in-gui.json \
-  --out docs/security/threat-model/threat-model.json
-```
-
----
-
-## 3. Threat Dragon GUI Best Practices
-
-1. **Viewing Order**:
-   - **Architecture Overview**: Open `D0 平台总览`. Zoom out using mouse wheel to **40%～60%** for full panoramic view of the 6 tiers.
-   - **Service Deep-Dive**: Switch to sub-diagrams `D1` through `D6`. Each diagram focuses on a single microservice domain (9～19 nodes) with zero line crossings.
-2. **Inspecting Threats**:
-   - Elements highlighted with **Red borders** (`stroke: #D32F2F`) contain Open threats.
-   - Click on the node or edge to open the Threat Dragon right drawer and inspect STRIDE findings, severities, and M-001~M-018 mitigations.
-3. **Editing & Saving**:
-   - You can reposition nodes, add new threat descriptions, or change status to `Mitigated`.
-   - After saving, run `merge` command to sync changes back into version control.
+只有任务明确为 HCP 且需现有 Threat Dragon 引擎时，按需读 [HCP 参考](references/hcp-engine.md)，再核实当前工具、版本、命令效果与输出授权；其他项目不跟进这些路径。来源/许可见 [SOURCE](SOURCE.md) 和 [LICENSE](LICENSE.txt)。

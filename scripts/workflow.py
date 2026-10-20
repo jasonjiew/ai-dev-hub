@@ -108,7 +108,8 @@ def validate_facts(facts):
         return errors
     if not facts["task_id"].startswith(facts["date"] + "-"):
         errors.append("task_id: must start with the actual task date")
-    exclusions = load_json(ROOT / "evidence/legacy-exclusions.json")["exclusions"]
+    exclusions_file = ROOT.parent / "ai-workflow-lab/artifacts/evidence/legacy-exclusions.json"
+    exclusions = load_json(exclusions_file)["exclusions"] if exclusions_file.is_file() else []
     excluded_paths = [x["path"].replace("\\", "/").lower() for x in exclusions]
     for source in facts["sources"]:
         locator = source["locator"].replace("\\", "/").lower()
@@ -291,7 +292,7 @@ def summary(path, facts):
 
 
 def snapshot(root, rules):
-    paths = ["AGENTS.md", "WORKFLOW.md"] + rules
+    paths = ["POLICY.md", "AGENTS.md", "WORKFLOW.md"] + rules
     records = []
     for name in dict.fromkeys(paths):
         path = Path(name)
@@ -299,6 +300,56 @@ def snapshot(root, rules):
         records.append({"path": name, "sha256": digest(path) if path.is_file() else None})
     return {"root": str(root.resolve()), "rule_snapshot": records,
             "meaning": "File snapshot only; not proof that a rule was loaded or authorization."}
+
+
+WORKSPACE_GLOB = re.compile(r"[*?\[\]$%~]")
+
+
+def workspace_check(root=ROOT):
+    """Static onboarding check: project list, project layout and client entry files."""
+    issues, projects = [], []
+    config = root / "workflow.workspace.json"
+    if config.is_file():
+        try:
+            data = load_json(config)
+        except (OSError, ValueError) as exc:
+            data = None
+            issues.append(f"workflow.workspace.json: invalid JSON ({exc})")
+        if data is not None:
+            if not isinstance(data, dict) or set(data) != {"projects"} or not isinstance(data["projects"], list):
+                issues.append('workflow.workspace.json: must be {"projects": [...]} with no other fields')
+            else:
+                seen = set()
+                for item in data["projects"]:
+                    if not isinstance(item, str) or not item.strip():
+                        issues.append(f"project {item!r}: must be a non-empty string")
+                        continue
+                    if item in seen:
+                        issues.append(f"project {item}: duplicated")
+                        continue
+                    seen.add(item)
+                    if Path(item).is_absolute() or re.match(r"^[A-Za-z]:", item) or WORKSPACE_GLOB.search(item):
+                        issues.append(f"project {item}: must be a plain relative directory")
+                        continue
+                    path = (root / item).resolve()
+                    if root.resolve() not in path.parents:
+                        issues.append(f"project {item}: outside the workspace root")
+                        continue
+                    projects.append({"name": item, "exists": path.is_dir(),
+                                     "git": (path / ".git").exists(),
+                                     "agents_md": (path / "AGENTS.md").is_file()})
+                    if not path.is_dir():
+                        issues.append(f"project {item}: directory does not exist")
+    claude = root / "CLAUDE.md"
+    if not (claude.is_file() and "@AGENTS.md" in claude.read_text(encoding="utf-8")):
+        issues.append("CLAUDE.md: missing or does not import @AGENTS.md")
+    skills = sorted(p.name for p in (root / ".agents/skills").iterdir() if (p / "SKILL.md").is_file()) \
+        if (root / ".agents/skills").is_dir() else []
+    broken = [name for name in skills if not (root / ".claude/skills" / name / "SKILL.md").is_file()]
+    if broken:
+        issues.append("Claude skill links broken (Windows: run scripts/link-claude-skills.ps1): " + ", ".join(broken))
+    return {"config_present": config.is_file(), "projects": projects, "skills": skills,
+            "issues": issues, "ok": not issues}
 
 
 def doctor():
@@ -317,7 +368,7 @@ def doctor():
             "word_registered": word, "libreoffice_path": shutil.which("soffice"),
             "pdftoppm_path": shutil.which("pdftoppm"),
             "python_packages": {x: importlib.util.find_spec(x) is not None for x in ("yaml", "win32com", "docx")},
-            "runtime_verified": False,
+            "runtime_verified": False, "workspace": workspace_check(),
             "meaning": "Static discovery only. No CLI/Word process, build, install or rendering executed."}
 
 

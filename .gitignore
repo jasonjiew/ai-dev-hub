@@ -5,5 +5,29 @@
 
 # Intermediate artifacts & caches
 _work/
+/back/
 *.py[cod]
 __pycache__/
+
+# Local workspace project selection
+/workflow.workspace.json
+
+# codegraph 本地索引（见 docs/code-search.md）
+.codegraph/
+
+# 任务证据常含客户与现场信息，只放本地，不进框架仓（见 workflows/task-contract.md §存放位置）
+/evidence/
+
+# Local materials belong in ../ai-workflow-lab; guard against accidental reintroduction
+/.learnings/
+/evals/
+/artifacts/
+/local-config/
+/tools/
+*.log
+*.jsonl
+*.tmp
+*.temp
+*.bak
+/browser-profile*/
+/chrome-profile*/

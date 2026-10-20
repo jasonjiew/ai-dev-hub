@@ -14,7 +14,7 @@ spec.loader.exec_module(workflow)
 
 
 def base():
-    facts = workflow.load_json(workflow.ROOT / "evidence/templates/task-facts.json")
+    facts = workflow.load_json(workflow.ROOT / "workflows/templates/task-facts.json")
     facts["extensions"] = {}
     return facts
 
@@ -232,6 +232,28 @@ class FactsTests(unittest.TestCase):
             self.assertTrue(any("directory" in x for x in workflow.summary(path, facts)["errors"]))
             facts["extensions"]["is_template"] = True
             self.assertTrue(any("template" in x for x in workflow.summary(path, facts)["errors"]))
+
+    def test_workspace_check_reports_invalid_projects_and_broken_links(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "api" / ".git").mkdir(parents=True)
+            (root / ".agents/skills/demo").mkdir(parents=True)
+            (root / ".agents/skills/demo/SKILL.md").write_text("x", encoding="utf-8")
+            (root / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
+            (root / "workflow.workspace.json").write_text(
+                json.dumps({"projects": ["api", "api", "missing", "../out", "*", ""]}), encoding="utf-8")
+            result = workflow.workspace_check(root)
+            text = "\n".join(result["issues"])
+            for needle in ("duplicated", "missing: directory does not exist", "outside", "plain relative",
+                           "non-empty", "Claude skill links broken"):
+                self.assertIn(needle, text)
+            self.assertEqual(result["projects"][0], {"name": "api", "exists": True, "git": True, "agents_md": False})
+            (root / ".claude/skills/demo").mkdir(parents=True)
+            (root / ".claude/skills/demo/SKILL.md").write_text("x", encoding="utf-8")
+            (root / "workflow.workspace.json").write_text(json.dumps({"projects": ["api"]}), encoding="utf-8")
+            self.assertTrue(workflow.workspace_check(root)["ok"])
+            (root / "workflow.workspace.json").write_text(json.dumps({"projects": ["api"], "x": 1}), encoding="utf-8")
+            self.assertFalse(workflow.workspace_check(root)["ok"])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# POLICY R-07：阻止 force push、直推默认/发布分支、删除远程分支。
+# 安装：bash enforcement/install-hooks.sh <仓库目录>...
+# 临时豁免须由人执行：ALLOW_PROTECTED_PUSH=1 git push ...
+set -u
+[ "${ALLOW_PROTECTED_PUSH:-0}" = "1" ] && exit 0
+protected='^refs/heads/(main|master|develop|release.*|hotfix.*)$'
+zero=0000000000000000000000000000000000000000
+status=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "${remote_ref:-}" ] && continue
+  if [ "$local_sha" = "$zero" ]; then
+    echo "pre-push: 拒绝删除远程分支 $remote_ref（POLICY R-07）" >&2; status=1; continue
+  fi
+  if [[ "$remote_ref" =~ $protected ]]; then
+    echo "pre-push: 拒绝直接推送受保护分支 $remote_ref，请走 MR（POLICY R-07）" >&2; status=1; continue
+  fi
+  if [ "$remote_sha" != "$zero" ] && ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    echo "pre-push: 拒绝非快进推送（force push）到 $remote_ref（POLICY R-07）" >&2; status=1
+  fi
+done
+exit $status
