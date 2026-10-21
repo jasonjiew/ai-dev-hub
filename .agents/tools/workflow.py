@@ -342,7 +342,7 @@ def workspace_check(root=ROOT):
                     if not path.is_dir():
                         issues.append(f"project {item}: directory does not exist")
     else:
-        reserved = {"workflows", "evidence", "_work", "node_modules", "__pycache__"}
+        reserved = {"workflows", "reports", "evidence", "_work", "node_modules", "__pycache__"}
         for child in sorted(root.iterdir()):
             if child.name.startswith(".") or child.name in reserved or not child.is_dir():
                 continue
@@ -358,6 +358,25 @@ def workspace_check(root=ROOT):
         issues.append("CLAUDE.md: missing or does not import @AGENTS.md")
     skills = sorted(p.name for p in (root / ".agents/skills").iterdir() if (p / "SKILL.md").is_file()) \
         if (root / ".agents/skills").is_dir() else []
+    if (root / ".claude").exists():
+        for name in skills:
+            source = root / ".agents/skills" / name / "SKILL.md"
+            alias = root / ".claude/skills" / name / "SKILL.md"
+            if root not in alias.resolve().parents:
+                issues.append(f"Claude skill {name}: entry resolves outside the workspace")
+                continue
+            if not alias.is_file():
+                issues.append(f"Claude skill {name}: compatibility entry is missing")
+                continue
+            if alias.resolve() == source.resolve():
+                continue
+            original = source.read_text(encoding="utf-8")
+            entry = alias.read_text(encoding="utf-8")
+            if not original.startswith("---\n") or original.partition("\n---")[0] != entry.partition("\n---")[0]:
+                issues.append(f"Claude skill {name}: metadata differs from the authoritative skill")
+            route = f"../../../.agents/skills/{name}/SKILL.md"
+            if route not in entry:
+                issues.append(f"Claude skill {name}: authoritative route is missing")
     return {"config_present": config.is_file(), "projects": projects, "skills": skills,
             "issues": issues, "ok": not issues}
 

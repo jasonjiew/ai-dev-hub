@@ -265,7 +265,7 @@ class FactsTests(unittest.TestCase):
     def test_projects_are_discovered_without_setup_or_claude_links(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            for name in ("service-x", "mobile", "workflows", ".agents", ".github", ".cache", "evidence", "_work", "node_modules"):
+            for name in ("service-x", "mobile", "workflows", ".agents", ".github", ".cache", "reports", "evidence", "_work", "node_modules"):
                 (root / name).mkdir()
             (root / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
             (root / ".agents/skills/demo").mkdir(parents=True)
@@ -288,6 +288,36 @@ class FactsTests(unittest.TestCase):
                 result = workflow.workspace_check(root)
                 self.assertTrue(result["ok"], result["issues"])
                 self.assertEqual(names, [x["name"] for x in result["projects"]])
+
+    def test_claude_compatibility_preserves_metadata_and_uses_authoritative_source(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
+            source = root / ".agents/skills/demo/SKILL.md"
+            entry = root / ".claude/skills/demo/SKILL.md"
+            source.parent.mkdir(parents=True)
+            entry.parent.mkdir(parents=True)
+            header = "---\nname: demo\ndescription: Synthetic user-only skill\ndisable-model-invocation: true\n---\n"
+            source.write_text(header + "Authoritative method\n", encoding="utf-8")
+            route = "../../../.agents/skills/demo/SKILL.md"
+            entry.write_text(header + route, encoding="utf-8")
+            self.assertTrue(workflow.workspace_check(root)["ok"])
+            entry.write_text((header + route).replace("invocation: true", "invocation: false"), encoding="utf-8")
+            self.assertTrue(any("metadata differs" in x for x in workflow.workspace_check(root)["issues"]))
+
+    def test_claude_missing_entries_and_wrong_routes_are_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
+            source = root / ".agents/skills/demo/SKILL.md"
+            entry = root / ".claude/skills/demo/SKILL.md"
+            source.parent.mkdir(parents=True)
+            entry.parent.mkdir(parents=True)
+            header = "---\nname: demo\ndescription: Synthetic skill\n---\n"
+            source.write_text(header + "Authoritative method\n", encoding="utf-8")
+            self.assertTrue(any("entry is missing" in x for x in workflow.workspace_check(root)["issues"]))
+            entry.write_text(header + "Read another skill", encoding="utf-8")
+            self.assertTrue(any("route is missing" in x for x in workflow.workspace_check(root)["issues"]))
 
 
 if __name__ == "__main__":

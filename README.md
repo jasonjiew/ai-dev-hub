@@ -13,6 +13,7 @@
    ├─ web/                     ← 你的前端工程
    ├─ project-docs/            ← 你的业务文档（如果有）
    ├─ .agents/                 ← Skills 和维护工具
+   ├─ .claude/                 ← Claude 兼容入口
    ├─ workflows/               ← 按任务加载的流程与公司约定
    ├─ AGENTS.md                ← AI 入口
    ├─ POLICY.md                ← 授权与红线
@@ -30,9 +31,7 @@
 ## 客户端入口
 
 - 读取 AGENTS.md 的客户端：从根目录打开后使用。
-- Claude Code：根目录 CLAUDE.md 导入 AGENTS.md；按场景直接读取 .agents/skills 中的专项方法，无需安装 Skill 链接。
-- GitHub Copilot：入口在 .github/copilot-instructions.md。
-- JetBrains AI Assistant 聊天模式：入口在 .aiassistant/rules/；按客户端需要启用该规则。
+- Claude Code：根目录 CLAUDE.md 导入 AGENTS.md；.claude/skills 提供普通目录入口，按需读取 .agents/skills 权威方法，无需软链接或安装脚本。
 
 可先问 AI：“按本工作空间的 POLICY.md，R-04 是什么？”确认它读取了框架入口。客户端本身的访问权限仍由使用者配置。
 
@@ -43,6 +42,7 @@
 - 普通查询、修复和审查按对应流程执行，不要求维护额外的任务表。
 - 公司模板、评审、缺陷回复和正式报告需要时才读 [公司与项目约定](workflows/context/README.md)。
 - 任务证据默认放根目录 evidence/，可重建产物放 _work/；二者由父仓忽略。
+- reports/ 集中保存本机找回的历史测试报告与推广 HTML，不加入框架 Git，也不参与工程发现。
 
 ## 维护
 

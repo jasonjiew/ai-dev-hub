@@ -1,8 +1,7 @@
 # Business projects and local materials placed under this workspace stay in their own repositories.
 /*/
 !/.agents/
-!/.aiassistant/
-!/.github/
+!/.claude/
 !/workflows/
 
 # Optional local project selection
@@ -18,3 +17,6 @@ __pycache__/
 *.temp
 *.bak
 /*.html
+
+# Recovered historical reports are local reference material
+/reports/
