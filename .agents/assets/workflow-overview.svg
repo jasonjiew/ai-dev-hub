@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="148" viewBox="0 0 960 148" role="img" aria-labelledby="title desc">
+  <title id="title">AI 研发工作流概览</title>
+  <desc id="desc">工程与任务进入统一工作流，选工程、定边界，按需开展开发、排查、审查或文档任务，交付实际改动、验证结果和待办。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8" fill="none" stroke="#64748b" stroke-width="1.8"/>
+    </marker>
+  </defs>
+  <g stroke-width="1.5">
+    <rect x="1" y="13" width="208" height="122" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="251" y="13" width="208" height="122" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="501" y="13" width="208" height="122" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="751" y="13" width="208" height="122" rx="12" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <g stroke="#64748b" marker-end="url(#arrow)">
+      <path d="M219 74 H241"/>
+      <path d="M469 74 H491"/>
+      <path d="M719 74 H741"/>
+    </g>
+  </g>
+  <g font-family="system-ui, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle">
+    <g fill="#0f172a" font-size="18" font-weight="600">
+      <text x="105" y="62">工程 + 任务</text>
+      <text x="355" y="62">统一工作流</text>
+      <text x="605" y="62">按需执行</text>
+      <text x="855" y="62">清楚交付</text>
+    </g>
+    <g fill="#475569" font-size="14">
+      <text x="105" y="92">说清目标与要求</text>
+      <text x="355" y="92">选工程 · 定边界</text>
+      <text x="605" y="92">开发 · 排查 · 审查 · 文档</text>
+      <text x="855" y="92">改动 · 验证 · 待办</text>
+    </g>
+  </g>
+</svg>
