@@ -381,9 +381,10 @@ def workspace_check(root=ROOT):
             "issues": issues, "ok": not issues}
 
 
-def doctor():
+def doctor(root=None):
+    root = Path(root if root is not None else ROOT).resolve()
     configured = os.environ.get("DOC_TOOL_CLI")
-    cli = Path(configured) if configured else None
+    cli = Path(configured) if configured else root / ".tools/doc-tool/DocTool/doc-tool-cli.exe"
     word = False
     if sys.platform == "win32":
         import winreg
@@ -392,12 +393,13 @@ def doctor():
                 word = True
         except OSError:
             pass
-    return {"python": sys.executable, "doc_tool_cli": configured,
-            "cli_file_present": bool(cli and cli.is_absolute() and cli.is_file()),
+    return {"python": sys.executable, "doc_tool_cli": str(cli),
+            "doc_tool_cli_source": "environment" if configured else "bundled",
+            "cli_file_present": cli.is_absolute() and cli.is_file(),
             "word_registered": word, "libreoffice_path": shutil.which("soffice"),
             "pdftoppm_path": shutil.which("pdftoppm"),
             "python_packages": {x: importlib.util.find_spec(x) is not None for x in ("yaml", "win32com", "docx")},
-            "runtime_verified": False, "workspace": workspace_check(),
+            "runtime_verified": False, "workspace": workspace_check(root),
             "meaning": "Static discovery only. No CLI/Word process, build, install or rendering executed."}
 
 

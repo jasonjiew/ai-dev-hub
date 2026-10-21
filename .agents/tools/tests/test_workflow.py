@@ -265,7 +265,7 @@ class FactsTests(unittest.TestCase):
     def test_projects_are_discovered_without_setup_or_claude_links(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            for name in ("service-x", "mobile", "workflows", ".agents", ".github", ".cache", "reports", "evidence", "_work", "node_modules"):
+            for name in ("service-x", "mobile", "workflows", ".agents", ".tools", ".github", ".cache", "reports", "evidence", "_work", "node_modules"):
                 (root / name).mkdir()
             (root / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
             (root / ".agents/skills/demo").mkdir(parents=True)
@@ -318,6 +318,55 @@ class FactsTests(unittest.TestCase):
             self.assertTrue(any("entry is missing" in x for x in workflow.workspace_check(root)["issues"]))
             entry.write_text(header + "Read another skill", encoding="utf-8")
             self.assertTrue(any("route is missing" in x for x in workflow.workspace_check(root)["issues"]))
+
+
+class DocToolTests(unittest.TestCase):
+    def test_downloaded_workspace_discovers_cli_without_environment_or_current_directory(self):
+        with tempfile.TemporaryDirectory(prefix="workflow with spaces ") as temp:
+            root = Path(temp)
+            cli = root / ".tools/doc-tool/DocTool/doc-tool-cli.exe"
+            cli.parent.mkdir(parents=True)
+            cli.write_bytes(b"synthetic executable; must not run")
+            (root / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
+            with mock.patch.dict(workflow.os.environ, {}, clear=True):
+                result = workflow.doctor(root)
+            self.assertEqual(str(cli), result["doc_tool_cli"])
+            self.assertEqual("bundled", result["doc_tool_cli_source"])
+            self.assertTrue(result["cli_file_present"])
+            self.assertFalse(result["runtime_verified"])
+            self.assertEqual([], result["workspace"]["projects"])
+
+    def test_explicit_custom_cli_remains_an_optional_override(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            cli = root / "custom-cli.exe"
+            cli.write_bytes(b"synthetic")
+            with mock.patch.dict(workflow.os.environ, {"DOC_TOOL_CLI": str(cli)}):
+                result = workflow.doctor(root)
+            self.assertEqual(str(cli), result["doc_tool_cli"])
+            self.assertEqual("environment", result["doc_tool_cli_source"])
+            self.assertTrue(result["cli_file_present"])
+
+    def test_invalid_explicit_override_is_reported_instead_of_silent_fallback(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            bundled = root / ".tools/doc-tool/DocTool/doc-tool-cli.exe"
+            bundled.parent.mkdir(parents=True)
+            bundled.write_bytes(b"synthetic")
+            for configured in ("relative-cli.exe", str(root / "missing.exe")):
+                with self.subTest(configured=configured), mock.patch.dict(workflow.os.environ, {"DOC_TOOL_CLI": configured}):
+                    result = workflow.doctor(root)
+                self.assertEqual(configured, result["doc_tool_cli"])
+                self.assertEqual("environment", result["doc_tool_cli_source"])
+                self.assertFalse(result["cli_file_present"])
+
+    def test_incomplete_download_reports_the_expected_bundled_path(self):
+        with tempfile.TemporaryDirectory() as temp, mock.patch.dict(workflow.os.environ, {}, clear=True):
+            root = Path(temp)
+            result = workflow.doctor(root)
+            self.assertEqual(str(root / ".tools/doc-tool/DocTool/doc-tool-cli.exe"), result["doc_tool_cli"])
+            self.assertFalse(result["cli_file_present"])
+            self.assertFalse(result["runtime_verified"])
 
 
 if __name__ == "__main__":

@@ -2,7 +2,12 @@
 /*/
 !/.agents/
 !/.claude/
+!/.tools/
 !/workflows/
+
+# Only the pinned portable component is shared.
+/.tools/*
+!/.tools/doc-tool/
 
 # Optional local project selection
 /workflow.workspace.json
@@ -20,3 +25,6 @@ __pycache__/
 
 # Recovered historical reports are local reference material
 /reports/
+
+# These files are part of the original portable runtime.
+!/.tools/doc-tool/DocTool/_internal/**/*.py[cod]

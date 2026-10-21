@@ -1,0 +1,44 @@
+{
+  "generic-requirement": {
+    "schemaVersion": 1,
+    "packId": "generic-requirement",
+    "version": "1.0.0",
+    "documentKind": "requirement",
+    "description": "通用需求说明书规范包（可公开分发）",
+    "files": {
+      "skeleton/1 引言.md": "bc53b208f96830b5e2997adb1305ffe72a7430b72902b6bdb09197cb53234fcb",
+      "skeleton/2 需求描述.md": "2913de614e1fc57fcbb66d474dd60971362af731166921271299ad7510781d19",
+      "variables.yml": "c2f6a8c9765a11401a87332763d880a51ad22f3cb2e9d112167f04034d147141",
+      "terms.yml": "c5383e7ebde8b09e2698ebdbb79d888cfa01424b7ff292db066fa39d6be8afd3",
+      "rules.yml": "4a0c85056d0071ace3b6495635bfacc4383ff8143babf755489d4e04881f4727"
+    }
+  },
+  "generic-design": {
+    "schemaVersion": 1,
+    "packId": "generic-design",
+    "version": "1.0.0",
+    "documentKind": "design",
+    "description": "通用详细设计说明书规范包（可公开分发）",
+    "files": {
+      "skeleton/1 引言.md": "4c66fff5b90e33b242b5107da2f11721e7ef5e3b846dd4f7500d327fcc4efe6b",
+      "skeleton/2 设计说明.md": "27a4c4c5af022a78b9d7c902a1907ff9bbad4df3d7277268e1028765e320b96c",
+      "variables.yml": "c2f6a8c9765a11401a87332763d880a51ad22f3cb2e9d112167f04034d147141",
+      "terms.yml": "f796b2c9c85459417b5f2b837e07ee1d22bf3af3b7aaed4c16f309a60cb30466",
+      "rules.yml": "9b2bbb8ca76aca0c4b31f5f162101cbf31b89001ffff0eca79992c6983a72f39"
+    }
+  },
+  "generic-test": {
+    "schemaVersion": 1,
+    "packId": "generic-test",
+    "version": "1.0.0",
+    "documentKind": "general",
+    "description": "通用测试说明书规范包（可公开分发）",
+    "files": {
+      "skeleton/1 概述.md": "0443dbebce9d67bdb839c597bec827f84cfaab375f3493f909431e14de15e267",
+      "skeleton/2 测试用例.md": "a7c39f3773018c82713419e28a5bed62f5f9a914c1d7f4619b2650f4c63c1dae",
+      "variables.yml": "c2f6a8c9765a11401a87332763d880a51ad22f3cb2e9d112167f04034d147141",
+      "terms.yml": "454fe1c4d7170745658fbfc68885b618f6efc2c75b01f61ab8b5b25261e1c082",
+      "rules.yml": "92deabc277a4fddd21cb0e2d46448822bc0cd8896409b32088b42768e9e3c493"
+    }
+  }
+}

@@ -14,6 +14,7 @@
    ├─ project-docs/            ← 你的业务文档（如果有）
    ├─ .agents/                 ← Skills 和维护工具
    ├─ .claude/                 ← Claude 兼容入口
+   ├─ .tools/                  ← 随仓提供的文档工具运行组件
    ├─ workflows/               ← 按任务加载的流程与公司约定
    ├─ AGENTS.md                ← AI 入口
    ├─ POLICY.md                ← 授权与红线
@@ -27,6 +28,12 @@
    - “按 project-docs 中已评审的需求，在 api 和 web 中实现。”
 
 项目名称不限；不需要注册项目、安装插件或运行初始化脚本。AI 根据根目录清单和你的任务选择工程；不能确定目标时才询问。多个工程的代码和 Git 分别管理，父框架默认忽略放入的工程目录。
+
+## 文档工具
+
+仓库已包含 Windows 10/11 x64 的 DocTool 3.0.0 便携运行组件。下载或克隆整个仓库后，AI 直接调用工作空间内的固定入口；无需单独下载工具、安装 Python、配置 PATH 或设置环境变量，也不需要运行初始化脚本。目录可整体搬到其他盘符或带空格的路径。
+
+正式交付物的 Word 目录与页码刷新仍依赖本机 Microsoft Word；普通代码任务不使用它。组件版本和维护方法见 [.tools/doc-tool/README.md](.tools/doc-tool/README.md)，文档任务的调用与输出约定见 [文档工具链](workflows/context/company/document-toolchain.md)。
 
 ## 客户端入口
 

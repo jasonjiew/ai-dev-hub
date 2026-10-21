@@ -1,0 +1,11 @@
+schemaVersion: 1
+packId: generic-test
+version: 1.0.0
+documentKind: general
+description: 通用测试说明书规范包（可公开分发）
+files:
+  skeleton/1 概述.md: 0443dbebce9d67bdb839c597bec827f84cfaab375f3493f909431e14de15e267
+  skeleton/2 测试用例.md: a7c39f3773018c82713419e28a5bed62f5f9a914c1d7f4619b2650f4c63c1dae
+  variables.yml: c2f6a8c9765a11401a87332763d880a51ad22f3cb2e9d112167f04034d147141
+  terms.yml: 454fe1c4d7170745658fbfc68885b618f6efc2c75b01f61ab8b5b25261e1c082
+  rules.yml: 92deabc277a4fddd21cb0e2d46448822bc0cd8896409b32088b42768e9e3c493

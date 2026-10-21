@@ -1,0 +1,11 @@
+schemaVersion: 1
+packId: generic-requirement
+version: 1.0.0
+documentKind: requirement
+description: 通用需求说明书规范包（可公开分发）
+files:
+  skeleton/1 引言.md: bc53b208f96830b5e2997adb1305ffe72a7430b72902b6bdb09197cb53234fcb
+  skeleton/2 需求描述.md: 2913de614e1fc57fcbb66d474dd60971362af731166921271299ad7510781d19
+  variables.yml: c2f6a8c9765a11401a87332763d880a51ad22f3cb2e9d112167f04034d147141
+  terms.yml: c5383e7ebde8b09e2698ebdbb79d888cfa01424b7ff292db066fa39d6be8afd3
+  rules.yml: 4a0c85056d0071ace3b6495635bfacc4383ff8143babf755489d4e04881f4727

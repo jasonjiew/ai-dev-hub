@@ -11,7 +11,7 @@
 | `hcp` | 后端实现，有自己的 AGENTS 与 Git |
 | `hcp-boot-ui` | WEB 前端实现 |
 | `hcp-docs` | 需求与设计文档的权威来源和回写位置；框架不复制其业务规格 |
-| `doc-tool` | 文档生成/检查工具，用法见 [company/document-toolchain](../company/document-toolchain.md) |
+| `.tools/doc-tool` | 随仓文档生成/检查工具，用法见 [company/document-toolchain](../company/document-toolchain.md) |
 
 这些是本工作空间的实例，不是其他项目必须具备的目录。PC（C#/.NET）与 Android 项目沿用各自已有文档与 Git，不强制归入 `hcp-docs`；旧文档中的“WEB(PC)”不作为 .NET 判断依据。
 

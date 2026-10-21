@@ -4,7 +4,7 @@
 
 ## 生成前
 
-1. 核对 DOC_TOOL_CLI、实际版本/能力、模板来源/SHA-256及获准任务输出目录；不修改机器配置、不在任务中 pip 安装或复制引擎。
+1. 按父工具链契约定位随仓固定入口，核对实际版本/能力、模板来源/SHA-256及获准任务输出目录；不要求环境变量，不修改机器配置，不在任务中 pip 安装或复制引擎。
 2. 配置/章节/资源放本任务目录，或用户明确授权的既有文档项目。导入、build、refresh可能写项目和资源，先核对实际命令效果，不默认写 doc-tool 源码目录。
 3. 使用 YMOP-RD-03-501 本体，第一页的文字、版式、签字栏、修订记录、发至及空白原样保留；不要将主题、TODO、日期或评审/批准状态写入首页。样式与12章见 [template-skeleton.md](template-skeleton.md)。
 4. 输出沿用原模板基名：`YMOP-RD-03-501 研发故障分析报告(V1.0) - <简短主题>.docx`，只在后缀概括故障；页眉/页脚和品牌资源按模板保留。
@@ -12,9 +12,9 @@
 在允许生成且项目已配置的环境，按实际 capabilities 核对后调用：
 
 ```bash
-"$DOC_TOOL_CLI" --version
-"$DOC_TOOL_CLI" capabilities --format json
-"$DOC_TOOL_CLI" build --project '<获准文档项目绝对路径>'
+"<工作空间根绝对路径>/.tools/doc-tool/DocTool/doc-tool-cli.exe" --version
+"<工作空间根绝对路径>/.tools/doc-tool/DocTool/doc-tool-cli.exe" capabilities --format json
+"<工作空间根绝对路径>/.tools/doc-tool/DocTool/doc-tool-cli.exe" build --project '<获准文档项目绝对路径>'
 ```
 
 输出路径由该工具支持的项目/命令配置明确指定，不能假定 build 无副作用。缺入口/依赖交给独立已授权工具维护任务；不采用每份报告复制 engine/deps 的回退。

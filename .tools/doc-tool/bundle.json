@@ -1,0 +1,2336 @@
+{
+  "component": "doc-tool",
+  "version": "3.0.0",
+  "platform": "windows-x64",
+  "entry": "DocTool/doc-tool-cli.exe",
+  "source_archive": "DocTool-3.0.0-portable.zip",
+  "source_archive_sha256": "5034a00c6136a185ec3bb392eb0f42b2c38a9ad59d2b512038208ccca81ab287",
+  "included": "DocTool/ runtime subtree excluding publisher temporary/cache and backup files; publisher install and certificate helper scripts are not included",
+  "files": [
+    {
+      "path": "DocTool/doc-tool-cli.exe",
+      "bytes": 10692768,
+      "sha256": "05aae33b7c071843be838157989255a9457f9b6df67382b3a4579675a72a4fd1"
+    },
+    {
+      "path": "DocTool/DocTool.exe",
+      "bytes": 12037464,
+      "sha256": "9c193f9e3274332b5f727b31bf2e8db5f72d6d4e1d0314ad5cec36ef09cad9cc"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-console-l1-1-0.dll",
+      "bytes": 19864,
+      "sha256": "0052515763a1a31d2527a2eb2523fb7b88d8e55c4e4da5ef352b565476bf21e0"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-datetime-l1-1-0.dll",
+      "bytes": 19352,
+      "sha256": "cc6c2fdf1c34fa82036165b111f91220bcf7e43aab79dfb284f982f0590bebb1"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-debug-l1-1-0.dll",
+      "bytes": 19352,
+      "sha256": "f9aaaabf78feb39a1d8e971f5ce047d1c4a896a80409b800f1f7112cdce420ed"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-errorhandling-l1-1-0.dll",
+      "bytes": 19376,
+      "sha256": "a0aa340274d4bb46b6d9547d647ab7dc16c229577bbab836e6a4f3307f310332"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-fibers-l1-1-0.dll",
+      "bytes": 22984,
+      "sha256": "9d74b91507d144912c54b2cab60e04cacff26a25bdf61bdd8036b340a3f8b7a7"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-file-l1-1-0.dll",
+      "bytes": 22928,
+      "sha256": "05b478718540a6f410a3ad859f7d5e56c223d6786eacc7e9bc80264f587fd0c7"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-file-l1-2-0.dll",
+      "bytes": 19344,
+      "sha256": "6878d8168d5cc159efe58f14e5ba10310d99b53ab8495521e54c966994dac50b"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-file-l2-1-0.dll",
+      "bytes": 19336,
+      "sha256": "b74aefd6fa638be3f415165c8109121a2093597421101abc312ee7ffa1130278"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-handle-l1-1-0.dll",
+      "bytes": 19352,
+      "sha256": "550b4f5ba95108b01a24f05496576a4e73642334a10dde61b09846e0efb9f260"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-heap-l1-1-0.dll",
+      "bytes": 19856,
+      "sha256": "eca63fc5c873ce8b36c507e2b9a88caaea9617c84669886b15f6bc38bd0024c6"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-interlocked-l1-1-0.dll",
+      "bytes": 19368,
+      "sha256": "2f2f9660f4ffa814f465676d5b9cb9bb70d0b7c5fc5eb14c34cfe94a50883b21"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-libraryloader-l1-1-0.dll",
+      "bytes": 19888,
+      "sha256": "2f9c3b077da02c587964a59e9c4e2f383ff8357229eab4b4f04814df94d78ff0"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-localization-l1-2-0.dll",
+      "bytes": 21936,
+      "sha256": "6ed17fb3ca5156b39fbc1ef7d1eefa95e739857607de4cd8d41cecfcd1350705"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-memory-l1-1-0.dll",
+      "bytes": 19856,
+      "sha256": "76a3aa52d49dd0d8e0451f4045f4d8ba05d2332d0db2a39408b85cd2e43b84a3"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-namedpipe-l1-1-0.dll",
+      "bytes": 19360,
+      "sha256": "b1b2595494072a52f1fc44586debf52312eab1a245a7a16185d7b1af37b159a6"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-processenvironment-l1-1-0.dll",
+      "bytes": 20424,
+      "sha256": "bf11319eb6be15633e47ab8f247d1acc9a9ecdf37181fc0ddfe9388ab82ac90a"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-processthreads-l1-1-0.dll",
+      "bytes": 21432,
+      "sha256": "7646eba0c683fc3e1b00f0b3b2b5912621b2016a6ceb7d53181cd1c3fa64785a"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-processthreads-l1-1-1.dll",
+      "bytes": 19896,
+      "sha256": "4de821884cbef4182b29d8c33cfe13e43e130ad58ee1281679e8d40a2edcb8ea"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-profile-l1-1-0.dll",
+      "bytes": 18840,
+      "sha256": "4ca44ede30b46f1f23905cecfa27f0edb26ee960dba10f9bf8002d79ed77c3e5"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "bytes": 19880,
+      "sha256": "09b7f0a7f68a12602e7f4dbd5a7f1cdfb3e93fd54326884e48f36e2e200acce9"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-string-l1-1-0.dll",
+      "bytes": 19352,
+      "sha256": "3eda46e395fad6ec222ab44188d6a46a468b0fd4aff28252938f4e6a9a3e3893"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-synch-l1-1-0.dll",
+      "bytes": 21392,
+      "sha256": "83c1df33df30df48ab161a5a1d6c3cb4bdaebff330ee6e81e871afe3990d7a65"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-synch-l1-2-0.dll",
+      "bytes": 19856,
+      "sha256": "e000c6685719c2b07355c1eddbfdae7c6794aa6c0ac883d34af33dfc8bf40779"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-sysinfo-l1-1-0.dll",
+      "bytes": 20376,
+      "sha256": "f5bf492fe568eb57d2e7111b1c3927f1ee897b5a1109bc68ebe011a2dfdef2fe"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-timezone-l1-1-0.dll",
+      "bytes": 19360,
+      "sha256": "630466fd77ac7009c947a8370a0d0c20652169824c54ddcb8c05e8df45e23197"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-core-util-l1-1-0.dll",
+      "bytes": 19336,
+      "sha256": "187d47ebcc1e96abe635f23c92d2c63fc8cd741fcb03fe2dd5fc3054cb3d6d92"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-crt-conio-l1-1-0.dll",
+      "bytes": 20368,
+      "sha256": "91f4db05c69c58ecb2493e30acc5297043c41b1ce6db50cee4e2922cd4bcd7f2"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-crt-convert-l1-1-0.dll",
+      "bytes": 23448,
+      "sha256": "e64fbac3491b4693e79a3f7b0db1d788f93608d3fc82133edf25a868c80d2153"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-crt-environment-l1-1-0.dll",
+      "bytes": 19872,
+      "sha256": "dd054e4de84144c2130fa8d28d563252a7c4089a58872e49d63bc43c9a1a3cb8"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-crt-filesystem-l1-1-0.dll",
+      "bytes": 21408,
+      "sha256": "966a7f15bfb2e0ff7888d583638ebd675d8f46b264194cf332f78140b7c129e1"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-crt-heap-l1-1-0.dll",
+      "bytes": 20360,
+      "sha256": "742bb9bf4c232f84ad8008af4af8eda7a1ec3eb76f05d9d7ebb95f6a5cabd2d8"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-crt-locale-l1-1-0.dll",
+      "bytes": 19856,
+      "sha256": "25905676b543c4f05e9dae135f929c03a57686a6941ce59be2b3450521feb943"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-crt-math-l1-1-0.dll",
+      "bytes": 28552,
+      "sha256": "08e34f12de24e89379a0533f21a23ce6fecbea05d4062796d4ffd4adc3012316"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-crt-process-l1-1-0.dll",
+      "bytes": 20376,
+      "sha256": "c68a61c260454c0aeb051ddb2bed52cbca44b96d50046017cbc351b41f225dc0"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-crt-runtime-l1-1-0.dll",
+      "bytes": 23960,
+      "sha256": "4c787ff8d40bb803e75fe6218fec36a672cfa6cfc7f6e80e68a7eb0b77a10e5a"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-crt-stdio-l1-1-0.dll",
+      "bytes": 25480,
+      "sha256": "c7919be431ce2fa1906ff9eeb19e4cb19a30a4680107ef8737ce894654b21a5a"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-crt-string-l1-1-0.dll",
+      "bytes": 25496,
+      "sha256": "92f72f495a6897f7d7cf2c2064b2b65f6b4fbd4f30911a534a5cd0de73395ebe"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-crt-time-l1-1-0.dll",
+      "bytes": 21896,
+      "sha256": "46cb7b3a9f8aac5adcdbe23494e458f3195adf4b8ed1c71f2d934ddde651e57e"
+    },
+    {
+      "path": "DocTool/_internal/api-ms-win-crt-utility-l1-1-0.dll",
+      "bytes": 19864,
+      "sha256": "111f6dd2e7247071a33d75bf98d521a8d09c4071f90483a82e6ed9af69bb52c4"
+    },
+    {
+      "path": "DocTool/_internal/base_library.zip",
+      "bytes": 1402481,
+      "sha256": "29bdf754eb15868c7c61bc30180647edaa6120c4abcf557c24958f30ecf3a6e6"
+    },
+    {
+      "path": "DocTool/_internal/libcrypto-3.dll",
+      "bytes": 5231984,
+      "sha256": "eaf6d613b95b61a39558d84c50e72630a66c99914292df88e7b54ebd60c5bd34"
+    },
+    {
+      "path": "DocTool/_internal/libffi-8.dll",
+      "bytes": 39696,
+      "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a"
+    },
+    {
+      "path": "DocTool/_internal/libssl-3.dll",
+      "bytes": 794992,
+      "sha256": "cf1a5fdcefa3daf69041f31f98ece1d7911ca4fcb8e9f1043b4d0f459ae4c936"
+    },
+    {
+      "path": "DocTool/_internal/pyexpat.dll",
+      "bytes": 217944,
+      "sha256": "b5f57327418750229656c30a809308669797cf30d7da3705f8cd584c2b8a038b"
+    },
+    {
+      "path": "DocTool/_internal/python3.dll",
+      "bytes": 72536,
+      "sha256": "cbc4876275178244905ee45a9ee6ec9fa4bfb9aad6209a03b756d38a186f80d1"
+    },
+    {
+      "path": "DocTool/_internal/python313.dll",
+      "bytes": 6129496,
+      "sha256": "6964e590037c41d631fd1215f05af154f7fa68105993c6f573a20689b473f1ac"
+    },
+    {
+      "path": "DocTool/_internal/select.dll",
+      "bytes": 33112,
+      "sha256": "ddf1221851814943a82ed8a986d228463404da2ada969661bdd69223f14fc050"
+    },
+    {
+      "path": "DocTool/_internal/THIRD_PARTY_LICENSES.txt",
+      "bytes": 2687,
+      "sha256": "82897b3830ecf305eb8b90ee59caa5c0d034337ee4cb1e888f4bba3df5e523a6"
+    },
+    {
+      "path": "DocTool/_internal/ucrtbase.dll",
+      "bytes": 1133624,
+      "sha256": "d93ce42cd625510b2355de086bcd19e2c11307ccade7bad62b09c7f340a866ba"
+    },
+    {
+      "path": "DocTool/_internal/unicodedata.dll",
+      "bytes": 712536,
+      "sha256": "b965a80346ee95dbec0b147faab329f3276ba24fceb8df5df171367649f116f3"
+    },
+    {
+      "path": "DocTool/_internal/VCRUNTIME140.dll",
+      "bytes": 120400,
+      "sha256": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4"
+    },
+    {
+      "path": "DocTool/_internal/VCRUNTIME140_1.dll",
+      "bytes": 49776,
+      "sha256": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8"
+    },
+    {
+      "path": "DocTool/_internal/_asyncio.dll",
+      "bytes": 73048,
+      "sha256": "423007b8c7d63b4cb5f23665a761dd5de1c7e15a65c8013391de0d18c89ce417"
+    },
+    {
+      "path": "DocTool/_internal/_bz2.dll",
+      "bytes": 86872,
+      "sha256": "1bf985b54f529a3cbb3e52532791cc4d4c64009142d37b54eb3521adec203d5c"
+    },
+    {
+      "path": "DocTool/_internal/_cffi_backend.cp313-win_amd64.dll",
+      "bytes": 187920,
+      "sha256": "37d5e813bc8f691e20657a151c9e7ab5743a2e6774c14e3f5636bca5e74861ce"
+    },
+    {
+      "path": "DocTool/_internal/_ctypes.dll",
+      "bytes": 134488,
+      "sha256": "96b07339d52c74f2a1dd043df5eb931e4072eed90a3a8715ffec751d818e4117"
+    },
+    {
+      "path": "DocTool/_internal/_decimal.dll",
+      "bytes": 287064,
+      "sha256": "398117a6af493e34f56ec0d78ced9901b20b8e895686ce5966edeadb23507056"
+    },
+    {
+      "path": "DocTool/_internal/_elementtree.dll",
+      "bytes": 136536,
+      "sha256": "fbce9a1190a228c59767bde785c27cc4d18ee3a1f6b46e9da042fc86f8d0def7"
+    },
+    {
+      "path": "DocTool/_internal/_hashlib.dll",
+      "bytes": 69464,
+      "sha256": "50f3ce7a2281fd32f378f3ba5067bdd13e18ee95877db5199c6a0babdc9c516a"
+    },
+    {
+      "path": "DocTool/_internal/_lzma.dll",
+      "bytes": 159576,
+      "sha256": "51815b6474d4216c6a2aeaffdae5d2ff4acb7a0236254f2cfe43247022f3d781"
+    },
+    {
+      "path": "DocTool/_internal/_overlapped.dll",
+      "bytes": 57688,
+      "sha256": "53fe68819f23fea7f6deb0054623e936cc2500241061f29bd5288cf4a511278f"
+    },
+    {
+      "path": "DocTool/_internal/_queue.dll",
+      "bytes": 35160,
+      "sha256": "b5b5368026c33ade7651fb4cf4c6c1ca7eecc9c8cdad0af007da8a3ac0e067f7"
+    },
+    {
+      "path": "DocTool/_internal/_socket.dll",
+      "bytes": 86872,
+      "sha256": "8676f3cebd9d01c7ad51a29b3f7ff429c0a8f6bc564cab21eb6cdaa2e26fd259"
+    },
+    {
+      "path": "DocTool/_internal/_ssl.dll",
+      "bytes": 182104,
+      "sha256": "b8118580b461801df12ec12d3d666aa0ebc2b3750bcf92b90b92789b152bf856"
+    },
+    {
+      "path": "DocTool/_internal/_uuid.dll",
+      "bytes": 27992,
+      "sha256": "0116497261edadfe42ba7daf367c8a9ea27a1db210c8384943c890f532e3ce72"
+    },
+    {
+      "path": "DocTool/_internal/_wmi.dll",
+      "bytes": 39768,
+      "sha256": "9a7255064ea143895b28efea6d78e9e518bac290900aec52a6a0435c36a172fb"
+    },
+    {
+      "path": "DocTool/_internal/charset_normalizer/cd.cp313-win_amd64.dll",
+      "bytes": 122896,
+      "sha256": "17b1323de196fd2229bd9b2dbcbb929871485305ba633c9ba0fa2abe79bb661b"
+    },
+    {
+      "path": "DocTool/_internal/charset_normalizer/md.cp313-win_amd64.dll",
+      "bytes": 214032,
+      "sha256": "cca2361a39e0d723d53fd3b17cde720b74454b8998053c6a6a9acccde066b793"
+    },
+    {
+      "path": "DocTool/_internal/cryptography/hazmat/bindings/_rust.dll",
+      "bytes": 9950736,
+      "sha256": "660b92daf8e0a5587cc2edb4045b74d95072c4b91abcb88afed3e504792c6239"
+    },
+    {
+      "path": "DocTool/_internal/cryptography-50.0.1.dist-info/METADATA",
+      "bytes": 4343,
+      "sha256": "8e9b5570da4686848ee5c6bb83fffc224bcddf9793136731dd050ce0c05fffe2"
+    },
+    {
+      "path": "DocTool/_internal/cryptography-50.0.1.dist-info/RECORD",
+      "bytes": 12086,
+      "sha256": "38fcc98aa3bdba97f058d281ff1b80dc393a70f7de296d2ab85d38501b3c9b8b"
+    },
+    {
+      "path": "DocTool/_internal/cryptography-50.0.1.dist-info/WHEEL",
+      "bytes": 96,
+      "sha256": "9efe56059dbb731c438c822ac4132a2b670e174db90f09059aa246a8bdd2a575"
+    },
+    {
+      "path": "DocTool/_internal/cryptography-50.0.1.dist-info/licenses/LICENSE",
+      "bytes": 197,
+      "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb"
+    },
+    {
+      "path": "DocTool/_internal/cryptography-50.0.1.dist-info/licenses/LICENSE.APACHE",
+      "bytes": 11360,
+      "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+    },
+    {
+      "path": "DocTool/_internal/cryptography-50.0.1.dist-info/licenses/LICENSE.BSD",
+      "bytes": 1532,
+      "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb"
+    },
+    {
+      "path": "DocTool/_internal/cryptography-50.0.1.dist-info/sboms/cryptography-rust.cyclonedx.json",
+      "bytes": 45629,
+      "sha256": "ca81fd6162fbb9c39d1c4530c4beb49dd3f938a77cb867f82ce788def949e3ce"
+    },
+    {
+      "path": "DocTool/_internal/cryptography-50.0.1.dist-info/sboms/sbom.json",
+      "bytes": 1223,
+      "sha256": "3375a1384a4782d4a871ffe6d00d22926c140ab2db7c3671087e15a1ff239234"
+    },
+    {
+      "path": "DocTool/_internal/docx/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-comments.xml",
+      "bytes": 734,
+      "sha256": "b23c2e04f586507f561e3c557876b52eea8e9b7a3e94d899030cd557491a8c8c"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-footer.xml",
+      "bytes": 1395,
+      "sha256": "57d1a47f62777f11d53698581d7d857f1b92747521d7fb40ac7bf56655070315"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-header.xml",
+      "bytes": 1395,
+      "sha256": "a0c1c9e66afa49dd4f664984404278966afb542c19885380be6252b0e28ae142"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-settings.xml",
+      "bytes": 1640,
+      "sha256": "79738b945e28e1ea8338b7848b9aa3c13bf99a60e4dd5e4232c7900fbfdb0ae8"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-styles.xml",
+      "bytes": 15823,
+      "sha256": "5a78ed3992ec0a73f885849a62131f47b256e22c43c5172bdde04f23c411c7de"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default.docx",
+      "bytes": 38116,
+      "sha256": "2094b5bddffe9cf973d61fe03388413804f034160718494a65db7e98da40d35d"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/[Content_Types].xml",
+      "bytes": 1782,
+      "sha256": "888a7cd9d95d0998436a499759f30530350ce1acf84d3c07ef47ed6aba489e9e"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/customXml/item1.xml",
+      "bytes": 262,
+      "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/customXml/itemProps1.xml",
+      "bytes": 354,
+      "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/customXml/_rels/item1.xml.rels",
+      "bytes": 300,
+      "sha256": "32fa6ddf5bdffdeec97e77d0805928f4d2411f23a3335d1ee0449b740ce1d84d"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/docProps/app.xml",
+      "bytes": 1132,
+      "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/docProps/core.xml",
+      "bytes": 753,
+      "sha256": "10bfd20ea5d9c8ab0236a2f4e49f99cdb207aac6711e4780cf7a390b322a1d40"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/docProps/thumbnail.jpeg",
+      "bytes": 8324,
+      "sha256": "96367138dc44ce09bf2c8f0f8e49348a1478d2c5c0af69bbc2bbc38b63cdcead"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/word/document.xml",
+      "bytes": 1594,
+      "sha256": "f5154b3c5dae749abb0e381e10ea02e19e137650065c4b1f11b059c6d75340bf"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/word/fontTable.xml",
+      "bytes": 2811,
+      "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/word/numbering.xml",
+      "bytes": 6747,
+      "sha256": "ca605d64e9ba232fd8ff401d700669f7b5c4351865b1c16b91fd5a4aac9be249"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/word/settings.xml",
+      "bytes": 2749,
+      "sha256": "31522d2d3c366aec5714c921ce556b4838ca7faa33fa795a66dc32575c710b27"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/word/styles.xml",
+      "bytes": 438677,
+      "sha256": "09e350b95e121e7b63841485a6adacf2facd496c189297b2dba634bbb2898a88"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/word/stylesWithEffects.xml",
+      "bytes": 438131,
+      "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/word/webSettings.xml",
+      "bytes": 438,
+      "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/word/theme/theme1.xml",
+      "bytes": 10939,
+      "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/word/_rels/document.xml.rels",
+      "bytes": 1253,
+      "sha256": "4f2b7b47d8a7d10d44e3bad6d03829ba2e755cc8b29a2d35a49eef79ed7b11d6"
+    },
+    {
+      "path": "DocTool/_internal/docx/templates/default-docx-template/_rels/.rels",
+      "bytes": 748,
+      "sha256": "f8bc20b7e1d59262abbdc48f9ffa6aca57468688bbd40dc627817732732526b3"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/app.ico",
+      "bytes": 30304,
+      "sha256": "1308ba0853d9369ac829c34eef9fff74378fec1c5415a460f85bd174c464d79b"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/default_project.yml",
+      "bytes": 1010,
+      "sha256": "cea4a9064d029462ba2365f150791f830365b7719788b33ec8b3a601e42d56f3"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/generic-template.docx",
+      "bytes": 36567,
+      "sha256": "700ab08edefeece0a74baf68343f9a02531d4358410428d707eace4e4db5af01"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/index.json",
+      "bytes": 2114,
+      "sha256": "f538af22b7fcb5f3e98fce9a82f05a55d81917ce28a0a48ef26428a7fde330fd"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-design/pack.yml",
+      "bytes": 576,
+      "sha256": "c11e621297ffa741991e68a65f6965aa004cbe07cd890de75d060f4c6ded4d8d"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-design/rules.yml",
+      "bytes": 69,
+      "sha256": "9b2bbb8ca76aca0c4b31f5f162101cbf31b89001ffff0eca79992c6983a72f39"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-design/terms.yml",
+      "bytes": 49,
+      "sha256": "f796b2c9c85459417b5f2b837e07ee1d22bf3af3b7aaed4c16f309a60cb30466"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-design/variables.yml",
+      "bytes": 50,
+      "sha256": "c2f6a8c9765a11401a87332763d880a51ad22f3cb2e9d112167f04034d147141"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-design/skeleton/1 引言.md",
+      "bytes": 271,
+      "sha256": "4c66fff5b90e33b242b5107da2f11721e7ef5e3b846dd4f7500d327fcc4efe6b"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-design/skeleton/2 设计说明.md",
+      "bytes": 295,
+      "sha256": "27a4c4c5af022a78b9d7c902a1907ff9bbad4df3d7277268e1028765e320b96c"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-requirement/pack.yml",
+      "bytes": 580,
+      "sha256": "4fbf025b96453cbec277f8ca7359cea4abd4545a0585d0b5edbd1544bdcd8623"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-requirement/rules.yml",
+      "bytes": 67,
+      "sha256": "4a0c85056d0071ace3b6495635bfacc4383ff8143babf755489d4e04881f4727"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-requirement/terms.yml",
+      "bytes": 52,
+      "sha256": "c5383e7ebde8b09e2698ebdbb79d888cfa01424b7ff292db066fa39d6be8afd3"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-requirement/variables.yml",
+      "bytes": 50,
+      "sha256": "c2f6a8c9765a11401a87332763d880a51ad22f3cb2e9d112167f04034d147141"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-requirement/skeleton/1 引言.md",
+      "bytes": 323,
+      "sha256": "bc53b208f96830b5e2997adb1305ffe72a7430b72902b6bdb09197cb53234fcb"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-requirement/skeleton/2 需求描述.md",
+      "bytes": 301,
+      "sha256": "2913de614e1fc57fcbb66d474dd60971362af731166921271299ad7510781d19"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-test/pack.yml",
+      "bytes": 569,
+      "sha256": "2667656e2c87eea0727c99a722f20c29ea2e30190ce46be0755808751bc9d404"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-test/rules.yml",
+      "bytes": 72,
+      "sha256": "92deabc277a4fddd21cb0e2d46448822bc0cd8896409b32088b42768e9e3c493"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-test/terms.yml",
+      "bytes": 55,
+      "sha256": "454fe1c4d7170745658fbfc68885b618f6efc2c75b01f61ab8b5b25261e1c082"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-test/variables.yml",
+      "bytes": 50,
+      "sha256": "c2f6a8c9765a11401a87332763d880a51ad22f3cb2e9d112167f04034d147141"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-test/skeleton/1 概述.md",
+      "bytes": 283,
+      "sha256": "0443dbebce9d67bdb839c597bec827f84cfaab375f3493f909431e14de15e267"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/standards/generic-test/skeleton/2 测试用例.md",
+      "bytes": 295,
+      "sha256": "a7c39f3773018c82713419e28a5bed62f5f9a914c1d7f4619b2650f4c63c1dae"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/web_preview/marked.min.js",
+      "bytes": 49718,
+      "sha256": "c68075672d976e4777390560baa112194855bd4404b13647da4855aae1f9360c"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/web_preview/mermaid.min.js",
+      "bytes": 3566058,
+      "sha256": "18327bef70d96fb505fe7287d9f6a7362ebf07ff6576ddfaffb1a06f3e1a2954"
+    },
+    {
+      "path": "DocTool/_internal/doc_tool/resources/web_preview/preview.html",
+      "bytes": 17145,
+      "sha256": "d29113a2fd630de36eea83e58f85fe684aabf06f81b7006619a1a9f333c14fed"
+    },
+    {
+      "path": "DocTool/_internal/lxml/apihelpers.pxi",
+      "bytes": 66423,
+      "sha256": "01292f57660258f0e31216a4c1541409ccd62c57da2cdce88c4b593a2c43dde1"
+    },
+    {
+      "path": "DocTool/_internal/lxml/builder.cp313-win_amd64.dll",
+      "bytes": 92688,
+      "sha256": "23f89be0ee4d0e5240333d401c034ab1c6ae03baab4d60450ca25e7f9e6d7cfd"
+    },
+    {
+      "path": "DocTool/_internal/lxml/classlookup.pxi",
+      "bytes": 23015,
+      "sha256": "ad1b561f3f406a332a926ed1886fcf90e0ac6904d19202bbe7ba518f746f0b10"
+    },
+    {
+      "path": "DocTool/_internal/lxml/cleanup.pxi",
+      "bytes": 8669,
+      "sha256": "66597fc5072630191442d916ba0889ed30d058f4742072a30f939eb26434741f"
+    },
+    {
+      "path": "DocTool/_internal/lxml/debug.pxi",
+      "bytes": 1161,
+      "sha256": "aada27ef0676e616b42a7b8210fac4bdc3e8c30ef6c8861a738b82c06a921163"
+    },
+    {
+      "path": "DocTool/_internal/lxml/docloader.pxi",
+      "bytes": 5969,
+      "sha256": "426c365a2130520eeec0e12b59e6cfaa407ffcf5045073dea53388a7bd7d78e8"
+    },
+    {
+      "path": "DocTool/_internal/lxml/dtd.pxi",
+      "bytes": 15760,
+      "sha256": "84ee14d10977c73a6ab55f170d95e426770d11b6ff30bf1091a60bf120434c3d"
+    },
+    {
+      "path": "DocTool/_internal/lxml/etree.cp313-win_amd64.dll",
+      "bytes": 4039184,
+      "sha256": "8cf9124d4b40a19c86b38339cd7f11f3fe0653403a843322541f470f0ce4bcbb"
+    },
+    {
+      "path": "DocTool/_internal/lxml/etree.h",
+      "bytes": 10036,
+      "sha256": "beeff4f2fc475215bf132979cff0da396f8cc73082ca40aca2a6c8f20c974906"
+    },
+    {
+      "path": "DocTool/_internal/lxml/etree.pyx",
+      "bytes": 142074,
+      "sha256": "f4456b48914cfb0ab283aab793596ac5804af7f45eb5d1797d548f2cf496756e"
+    },
+    {
+      "path": "DocTool/_internal/lxml/etree_api.h",
+      "bytes": 17924,
+      "sha256": "6caf2baa71609993cc2eb819a40d5bcc82ee1b8d7416986f9a6176e20169f559"
+    },
+    {
+      "path": "DocTool/_internal/lxml/extensions.pxi",
+      "bytes": 33086,
+      "sha256": "529f5e687a0aab00786da6451291d9f0709b54745f096ce0e2036de9bcfe14a1"
+    },
+    {
+      "path": "DocTool/_internal/lxml/iterparse.pxi",
+      "bytes": 17288,
+      "sha256": "750640ed62c9376a5b1a8af43dbcb89e8182b1702946446368fb13bc8d434113"
+    },
+    {
+      "path": "DocTool/_internal/lxml/lxml.etree.h",
+      "bytes": 10036,
+      "sha256": "beeff4f2fc475215bf132979cff0da396f8cc73082ca40aca2a6c8f20c974906"
+    },
+    {
+      "path": "DocTool/_internal/lxml/lxml.etree_api.h",
+      "bytes": 17929,
+      "sha256": "51912f7f276d755fab75c67cd8052910add400f0c876c60a176a5cd2e5ebe41f"
+    },
+    {
+      "path": "DocTool/_internal/lxml/nsclasses.pxi",
+      "bytes": 9410,
+      "sha256": "f538998cf6cfef71fc54dd17bb5466b9107b1be0f4a534d2a8b3db753250b795"
+    },
+    {
+      "path": "DocTool/_internal/lxml/objectify.cp313-win_amd64.dll",
+      "bytes": 1751568,
+      "sha256": "e0314bac6dd8c8482a9461a89c5386f6d625d04a6f1aca7db77da1ff76225c95"
+    },
+    {
+      "path": "DocTool/_internal/lxml/objectify.pyx",
+      "bytes": 77999,
+      "sha256": "72c98557ecc1179982364fbf247367db1afed691b24f178178eaccbbff892d77"
+    },
+    {
+      "path": "DocTool/_internal/lxml/objectpath.pxi",
+      "bytes": 11782,
+      "sha256": "a20ecb5fe6bcf11ae0248de5500b6e27c1efc7846935fe7b93ba6669fcc2b820"
+    },
+    {
+      "path": "DocTool/_internal/lxml/parser.pxi",
+      "bytes": 87905,
+      "sha256": "bee04140a98d4aab9856ecd01d0b5b180f4af5b17111078e8ae7f7e220d60ea8"
+    },
+    {
+      "path": "DocTool/_internal/lxml/parsertarget.pxi",
+      "bytes": 6506,
+      "sha256": "d2067978b276850f2d480a45110c753dfcda88fa91b9a4710ff1b028e0c8cc47"
+    },
+    {
+      "path": "DocTool/_internal/lxml/proxy.pxi",
+      "bytes": 24639,
+      "sha256": "9db6859c842366e8f8cb07113275430a1ea8bf134542461442d64cabc8c138cc"
+    },
+    {
+      "path": "DocTool/_internal/lxml/public-api.pxi",
+      "bytes": 6934,
+      "sha256": "65daf1e031d52348155e3cf65f237e4e58edb9e8b5dc11fe16e38de017f23876"
+    },
+    {
+      "path": "DocTool/_internal/lxml/readonlytree.pxi",
+      "bytes": 19573,
+      "sha256": "b07e6ad697eb432c013c6e199404e1fdde20ca2701d18c01a367336cf2e85151"
+    },
+    {
+      "path": "DocTool/_internal/lxml/relaxng.pxi",
+      "bytes": 6504,
+      "sha256": "ae34df97eac16251ea42fe277f154af0a651e7d2aa296429f6566fdda2985d59"
+    },
+    {
+      "path": "DocTool/_internal/lxml/sax.cp313-win_amd64.dll",
+      "bytes": 123920,
+      "sha256": "38b1b5e3c7052d3f4dfebfdbec7706d11f6975c78d003d595a95135c9013bf97"
+    },
+    {
+      "path": "DocTool/_internal/lxml/saxparser.pxi",
+      "bytes": 34413,
+      "sha256": "1c0b9abf29b17707a3500df64a9499fac94b450de297eb8f34b5f2cd165cedb5"
+    },
+    {
+      "path": "DocTool/_internal/lxml/schematron.pxi",
+      "bytes": 6237,
+      "sha256": "145db64342a826e5f641c6f6eab2f560ef50a454e79aa4524ba93c47f1b98f6f"
+    },
+    {
+      "path": "DocTool/_internal/lxml/serializer.pxi",
+      "bytes": 69912,
+      "sha256": "068957cb242ab9010c2481be2ec14db5cfdc7241872bfb71bf346ddf43798b9a"
+    },
+    {
+      "path": "DocTool/_internal/lxml/xinclude.pxi",
+      "bytes": 2523,
+      "sha256": "0d3adefca6084add6bcdb7ffa92ef98b1f996ebb9206779f21f36ce00aaf17e3"
+    },
+    {
+      "path": "DocTool/_internal/lxml/xmlerror.pxi",
+      "bytes": 51900,
+      "sha256": "ff2fd4ea06e15f832aa571e51f5422e7fb38299c3f7ff27bff0cd6b32c55fdd1"
+    },
+    {
+      "path": "DocTool/_internal/lxml/xmlid.pxi",
+      "bytes": 6252,
+      "sha256": "360ed689fbf45d79278cf30eea495d82b3877c2b08238e9404f0a451393de909"
+    },
+    {
+      "path": "DocTool/_internal/lxml/xmlschema.pxi",
+      "bytes": 8705,
+      "sha256": "b09ba61046e4b91faf8f6bc3004f2f0ef6e3061833b7f2d15fe2304111602d35"
+    },
+    {
+      "path": "DocTool/_internal/lxml/xpath.pxi",
+      "bytes": 19619,
+      "sha256": "893d52ec2068d9d067d7dcbddba92dc0f800286442e56167460ae7700e86c293"
+    },
+    {
+      "path": "DocTool/_internal/lxml/xslt.pxi",
+      "bytes": 37315,
+      "sha256": "3d33cf8ac13119d314cf100b9abc27ba0f13cb675f3646420936f0324389c053"
+    },
+    {
+      "path": "DocTool/_internal/lxml/xsltext.pxi",
+      "bytes": 11330,
+      "sha256": "b322a4988e8633013f7fe5cf602f2b1855c9e45f4a7908a0c73e760ac6c5e0f0"
+    },
+    {
+      "path": "DocTool/_internal/lxml/_elementpath.cp313-win_amd64.dll",
+      "bytes": 152080,
+      "sha256": "5d4029b4c197aaee7f5bdf55c5648f224816913ea68a4f927b5d2db00deb6f47"
+    },
+    {
+      "path": "DocTool/_internal/lxml/html/diff.cp313-win_amd64.dll",
+      "bytes": 236048,
+      "sha256": "9efc508f93d7b7e4c6e34f8c6b8dbbda94417d83beea9cd88822c3a4beaad2d0"
+    },
+    {
+      "path": "DocTool/_internal/lxml/html/_difflib.cp313-win_amd64.dll",
+      "bytes": 369168,
+      "sha256": "8e1ecf7f7822e6c62f25f983abdeae2d1f48a884819d31169f76cc27c3490635"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/c14n.pxd",
+      "bytes": 1135,
+      "sha256": "b0eda0e0782774d1a586c4a6308efaed3f0a7d970db63a458a5cd9dce0f87aa5"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/config.pxd",
+      "bytes": 99,
+      "sha256": "1022b08446b1e485b62859f505077047633415b59c8954453095bba47c494aa2"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/dtdvalid.pxd",
+      "bytes": 707,
+      "sha256": "54eb7de1ba9ee35edbc6f7e47dbb5bb1de64567c108f8a1848731f9d5da972c3"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/etreepublic.pxd",
+      "bytes": 10421,
+      "sha256": "b361d1252b998709438b7a07b1204f0a10387604e75a359633305bdd5c6bb49c"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/etree_defs.h",
+      "bytes": 14914,
+      "sha256": "811241253c157d0b78f73229c31140f3d8db3f4a92c859a7c4feae49bed1cb0f"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/htmlparser.pxd",
+      "bytes": 2858,
+      "sha256": "504576c08a7c4477a4c1401c3d63107bc2817c4bf7f6ed1cdcb1ceb1dbd1af49"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/lxml-version.h",
+      "bytes": 74,
+      "sha256": "5582e28732c4b659850afe0217f189de1cb73500e99ec82c5ee95a77637ba230"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/relaxng.pxd",
+      "bytes": 2679,
+      "sha256": "1f95b95ce6c8e58b51a542de891cba2ba95d5190b4b4341ab80159ecf252a84e"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/schematron.pxd",
+      "bytes": 1638,
+      "sha256": "2662831bd12534f5c9eeb6733a94233da21dcc8675a73304393fc68d944af7c5"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/tree.pxd",
+      "bytes": 20671,
+      "sha256": "e3fb6d4138a08502623f1b7715af4527cf8187132d647570e033eb75a67a90a1"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/uri.pxd",
+      "bytes": 150,
+      "sha256": "51b4c6e1fbc76aaea390d9302f2c7a68c6db0825c60e6ac4dca8cf8ab0ad5b7d"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/xinclude.pxd",
+      "bytes": 826,
+      "sha256": "9f749dcf1c1d730271797f13408459ffaa33001c20ea6acc10e5c3173b397f9d"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/xmlerror.pxd",
+      "bytes": 59697,
+      "sha256": "c3f4b1217f16924416d6223e621927948f4de427c4bad85e5157e6e17599093d"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/xmlparser.pxd",
+      "bytes": 14048,
+      "sha256": "ecfe9bbfefc23ba2031bd095713b4192c280b65489a63871aabb875fd795843c"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/xmlschema.pxd",
+      "bytes": 1737,
+      "sha256": "aba7073c9a62dee8647f630b5147768779c20c1ff86b507c71e8bc6931db37ce"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/xpath.pxd",
+      "bytes": 5739,
+      "sha256": "2ec0e85a33b9c49501fb3d3f05db08b4458784b80ba57e3421d3666d8ce976fe"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/xslt.pxd",
+      "bytes": 8431,
+      "sha256": "18cfc7924eef1a758c95694b33d602a6451e1a05a4f0bbe6af5294cb991b67ee"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/__init__.pxd",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/extlibs/zconf.h",
+      "bytes": 17506,
+      "sha256": "c67a074a7930587fd2a4a16361e3890e9ac691187e57dd5b7a137f3e1a55b8e3"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/extlibs/zlib.h",
+      "bytes": 105905,
+      "sha256": "aa5d046fe1c26c0fce240ebfe014d2110a447a49e59ad5ff83975143d17a46ad"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libexslt/exslt.h",
+      "bytes": 3222,
+      "sha256": "2b1557d027828743297d37064abddfe7c322263c771ac2480b932fcebc67e518"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libexslt/exsltconfig.h",
+      "bytes": 1242,
+      "sha256": "b7a12fdc986ad665460018c17829739d0ad093edd14b00ae2271c0f4c9fc0e95"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libexslt/exsltexports.h",
+      "bytes": 1140,
+      "sha256": "fe575d2e85233976b5ef668061215f417929f31bfc436599c642804fae04bfb8"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libexslt/libexslt.h",
+      "bytes": 789,
+      "sha256": "af2a7010263592192e2ef39d1b62483f5ce173612f6f50cf17db3e064c357f2a"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/c14n.h",
+      "bytes": 3213,
+      "sha256": "b35701c3b9f12c6947afacb30aefcf2c94d8bd17e8925a8218b55be35ec6a222"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/catalog.h",
+      "bytes": 4800,
+      "sha256": "b1eea28570d1332c02f1cae75fe249d2fce0492c7741b6c101bb5941b2511751"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/chvalid.h",
+      "bytes": 5317,
+      "sha256": "128277df76c4c544e503fb8640e7bca8e9c9c9a2db7274111eb90c7fa7e328b8"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/debugXML.h",
+      "bytes": 5145,
+      "sha256": "b39ada080f4d2eccdca6b66c06eb5ffbee49c934a80857d7ebdd8846c43ab8b5"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/dict.h",
+      "bytes": 1821,
+      "sha256": "3e1388cbabc743ec67295023ab68aca0546a23cf3d4c22b5ad8d90a80fdddfaf"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/encoding.h",
+      "bytes": 8142,
+      "sha256": "0f406ac3c778320769e255da2d647d127d1d75ff265e9c89e06a0c670d26d1ff"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/entities.h",
+      "bytes": 4701,
+      "sha256": "8743a6cb60d0edb1041f8358ad6d62f614a99f3a78e3036069f924f38658b7f7"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/globals.h",
+      "bytes": 14931,
+      "sha256": "afe42f083955f894b6680ca0f9f5e95e04e88ce14752ae495f12b9e66c970dd4"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/hash.h",
+      "bytes": 6637,
+      "sha256": "a1c3d51abf465456624e2161c9fa5761632d075486862b1922b9332fd2e2273d"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/HTMLparser.h",
+      "bytes": 9809,
+      "sha256": "e4e336f03a97988e8bde6992c7a93892156e299ae6f846d79a16347f85d6fa60"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/HTMLtree.h",
+      "bytes": 3649,
+      "sha256": "2dfb7212eaceaab78966de01e462b6a6abd8fdb636b9be1352309f71c84f15ac"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/list.h",
+      "bytes": 3277,
+      "sha256": "ebb5c39b95b44cd8f213d3a75dde88b36f98cb4ff8e3d67a46907dc27415ec85"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/nanoftp.h",
+      "bytes": 4150,
+      "sha256": "d636a53b03a091eea457c69e64f73d5b16671b0bca55743c79967e6700ebccc2"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/nanohttp.h",
+      "bytes": 1950,
+      "sha256": "c2ee36e6212b675c51dc76d0c8c651d8483d9293bc305124fc2c74ec04b41651"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/parser.h",
+      "bytes": 40871,
+      "sha256": "a78f4353d83352b98d89ed7264e3c03610ac40486d1e76132e0e4d6c120c4bab"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/parserInternals.h",
+      "bytes": 17241,
+      "sha256": "e8d4129d00d5cebd57ce73511a8a65c0447f1ed4ee28afc2d91a38e2fe83f001"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/pattern.h",
+      "bytes": 2566,
+      "sha256": "8c8b9d4c1de8c1659d4feeeaadbe37f3ec2db9b6522b8d92bc97474e7e495856"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/relaxng.h",
+      "bytes": 6019,
+      "sha256": "91ab9aefb2446dee4c138274e745418c22331e7f7359119cf2c17e33a6e18c87"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/SAX.h",
+      "bytes": 4661,
+      "sha256": "9abfb9b68dcd8878100251381b85b837f86de08fe74efb406131a944cbbfefb3"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/SAX2.h",
+      "bytes": 4642,
+      "sha256": "1d9a51932c85447ab964b0e53f0341e0c19651f5b091313f4e5d684fc7ba40f7"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/schemasInternals.h",
+      "bytes": 27166,
+      "sha256": "96a936ad44b6b6c05deeda264e1cb2297408812eff3d7578e15a5e1467b86d98"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/schematron.h",
+      "bytes": 4368,
+      "sha256": "1ef0b8eb0dd4036443a96b11c8c38838eab056fc433ed5e5761f9064caf60a96"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/threads.h",
+      "bytes": 1969,
+      "sha256": "cf2e0afb6bb068654ba19225d6e18c9d16695b924c9bdc174a2ce1cab89bc217"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/tree.h",
+      "bytes": 38200,
+      "sha256": "7eb7b8723816475eecb533de35c514df39609907b3947c675603708460030a8d"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/uri.h",
+      "bytes": 2638,
+      "sha256": "3b4935caba2cf6e3c2ea2b19f93c70cf93004ad39c69defcaf2ff6e99991bc1d"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/valid.h",
+      "bytes": 13229,
+      "sha256": "974b0e8030c87b14577399809d897a7edd9e10c4a2876deea34326774e6d1e13"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xinclude.h",
+      "bytes": 3016,
+      "sha256": "d6ee718e32faee5fddfc05e31a6b860b3d5974ff681deb06998c7c38ef9c250b"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xlink.h",
+      "bytes": 5191,
+      "sha256": "4c2fab5d35a6d0a17a1bc132f418b1cdc7a46981e9c8470a697c1d293f5a2bf2"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlautomata.h",
+      "bytes": 3933,
+      "sha256": "baba4de8d314e9eeee2ed87ba9957ee56c53f4cb8213a8f08509e2ee9f0e1156"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlerror.h",
+      "bytes": 37020,
+      "sha256": "aa4da3fbb088906315ad72627f71000c56fd4e6b4246affc3570040dbd902ab9"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlexports.h",
+      "bytes": 1042,
+      "sha256": "18bdfbc4c2dcdae8577ef9165abb79b88bd293146f9abf57a4746f916ca7a77b"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlIO.h",
+      "bytes": 10572,
+      "sha256": "6f3b641373701ac6178518c864891a03578fb73d076e9c09c324f15654e998d8"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlmemory.h",
+      "bytes": 6053,
+      "sha256": "80a31580f2e4d7a8f7b046d83bffed8c9f8a874a299f95d8b6a8a0706e116789"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlmodule.h",
+      "bytes": 1195,
+      "sha256": "23972e1c296f2fc233de2071017f1ef38c9a829186083b92628510a99d96a885"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlreader.h",
+      "bytes": 12339,
+      "sha256": "5ca4bdbcfd32749219788eca3bac504e08e61bfc606036b20b9a4c3fd9e614a0"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlregexp.h",
+      "bytes": 5440,
+      "sha256": "85c33692cca84f488fa94659314311668452d56bb1b4fb22ebcaf574181a76a6"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlsave.h",
+      "bytes": 2345,
+      "sha256": "8669cc43726a00ce7c273fac3920d2e05013e4291f690f2f2674715b0642f8f4"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlschemas.h",
+      "bytes": 7071,
+      "sha256": "6e30499a3a1c2fb1454ee938f760088ab5f48df40a1d384797ac0cba4ec4fa82"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlschemastypes.h",
+      "bytes": 4735,
+      "sha256": "3e3db170a2091bb28e089186718689ffb233262753ead3de3b43422a4b0708e9"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlstring.h",
+      "bytes": 5411,
+      "sha256": "d4b4dcd798b2e6c953faf87cdd857caa87976ae5ddcd8f02fd4a836f94d0ffb9"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlunicode.h",
+      "bytes": 8867,
+      "sha256": "a6d84c5d5b3799fb168202890c0256f6f0e8a25eaf6a4a04a4bb429bae4f4129"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlversion.h",
+      "bytes": 9833,
+      "sha256": "0d8266c772dedb12e43e3f5d4607fa14053e2f4f3d26f8a72a2d2cdf3379f664"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xmlwriter.h",
+      "bytes": 21113,
+      "sha256": "ea13171e0ee45f317140d59a72f8a274e653e027e15178cf8951e492fc394188"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xpath.h",
+      "bytes": 16994,
+      "sha256": "a48816eca97627ed0f5926ea08e0749cf46632c09ecf61710600e9b726b3f87d"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xpathInternals.h",
+      "bytes": 19049,
+      "sha256": "d5877832f2f8537c0fc2e7aa262b1d652873c54cb2b85eb63816b3550334f407"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxml/xpointer.h",
+      "bytes": 3753,
+      "sha256": "3a4a6fe62c1c837a320f9a478988ad60f56e3e7f77ef62f859b8a63b6f982fed"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/attributes.h",
+      "bytes": 996,
+      "sha256": "0b25dbe19567255c3bff43077075cf70d4642c05434d34aeeb3a0b2994035a66"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/documents.h",
+      "bytes": 2797,
+      "sha256": "e86512f622144b5a7fe6f7837c5d549b1d71b07c4d853bb72a71158019cd76a5"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/extensions.h",
+      "bytes": 7161,
+      "sha256": "889c4f87028da917e2227de2dcbf2d2a27c2f2e2013e7d75b78eaafa3e97cc1a"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/extra.h",
+      "bytes": 1712,
+      "sha256": "88eba11a314b8b4b1c9b679b800d3b111f851f5ffa1e63de1df4a08665eee57c"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/functions.h",
+      "bytes": 2050,
+      "sha256": "24ae67cda07c3ab082425c4172de8c310a7c2bc73f19deb5e0eabcd9f706bda5"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/imports.h",
+      "bytes": 1915,
+      "sha256": "b9d1abdd45bd760dde12275d4835563940afc258c6c9f339ed11f6420bd9c35b"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/keys.h",
+      "bytes": 1208,
+      "sha256": "cb7758fe567791f61407a5f0f373919c3a12ebc789a74a065047c3b61616b4c2"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/libxslt.h",
+      "bytes": 1296,
+      "sha256": "4f1a6bd0c7e5cfbefe48e23e32e5cc7904b2333b41e734db691f6b81204e6300"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/namespaces.h",
+      "bytes": 1734,
+      "sha256": "93bf040f57d40dee06df9b9586ba396aa27bdda4df43ec67e39cfe4248d9a169"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/numbersInternals.h",
+      "bytes": 2092,
+      "sha256": "dbc67f04e1c29c9113efa4c7697b1692dfdd47c2bffd838881d62f73843cfe10"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/preproc.h",
+      "bytes": 939,
+      "sha256": "c619d35c85cce823483f84ac5c9abdcebaaa60e638ae7ac3527cb88d6bd5b7a8"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/security.h",
+      "bytes": 2756,
+      "sha256": "d5a4874189c34ea95807bdd10286ea7dc2d6b2608245be7617fc879b235c0d9d"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/templates.h",
+      "bytes": 2345,
+      "sha256": "08c65b6e2b2a5a6f72994f87469da18dad0cdaac318808158f00636521780427"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/transform.h",
+      "bytes": 6518,
+      "sha256": "0e250989ca2697443181d6d709eac29ca42ec9b7a7e8f882cba546f6742b86ca"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/transformInternals.h",
+      "bytes": 246,
+      "sha256": "4d4b41f558649662a6b8d365801ec21691bb2745404ecad9502114a2c16a2c9e"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/trio.h",
+      "bytes": 7415,
+      "sha256": "927fbdf0db0953dfe143c23c976fa7f09e4b9961ffd0ad249571d1de12ad734a"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/triodef.h",
+      "bytes": 6912,
+      "sha256": "5e06d45ce738e3bd9109c987aa1f8d32030c2dcca4aee6ee23ef6b34491fdc9a"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/variables.h",
+      "bytes": 3261,
+      "sha256": "edc2f510ea73a61cd9243dfd427f5e9c76736a47b2130ec77f3f67d48790d1c6"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/win32config.h",
+      "bytes": 1199,
+      "sha256": "f8e19b571db9936dea60a13e12520fb94823a90ec6631a377ced0913a6d4f399"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/xslt.h",
+      "bytes": 2074,
+      "sha256": "8fa9d91f1c98dd4e74e466ed3bf69e2ccac9f71136baec78e573a5c93d287986"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/xsltconfig.h",
+      "bytes": 3060,
+      "sha256": "2b9b220fc3c4f7b0923f8982725641094bfbb9ffee54284dced9283d5c405e71"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/xsltexports.h",
+      "bytes": 1188,
+      "sha256": "19d7092f6a078b7e381a8ae7b86da2013dbbcaa238f0bf5e8a6d127008fdcb08"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/xsltInternals.h",
+      "bytes": 59944,
+      "sha256": "c3f0d01d1ba5a55a58a20c4a3284ad7452fe02147e7edabb30ef4fae3e005b70"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/xsltlocale.h",
+      "bytes": 986,
+      "sha256": "b8019effbde1bc264fe660ef1c21e070cbdb749ec56c71d2cc20c89dfb83b9bf"
+    },
+    {
+      "path": "DocTool/_internal/lxml/includes/libxslt/xsltutils.h",
+      "bytes": 9428,
+      "sha256": "283db4f29b6c407ac70750eee1b89953689933461be8cedcd923c9b63a38e891"
+    },
+    {
+      "path": "DocTool/_internal/lxml/isoschematron/resources/rng/iso-schematron.rng",
+      "bytes": 19046,
+      "sha256": "702338aa97ee4d8015b6e923c65a1b3cc949f2767e6aeec380e352da0e2b60ee"
+    },
+    {
+      "path": "DocTool/_internal/lxml/isoschematron/resources/xsl/RNG2Schtrn.xsl",
+      "bytes": 3247,
+      "sha256": "832f84eb1476a77e522bdc1715386b68f24423d35da084cd1dde319aacbba316"
+    },
+    {
+      "path": "DocTool/_internal/lxml/isoschematron/resources/xsl/XSD2Schtrn.xsl",
+      "bytes": 4563,
+      "sha256": "430791ac820cfb315c820f7c19703609a59f21b8151345ca11e6127efbfaec0d"
+    },
+    {
+      "path": "DocTool/_internal/lxml/isoschematron/resources/xsl/iso-schematron-xslt1/iso_abstract_expand.xsl",
+      "bytes": 12015,
+      "sha256": "492519900916845606fd8347bd6f5453a5fcb6630e1f5bdda519b3aaed25e103"
+    },
+    {
+      "path": "DocTool/_internal/lxml/isoschematron/resources/xsl/iso-schematron-xslt1/iso_dsdl_include.xsl",
+      "bytes": 41116,
+      "sha256": "659f9def6af14250027ebb381266836316916f177480f6be0cf2d195557a4118"
+    },
+    {
+      "path": "DocTool/_internal/lxml/isoschematron/resources/xsl/iso-schematron-xslt1/iso_schematron_message.xsl",
+      "bytes": 2069,
+      "sha256": "3506a5e33dc4b99ff9415a0c15b26a99ad922a0e3e8739bf0dbdbcdfed25d245"
+    },
+    {
+      "path": "DocTool/_internal/lxml/isoschematron/resources/xsl/iso-schematron-xslt1/iso_schematron_skeleton_for_xslt1.xsl",
+      "bytes": 73560,
+      "sha256": "568d45e7bea875191d2c19ae1045ab2dae4b17748c4d7f41e841069f151bbfff"
+    },
+    {
+      "path": "DocTool/_internal/lxml/isoschematron/resources/xsl/iso-schematron-xslt1/iso_svrl_for_xslt1.xsl",
+      "bytes": 20970,
+      "sha256": "508ef11f1d2578d5d2f41694e9cc90e021de7e5b9f2a6004fb38ceae286e1fe1"
+    },
+    {
+      "path": "DocTool/_internal/lxml/isoschematron/resources/xsl/iso-schematron-xslt1/readme.txt",
+      "bytes": 3310,
+      "sha256": "3862e216cc2e2c9116e443d828e7a86aeb8224512d55aea3cb3044d4e70923df"
+    },
+    {
+      "path": "DocTool/_internal/PIL/_avif.cp313-win_amd64.dll",
+      "bytes": 7898640,
+      "sha256": "7fd246cab87cc28a4138d1f4bf98c59d27adfa799079ef21dbb7f6a32cdfe44a"
+    },
+    {
+      "path": "DocTool/_internal/PIL/_imaging.cp313-win_amd64.dll",
+      "bytes": 2640400,
+      "sha256": "98af3b0801212dd3b6446877d62cab0e47424c1874f0c70164d488e749e82452"
+    },
+    {
+      "path": "DocTool/_internal/PIL/_imagingcms.cp313-win_amd64.dll",
+      "bytes": 280080,
+      "sha256": "ead5668c6cfc93728ff58a055aeff1fb0846a993a0687d29ae9994e2a6b55ddb"
+    },
+    {
+      "path": "DocTool/_internal/PIL/_imagingft.cp313-win_amd64.dll",
+      "bytes": 2182672,
+      "sha256": "b4b3495e1ba14d5e55fbd1fccf0f149713cbe7b689b91d4f5b5b8560717a2f18"
+    },
+    {
+      "path": "DocTool/_internal/PIL/_imagingmath.cp313-win_amd64.dll",
+      "bytes": 29200,
+      "sha256": "7cf23286004cc5cdabfaa26dbcc735338bf15bb27d57a38c1b838c50ee89b827"
+    },
+    {
+      "path": "DocTool/_internal/PIL/_imagingmorph.cp313-win_amd64.dll",
+      "bytes": 19984,
+      "sha256": "a704588990adc65f7415c29da94288562c0a8bee6ce5fc76bff556c6ac0e3c4e"
+    },
+    {
+      "path": "DocTool/_internal/PIL/_imagingtk.cp313-win_amd64.dll",
+      "bytes": 22544,
+      "sha256": "bc4d576f56a869bd46bbd6eb2930400b529c107ace4be75d54a0b0fff4c38e98"
+    },
+    {
+      "path": "DocTool/_internal/PIL/_webp.cp313-win_amd64.dll",
+      "bytes": 423952,
+      "sha256": "3665d283e836a569203df247ab3f70a9fd798e6c74c3867ad8aa347c94f05f3e"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/MSVCP140.dll",
+      "bytes": 565384,
+      "sha256": "2a2aef1d8ccb312edb33554e3db0ac8c158957dc3e31faf5de02b3eab340afcc"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/MSVCP140_1.dll",
+      "bytes": 27784,
+      "sha256": "b5730e2601752205a35b5ea8b387942aafec3485f8b602749fc50a9a8fc13a41"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/MSVCP140_2.dll",
+      "bytes": 260232,
+      "sha256": "5a3acd58b316ea45fccd2e4d707a919f009d66eb5588e3dbacf8c3fbab8f4649"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/opengl32sw.dll",
+      "bytes": 20639880,
+      "sha256": "0fe371cb37260efa36442c1b940aa7f8a98528380d4dc2523c7c3c020c57cc47"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/pyside6.abi3.dll",
+      "bytes": 238216,
+      "sha256": "85c1a0c3303191cbaa18e8b52f813223b62ab1c34cacc3669c450a70f898cbd5"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/Qt6Core.dll",
+      "bytes": 6159496,
+      "sha256": "6965720757c87788c1701b236b8157270f3ea9b7d5eaf2d1297b21803fc3b000"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/Qt6Gui.dll",
+      "bytes": 9285768,
+      "sha256": "428e11074a3764184f06bd437779f483f5c754c8c8de5a6cda94d9ed108a4789"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/Qt6Network.dll",
+      "bytes": 1755784,
+      "sha256": "89c144105c64aafa38d35ce715cd8ec6a3a642ecf9b363dbf68eb03edbd64d28"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/Qt6OpenGL.dll",
+      "bytes": 1970824,
+      "sha256": "b6295ac286f3c999aea68ffb1ed5d80879f6eff3556e1f42def8127eba5d1691"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/Qt6Pdf.dll",
+      "bytes": 5337736,
+      "sha256": "07d65589d0a36497c2f8855768461818f31a5ac641625a63a4d6de21d6433da0"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/Qt6Qml.dll",
+      "bytes": 5250184,
+      "sha256": "c98baa60e1c794cd00326491d4e0a184b8f1062d9998a1e9245b37ffd19bfe3a"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/Qt6QmlMeta.dll",
+      "bytes": 150152,
+      "sha256": "2c98675da65571c05ffc660985292f58863039c233268212581b99b9634da317"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/Qt6QmlModels.dll",
+      "bytes": 739464,
+      "sha256": "8aad6056795de3ade68d75367b944862f1984ba8cd4fc1109e4d3ec75dc86ae3"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/Qt6QmlWorkerScript.dll",
+      "bytes": 75400,
+      "sha256": "819c5810ff260bc5c64491e421540b5628138b917fe50a2776486ee692e34791"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/Qt6Quick.dll",
+      "bytes": 6281352,
+      "sha256": "2454bae3ee29fa76b3abe0f9d6ce6fc55630a01b400892f79511add3ebe78601"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/Qt6Svg.dll",
+      "bytes": 528520,
+      "sha256": "92f4e42c483922ebe77fd620a8935a7cf4894c947809b5729e6c49f3be1f9fe5"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/Qt6VirtualKeyboard.dll",
+      "bytes": 483976,
+      "sha256": "4ccf866f47981ef36fc5b2b1d96811b82259c498610e8a47140ae589151cc410"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/Qt6Widgets.dll",
+      "bytes": 6500488,
+      "sha256": "85023696a1f024a8af06736b50afa44395d7b9ecb6462284fc4bd6363f27510f"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/QtCore.dll",
+      "bytes": 3442824,
+      "sha256": "ba4413c25ecc3fb6f0456287ce8dd32c72225a45f42a0aa96f91c4a650a96b65"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/QtGui.dll",
+      "bytes": 3992200,
+      "sha256": "8934ae4a884f87990b30bdb1bf8395aea2a3fb558f472ee5c1890e879e59baab"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/QtPdf.dll",
+      "bytes": 267912,
+      "sha256": "1755ae4420e63ddf227b43aa99ba0a0a71d321fc3e1082615728250fd5340749"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/QtSvg.dll",
+      "bytes": 119944,
+      "sha256": "53158efc0d11debe889ac4ab88f605158638436d001c4f9e9ce5547790447d18"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/QtWidgets.dll",
+      "bytes": 5824648,
+      "sha256": "ae79cc3e2715b18aa8800508bccd953eca7e627256302748aa7f8ba6c8717211"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/VCRUNTIME140.dll",
+      "bytes": 111240,
+      "sha256": "7516a369770fce4c993c0aa6a91f872e8e97873e85866851ae7351eb1dfed528"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/VCRUNTIME140_1.dll",
+      "bytes": 41608,
+      "sha256": "ac1a338047211cc6def2330b7e9f866260ce4ab50c43b858f156960b39846ca5"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/generic/qtuiotouchplugin.dll",
+      "bytes": 102024,
+      "sha256": "90242fb658271dc38bd0dc289c58ca079639965215be4be4746777c4d5059135"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/iconengines/qsvgicon.dll",
+      "bytes": 77448,
+      "sha256": "baa0248836e27d91ad66397607b5280d2187fc75770f7876a68ec356956c5620"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/imageformats/qgif.dll",
+      "bytes": 47752,
+      "sha256": "30aa3806f180711a99abc10e7cd87f5f66c343e403818d6b3fe44094997e843b"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/imageformats/qicns.dll",
+      "bytes": 54920,
+      "sha256": "978dc62225a39e8e17dabaaa8d933eb1c07287d60e83419267578721941735e6"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/imageformats/qico.dll",
+      "bytes": 46216,
+      "sha256": "9b542b13094a4b4eb35845d0e0166b7c8e8146b4fddab855831d614dc2c18d85"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/imageformats/qjpeg.dll",
+      "bytes": 575624,
+      "sha256": "3d82445b652c653282237350d41455faec8b1b13728ad04cc0e3a53ed89ee909"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/imageformats/qpdf.dll",
+      "bytes": 41608,
+      "sha256": "167b743c6151ab5b2870d16a59e6423e3c43d1ab3ca9d58208485c3b689ccdb9"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/imageformats/qsvg.dll",
+      "bytes": 39048,
+      "sha256": "c3dcee56ec4df373c9f0261ac1e7fe76e9a7460b0658d0bdb02c5c42ab0171d1"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/imageformats/qtga.dll",
+      "bytes": 38536,
+      "sha256": "af96e94d49bafc216d53480caa362aa08502f5dfc3a40bd6a2793b982304ee87"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/imageformats/qtiff.dll",
+      "bytes": 439432,
+      "sha256": "47671b3990344c9aec8264f2b54718661977f8200f95ea030fe107526ae59430"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/imageformats/qwbmp.dll",
+      "bytes": 37000,
+      "sha256": "6e5070e1b45968d995b40b9383fb5a7483e9a77e235da3f9ed46d01f3d2985ef"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/imageformats/qwebp.dll",
+      "bytes": 550024,
+      "sha256": "614edf5eb9ffd6e5d037d95c2c98118732419b76603e1a330f748c2aeaa8e1d8"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/platforminputcontexts/qtvirtualkeyboardplugin.dll",
+      "bytes": 33928,
+      "sha256": "46e2b5d81927ed5aefda61987da64d4f8366cc8850989b43e8bbda28bbc2b7a2"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/platforms/qdirect2d.dll",
+      "bytes": 982152,
+      "sha256": "84e5dc2bb8b085fb356c58ee1433b4d0564d65d478d92d4dd949e1a2dc3e6f2d"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/platforms/qminimal.dll",
+      "bytes": 60040,
+      "sha256": "63ce9866d9d02224695732c4f9778548e7037505ec0674b85b451a3d493f1abd"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/platforms/qoffscreen.dll",
+      "bytes": 109192,
+      "sha256": "9d797246a110199856ecb046f171959c3428313716a524a17f7d8aac865daf79"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/platforms/qwindows.dll",
+      "bytes": 907912,
+      "sha256": "3fc5e6acb36a916aff3029c05d07fed89234394268f1467e3b6f7284b820def4"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/plugins/styles/qmodernwindowsstyle.dll",
+      "bytes": 215688,
+      "sha256": "f3aab945da37da86df3cbd418b172889993be49e2a3789a07645d40ccde23bec"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_ar.qm",
+      "bytes": 160017,
+      "sha256": "e03fe68d83201543698fd7fe267dd5dfc5bfd195147e74ff2f19ac3491401263"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_bg.qm",
+      "bytes": 165337,
+      "sha256": "e448ac9e3f16c29eb27af3012efe21052daa78fabfb34cd6dff2f69ee3bd3cdb"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_ca.qm",
+      "bytes": 209899,
+      "sha256": "005b0aa0c9a5b930dfdd870661958a8069bbec862d75f98bce20bf7401bea13d"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_cs.qm",
+      "bytes": 174701,
+      "sha256": "03028b42df5479270371e4c3bdc7df2f56cbbe6dda956a2864ac6f6415861fe8"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_da.qm",
+      "bytes": 181387,
+      "sha256": "7d1e5ca3310b54d104c19bf2abd402b38e584e87039a70e153c4a9af74b25c22"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_de.qm",
+      "bytes": 222470,
+      "sha256": "b30044cc265c7216c1a2b3db8c065fdb980cc01f169906859e7966b3feab2753"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_en.qm",
+      "bytes": 33,
+      "sha256": "494ac9a2b2cb2fdeced353f4a9f898ed8dcf616e9bc667438c62681e3f7f79cf"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_es.qm",
+      "bytes": 165170,
+      "sha256": "4ffda56ba3bb5414ab0482d1dde64a6f226e3488f6b7f3f11a150e01f53fa4c8"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_fa.qm",
+      "bytes": 148156,
+      "sha256": "f78e59b5bdd586181a999034ba418868ed17fe9c05707fb65e523f70e92253d2"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_fi.qm",
+      "bytes": 179941,
+      "sha256": "e47fe13713e184d07fa4495dde0c589b0e8f562e91574a3558a9363443a4fa72"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_fr.qm",
+      "bytes": 159463,
+      "sha256": "314243a55c32679ad473fdfe48dc7d66e973ad0fc8bf2164480c58dddb50c1a7"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_gd.qm",
+      "bytes": 189580,
+      "sha256": "63b439dd44139aa3aed54c2ebe03fa9bc77f22c14ed8fba8eff2608445bb233d"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_he.qm",
+      "bytes": 138690,
+      "sha256": "e1ebca16afe8994356f81ca007fbdb9ddf865842010fe908923d873b687cad3f"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_hr.qm",
+      "bytes": 149711,
+      "sha256": "bb9eec9a9a652c1340dc75eb2e749be50df00f885b3d6900dfc76799c45b244d"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_hu.qm",
+      "bytes": 205885,
+      "sha256": "98463295539d769c8645a0b7fb95ad38454cfd0b14f36af485513f036ddbbbc6"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_it.qm",
+      "bytes": 161166,
+      "sha256": "7808ed542a7833c4bd94ec8bdfbbca00bb4f2fe15979b9121ce3249323687300"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_ja.qm",
+      "bytes": 129913,
+      "sha256": "2b9581c69b975f59be505b127cd3c19d403ef3d12e0e8386fb97238223e9c1df"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_ka.qm",
+      "bytes": 201105,
+      "sha256": "e55e4b72fa620bebee5297ca59dfe2f49894a1e544f2b7485b1cfd8829289d6f"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_ko.qm",
+      "bytes": 156799,
+      "sha256": "0179ed1b136e1cb3f583351eaa2c545ba3d83a6ee3f82c32505926a1a5f5f183"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_lg.qm",
+      "bytes": 240171,
+      "sha256": "807c301b37639ed682136e516fdf1d83a9ef0ac1c3027a7517083044c4bc5046"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_lv.qm",
+      "bytes": 153608,
+      "sha256": "846e047573ae40c83671c3ba7f73e27efc24b98c82701da0df9973e574178bb2"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_nl.qm",
+      "bytes": 202861,
+      "sha256": "f61513bcdbb6ad800585f9437a95d018aab17fa12ee414aa31462ff279d8240e"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_nn.qm",
+      "bytes": 196424,
+      "sha256": "983734b40aa4d250421ba0d1614416cb8b424d6f140f4a7dbf8b11e65eef63dc"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_pl.qm",
+      "bytes": 162962,
+      "sha256": "3cf6b5c14d5eb0cf81e9af2066e66b3aa579a6b9b3c323ed670761f6254a8c54"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_pt_BR.qm",
+      "bytes": 208516,
+      "sha256": "8344f5bc333c45d37cfd425a09124eb11f12439f33737ec0b8683d04a416746e"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_ru.qm",
+      "bytes": 203767,
+      "sha256": "3da6605668f9178d11a838c4515478084dcfb4f9cf22f99d7a92b492db9c224b"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_sk.qm",
+      "bytes": 125763,
+      "sha256": "d586ae2c314074cf398417fdecb40709d5478dfeb0a67c2fe60d509ee9b59ed7"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_tr.qm",
+      "bytes": 190755,
+      "sha256": "4013c3340dab7ae2ae594bfb779a15d9e65c8ee3e7b34e11074ef9295250de02"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_uk.qm",
+      "bytes": 158274,
+      "sha256": "51b8ff55b37dc5907d637a8ddda12fbe816852b0244c74eb4f0fb84867a786e0"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_zh_CN.qm",
+      "bytes": 136673,
+      "sha256": "98fd4b97dbec8af5cdd15f85a16c33efc77301b1aeb0469daafc04b9ab2f3570"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qtbase_zh_TW.qm",
+      "bytes": 126185,
+      "sha256": "21012b2b427f8d09d31ce9cae582ca27955b478ca3dc2ec18a3068d808638c6a"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_ar.qm",
+      "bytes": 104,
+      "sha256": "b11333c520ccd8e375cde20985df402d586a1a95e0796313bbeb9f717d4db22e"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_bg.qm",
+      "bytes": 91,
+      "sha256": "1e22ee126ec9f76031d880285a907b3a0c4510392319ff700dcdee964abbb1ad"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_ca.qm",
+      "bytes": 91,
+      "sha256": "17ab2623c7f6e8def44b3dbcb517544185817d65f1298ddb10ef71136f232bdc"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_cs.qm",
+      "bytes": 95,
+      "sha256": "c585918fb1d4821a054ea40bdcf279f275ca76c88a5793f433dac6a611ac7e8f"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_da.qm",
+      "bytes": 91,
+      "sha256": "f6773c672acb73fdef6e092060d69d1e5dfee840012bac912d1e92de28714386"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_de.qm",
+      "bytes": 91,
+      "sha256": "0401c316aa3b50a172eb44a4ff1ec384924073beec7c928ef888ec48e4612688"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_en.qm",
+      "bytes": 33,
+      "sha256": "494ac9a2b2cb2fdeced353f4a9f898ed8dcf616e9bc667438c62681e3f7f79cf"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_es.qm",
+      "bytes": 91,
+      "sha256": "648ed4519bc45d7a4779479a7626ea16cf9aa23e93a0b178546cc47bea0591ab"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_fa.qm",
+      "bytes": 84,
+      "sha256": "3f4c989c6b2990d80cc6299408214b31698923b52f154483b3371875de91f88e"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_fi.qm",
+      "bytes": 91,
+      "sha256": "342d01c7eeb234e431d0506821c4cd03c0433115d8d63fee3357be2331858879"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_fr.qm",
+      "bytes": 91,
+      "sha256": "c896a38892a92346b033793d56440993236b23e47e06f3974afdb0552f628387"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_gd.qm",
+      "bytes": 70,
+      "sha256": "49df855a004a17950338af3146466f6df4d5852410bd0b58ea80e0d0203a9d24"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_gl.qm",
+      "bytes": 323590,
+      "sha256": "204a01ac7deb6b5bae193afecbd1e50d18c73bf7d94badeb2bbfdf6123c4ed93"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_he.qm",
+      "bytes": 57,
+      "sha256": "36f01fff2f25e116d4b7af78097b7e49520fd5b7fb6fb120e40be228c05c045f"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_ar.qm",
+      "bytes": 8743,
+      "sha256": "222088c9752d1cc3bab985ef2dc77e5ae78578dce18a61ec15b39f02e588163d"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_bg.qm",
+      "bytes": 10599,
+      "sha256": "cbcdd1e0bbae332d80ddb0a286056f17c824fa28d353d7fdf12fc97d9f6fe054"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_ca.qm",
+      "bytes": 7426,
+      "sha256": "8c98b5ee246e18397d0de7bd76b2891773a975553ec5dcdce42f8a696e5b34de"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_cs.qm",
+      "bytes": 15297,
+      "sha256": "4ac56fc63e400943bab13f1d4c418502138908e1d488c24aee6131d3d17552aa"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_da.qm",
+      "bytes": 4795,
+      "sha256": "6bb092552a398687119f6d52145f04bf8373977446d8f00c0dcbd56b96829f0f"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_de.qm",
+      "bytes": 7569,
+      "sha256": "037bc99abf98571ae9375c2513536c15b571d66406c36c1de447b547ff539c07"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_en.qm",
+      "bytes": 33,
+      "sha256": "494ac9a2b2cb2fdeced353f4a9f898ed8dcf616e9bc667438c62681e3f7f79cf"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_es.qm",
+      "bytes": 10704,
+      "sha256": "fd16b279f8cf69077f75e94d90c9c07a2afff3948a579e3789f5ffb5e5f4202d"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_fr.qm",
+      "bytes": 3573,
+      "sha256": "875ee2dcdc64e3dea888d84048e382d3921a175f12847de2e6b1cb12ad9add50"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_gl.qm",
+      "bytes": 10891,
+      "sha256": "7399a248609974773f60866c87b78ea7dfbc4f750313d692f7886cd763883c9f"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_hr.qm",
+      "bytes": 5170,
+      "sha256": "8c8cc3c5b1ab2b074f82937001b896603420ef75592b3b78172177360dd7ea61"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_hu.qm",
+      "bytes": 7255,
+      "sha256": "7be32e015119c969453abb6e8f3fb377963a69fafb10c27b796737b5eb283eaf"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_it.qm",
+      "bytes": 10612,
+      "sha256": "316fe8d0815e2b4b396895beb38ef1a40431915b5e054df80f4c0cd556f26e4b"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_ja.qm",
+      "bytes": 7917,
+      "sha256": "ae603b2c0d434d40cde433ffcba65f9ee27978a9e19316007be7fe782a5b8b47"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_ka.qm",
+      "bytes": 7091,
+      "sha256": "159c74f94b384b5ee6afdf38b6cfc4806bc99ecf73be02d4a7021d4ceba7ec7e"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_ko.qm",
+      "bytes": 5708,
+      "sha256": "f11c64694e8e34e1d2c46c1a1d15d6ba9f2db7b61de4fdf54eca5ab977c3e052"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_nl.qm",
+      "bytes": 5087,
+      "sha256": "44a8a0daf775d14352180052d13f623814d7bdf98e2c5c80144b7bf74214e3b0"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_nn.qm",
+      "bytes": 6934,
+      "sha256": "4c8a7213942078e4f72f5babd26c41b77ace70189714a58b5504a7d5ad0193dc"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_pl.qm",
+      "bytes": 9673,
+      "sha256": "cc6cb4d8c54086224672f2e49e623c8cb7c0c1cd65b8d5ecd42fc9ba3a6065bd"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_pt_BR.qm",
+      "bytes": 15776,
+      "sha256": "17a164045c0fc53d0507cfc90c3970fe1afdfa1c4a8e5c881d34fa1f86a821bf"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_ru.qm",
+      "bytes": 7288,
+      "sha256": "557b644e6da5f1ec720ef93965617087e4d1f40b2494cc5aa524cf3796108de7"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_sk.qm",
+      "bytes": 10388,
+      "sha256": "f41e33e1d790bd0d3eb180f1f875bc191fe74773628f25c2cad95e1402e66867"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_sl.qm",
+      "bytes": 10363,
+      "sha256": "2ec955e662407ebcd8dcdae5aaa21e4108e0b5b0aee0e9db712c27072943535f"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_tr.qm",
+      "bytes": 6735,
+      "sha256": "6ec2b8c5c775bc76d258d325a1dc9792ab5c1d8eeaf08f41b0f938b02cd4642e"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_uk.qm",
+      "bytes": 9750,
+      "sha256": "497cfc473684692ee44d7a3795e8fb2270c57069fd9eb98a615dd29ab9be8a7c"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_zh_CN.qm",
+      "bytes": 5115,
+      "sha256": "e256d1f6034a5a5521c62f129f91731216e474f71e1d9caea3d3dcb11b670deb"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_help_zh_TW.qm",
+      "bytes": 5160,
+      "sha256": "67e6df0a6c65e0fcf33798dfb417f9bbf0cde4512b56e9e3149aa5d18f7b0198"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_hr.qm",
+      "bytes": 102,
+      "sha256": "fc9e4146f33be3d09b234be01e56235d3037d8d82d64f0700b4d4a6e253a61a7"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_hu.qm",
+      "bytes": 84,
+      "sha256": "c2fa649f167cdb801d1cc0cb69c1d93594fd5bf8c0b7e79b969935da5c3e19aa"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_it.qm",
+      "bytes": 91,
+      "sha256": "9e7a18bc20ebeec54baaaf41c918a74534511271f796dffffd0f9b9ec31c68d3"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_ja.qm",
+      "bytes": 84,
+      "sha256": "0f5fe50452947d1ee9755249d860354bff6977279b4c496a5bc77e5b89dd745e"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_ka.qm",
+      "bytes": 94,
+      "sha256": "00b67c6dfc255079b5b98a5640f82519c96b2520a028682fba4078b39d743eaa"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_ko.qm",
+      "bytes": 84,
+      "sha256": "1d254b535e1cb35cbcad8210b15b89f4488159826bf35b4504696263dd102fa3"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_lg.qm",
+      "bytes": 57,
+      "sha256": "6ba668501f4c040c66da1bdc022362da3c8cf663da6aa484cbdb599028da98ed"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_lt.qm",
+      "bytes": 165383,
+      "sha256": "47eb5f97467df769261421d54a5bea1131c9fb9b6388791d38bb6574335b64bf"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_lv.qm",
+      "bytes": 63,
+      "sha256": "addeca285282338294f24ca50d37d08a5f68d3785d0a94af86dd4ec8f2a3b449"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_nl.qm",
+      "bytes": 91,
+      "sha256": "39e870cbd25c0f97fa9b1828d5ea1ed9849857a2e26c5321b3f13c76be8f0548"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_nn.qm",
+      "bytes": 91,
+      "sha256": "4e544e23f75eafe1553dc896973db23b5795cd243786d5c653cc0f36a46ca74f"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_pl.qm",
+      "bytes": 99,
+      "sha256": "e6890afa0caf0f6db0248e4c94f6016b8ec8bc266f1e0e9b8f01e8ea912cf968"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_pt_BR.qm",
+      "bytes": 106,
+      "sha256": "0e24c58e35271853f8cdfb3f0f7b0741b5a9a588e43cdec62ae85a3842771e0a"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_pt_PT.qm",
+      "bytes": 70334,
+      "sha256": "2c1e7bbf5168a64b43752dd4c547601c0bde6d610f8671fa3e3af38597e84783"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_ru.qm",
+      "bytes": 102,
+      "sha256": "1b388e2d6d1bd405603e794e498c6d7ec5f5a5ad819243546f6399181da36758"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_sk.qm",
+      "bytes": 95,
+      "sha256": "840c3b01c89df976fc1d2e5bfc6fc84b65666b8a3ceb4cbf5aa0c22af3d2a383"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_sl.qm",
+      "bytes": 228428,
+      "sha256": "c44e0313a9414cc0e490b65b0c036fa11bca959353b228886547bc2c8492034f"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_sv.qm",
+      "bytes": 65865,
+      "sha256": "0032c8cbaf79e836027f64696d012d3a7b89e5f5b8259e0331b97638adf38cff"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_tr.qm",
+      "bytes": 84,
+      "sha256": "59e8a0c411be3b0802a68561b090f182099d6b75c4fe46f398e55f11528e11b9"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_uk.qm",
+      "bytes": 102,
+      "sha256": "053ec1f677c4dba48c6a97eb28f4fc78c1511324d1843d7f4cec2c7c00a66145"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_zh_CN.qm",
+      "bytes": 99,
+      "sha256": "c0e29d32c9540a7e78643b74214e633c56f6ab11f018e516629f2c11b1fb09fc"
+    },
+    {
+      "path": "DocTool/_internal/PySide6/translations/qt_zh_TW.qm",
+      "bytes": 99,
+      "sha256": "24e226954491689549a1a1990db3b8cb78888008d8163b2fd2442b772b6d1b5f"
+    },
+    {
+      "path": "DocTool/_internal/pythonwin/win32ui.dll",
+      "bytes": 1034768,
+      "sha256": "67cd6a9076548504caff2b7396f5238860f4bc00aac28d0c6932e2848e861c20"
+    },
+    {
+      "path": "DocTool/_internal/pywin32_system32/pythoncom313.dll",
+      "bytes": 698384,
+      "sha256": "af9def1f85ed5c764c64c8c7f1ea7b1b806651b131cb02adeddd0978aa242570"
+    },
+    {
+      "path": "DocTool/_internal/pywin32_system32/pywintypes313.dll",
+      "bytes": 143888,
+      "sha256": "6b1264cba719e50543c3553e4c0baed352748d29257f50cab544de330a6b748a"
+    },
+    {
+      "path": "DocTool/_internal/scripts/autolink_revision_record.pyc",
+      "bytes": 6599,
+      "sha256": "c0f625f456dedba839db7a8426a3a6581df1d9d27f4c9332181ff30bec99cc91"
+    },
+    {
+      "path": "DocTool/_internal/scripts/build_docx.pyc",
+      "bytes": 174802,
+      "sha256": "993205a7e2df80e4f65bfeadbe47aeaf2307f3d3e5a6d89f5a8b1c876994ab4d"
+    },
+    {
+      "path": "DocTool/_internal/scripts/create_example.pyc",
+      "bytes": 11420,
+      "sha256": "fde7b49b131e40e23934d7b51575c09ad8815e482a3bd86b5f14839feb59ba68"
+    },
+    {
+      "path": "DocTool/_internal/scripts/docx_common.pyc",
+      "bytes": 66320,
+      "sha256": "e9b85c3e6a9bd9901d99c96f13662df340dff2f318461e4f7e63600203862133"
+    },
+    {
+      "path": "DocTool/_internal/scripts/extract_revision_record.pyc",
+      "bytes": 11013,
+      "sha256": "3e2fa70c49081ccb7d364a87d44b5010f85b9bba1ce43e4f0ac9bceb0d77e36f"
+    },
+    {
+      "path": "DocTool/_internal/scripts/generate_project_manifests.pyc",
+      "bytes": 3529,
+      "sha256": "3ab03007ddf082976c2631f7e0d661f37ef3189781dfcca042d4fe1926ef5fb6"
+    },
+    {
+      "path": "DocTool/_internal/scripts/make_icon.pyc",
+      "bytes": 8394,
+      "sha256": "8958cd39a5602730495f653656d00d6682f423ed9f1810ebd3816b1655a95148"
+    },
+    {
+      "path": "DocTool/_internal/scripts/refresh_fields.pyc",
+      "bytes": 29721,
+      "sha256": "ee22d910cbd74422aa187b115c45b6d38fccf8b613653a6c91eccf110e4464a8"
+    },
+    {
+      "path": "DocTool/_internal/scripts/run_pipeline.pyc",
+      "bytes": 4714,
+      "sha256": "d85929256c187570dda1eb4cb91b9fcbf64275757f398a183fc49c0bd8bf8124"
+    },
+    {
+      "path": "DocTool/_internal/scripts/setup_pyside6.pyc",
+      "bytes": 5364,
+      "sha256": "43eb8e1c0a7c24f9f9e82fc24fd6f6f7b6a6c659a45faf9b3fbf1a7eca45e063"
+    },
+    {
+      "path": "DocTool/_internal/scripts/validate_docx.pyc",
+      "bytes": 106932,
+      "sha256": "b49c34ee8dc9dc81c63dd9c078c800c40593a706abdbceb57f97593c8dbeaf92"
+    },
+    {
+      "path": "DocTool/_internal/setuptools/_vendor/jaraco/text/Lorem ipsum.txt",
+      "bytes": 1335,
+      "sha256": "37fedcffbf73c4eb9f058f47677cb33203a436ff9390e4d38a8e01c9dad28e0b"
+    },
+    {
+      "path": "DocTool/_internal/shiboken6/MSVCP140.dll",
+      "bytes": 565384,
+      "sha256": "38ea04a8369a8d578f194d50f9d050cd04821ce09ee1bc92aff755d12e8421ed"
+    },
+    {
+      "path": "DocTool/_internal/shiboken6/Shiboken.dll",
+      "bytes": 32392,
+      "sha256": "d823883139737f6591db4cce513cb7cf464636ba2d38525ab9894e2f0017da6c"
+    },
+    {
+      "path": "DocTool/_internal/shiboken6/shiboken6.abi3.dll",
+      "bytes": 371848,
+      "sha256": "e2dbcabaa68bf92f4bb2f70af4ee0970bb8fb8a7c3ae16a12c9cd5b0094b9c58"
+    },
+    {
+      "path": "DocTool/_internal/shiboken6/VCRUNTIME140.dll",
+      "bytes": 111240,
+      "sha256": "578472ddb6ca711f866b4b355198989348d7c62348fcc9c314c20aea48f5434f"
+    },
+    {
+      "path": "DocTool/_internal/shiboken6/VCRUNTIME140_1.dll",
+      "bytes": 41608,
+      "sha256": "68b277fd42d3a482e8284ca3fc0d68644857283b76eaaee33297c6d30b142e4a"
+    },
+    {
+      "path": "DocTool/_internal/win32/win32api.dll",
+      "bytes": 146448,
+      "sha256": "60b66317f974a2d2bde24e15a8a9ddda5545eb285008b283533681b0c9914c38"
+    },
+    {
+      "path": "DocTool/_internal/win32/win32clipboard.dll",
+      "bytes": 36368,
+      "sha256": "3d3041f4cd27f81d34e164f3f846acc9d6a4f9fcaae44e340b4f7202c94608a3"
+    },
+    {
+      "path": "DocTool/_internal/win32/win32console.dll",
+      "bytes": 68624,
+      "sha256": "b636d19760eba167ba40c653c9bf42001506a1b0ca36e2afe427c212b8e5195f"
+    },
+    {
+      "path": "DocTool/_internal/win32/win32event.dll",
+      "bytes": 37904,
+      "sha256": "a6bd4a1de72660fd69ea87b1fcbd309b17e0fa6442de5fa2a4f3bcfb712b8abd"
+    },
+    {
+      "path": "DocTool/_internal/win32/win32gui.dll",
+      "bytes": 230928,
+      "sha256": "006ae9363d4e3aa3acf6e8fcb06644b1ddb41207cc833369ff41ddf10dbe5289"
+    },
+    {
+      "path": "DocTool/_internal/win32/win32pdh.dll",
+      "bytes": 41488,
+      "sha256": "b2e22ca091ef9d252f14a986db334697fb8396c140e40ff6dde8aa4c9e0c6bfe"
+    },
+    {
+      "path": "DocTool/_internal/win32/win32process.dll",
+      "bytes": 61456,
+      "sha256": "0f2a49eab6c059153d0beeff6503ef603f4ec51e0f120116452dc9305fdd6ebb"
+    },
+    {
+      "path": "DocTool/_internal/win32/win32trace.dll",
+      "bytes": 32784,
+      "sha256": "93d3a17980d8dd67126e77ab7a129d4a5fe1926c2acc1c7b3b54dc61095b458b"
+    },
+    {
+      "path": "DocTool/_internal/win32/_win32sysloader.dll",
+      "bytes": 23568,
+      "sha256": "61edd51a0e8163067fc0c89ac38595395e5dc2dc8115f22185f4e0c98ab5ea7d"
+    },
+    {
+      "path": "DocTool/_internal/win32com/adsi/adsi.dll",
+      "bytes": 110608,
+      "sha256": "cf38eff2900583cdd80c2099878891ef2b555efaceda1d34c8ba21167f2e69f2"
+    },
+    {
+      "path": "DocTool/_internal/win32com/authorization/authorization.dll",
+      "bytes": 37904,
+      "sha256": "b21ed7c97631124f765b1d5f2fa570710870a3ead19ee6f53983b882f9ecc444"
+    },
+    {
+      "path": "DocTool/_internal/win32com/axcontrol/axcontrol.dll",
+      "bytes": 156176,
+      "sha256": "fa4ef5438eebe81caf8dc094a00f31515f419436f513c13aca03aa7b582714cc"
+    },
+    {
+      "path": "DocTool/_internal/win32com/axdebug/axdebug.dll",
+      "bytes": 302608,
+      "sha256": "c06467259d948d323e5d10a7d33dd791c22c3f306f983297b67c959482200b83"
+    },
+    {
+      "path": "DocTool/_internal/win32com/axscript/axscript.dll",
+      "bytes": 102928,
+      "sha256": "ff8e107dcb209017464a07c866c89d2b41e1d7e7926875e4b3894fe8001416bd"
+    },
+    {
+      "path": "DocTool/_internal/win32com/bits/bits.dll",
+      "bytes": 73232,
+      "sha256": "d21e9ce6647646df149d72a27f4668bd7c296f801d6c8a3fa1cdbda05817af15"
+    },
+    {
+      "path": "DocTool/_internal/win32com/directsound/directsound.dll",
+      "bytes": 87056,
+      "sha256": "b167abbecf0235f9993cfd046c45f24cdcdaa16ed01ac9d6d9e19bc13ade252b"
+    },
+    {
+      "path": "DocTool/_internal/win32com/ifilter/ifilter.dll",
+      "bytes": 39952,
+      "sha256": "9dbc2dfb0b01d4783727be83e48100f673f411e13ce960dc86c3b45985a1e668"
+    },
+    {
+      "path": "DocTool/_internal/win32com/internet/internet.dll",
+      "bytes": 103440,
+      "sha256": "fbc90d21947504a4e1e3a84c2e34ac79ee06351b6fde42cf886e8aeb0698a7f6"
+    },
+    {
+      "path": "DocTool/_internal/win32com/mapi/exchange.dll",
+      "bytes": 147472,
+      "sha256": "08aa94aa054b01c89e48281a571893f16563f45f265ed48a9fd5c54dc85d8c08"
+    },
+    {
+      "path": "DocTool/_internal/win32com/mapi/mapi.dll",
+      "bytes": 259600,
+      "sha256": "b81af09015c127865a7d11126668dedaa11f4f575fb6d55bd4b21b2ae6aac34f"
+    },
+    {
+      "path": "DocTool/_internal/win32com/propsys/propsys.dll",
+      "bytes": 150544,
+      "sha256": "7985c36c6dab84395b96f4c3fd7e05f4c3443ad5454f0119746d7046fd3e68bf"
+    },
+    {
+      "path": "DocTool/_internal/win32com/shell/shell.dll",
+      "bytes": 550928,
+      "sha256": "897bebdd225a544f097b97fb9c04db5c291a087bd7fbd9b6b06fe0044c83e860"
+    },
+    {
+      "path": "DocTool/_internal/win32com/taskscheduler/taskscheduler.dll",
+      "bytes": 62480,
+      "sha256": "a2a997f361276f827be121faf7210313f7727f1ced34ffec16606f5482c94ec3"
+    },
+    {
+      "path": "DocTool/_internal/yaml/_yaml.cp313-win_amd64.dll",
+      "bytes": 261648,
+      "sha256": "99224f2aa5fb956561675102001e177aa8ee014a3b87604938fea9ca23ad0aa2"
+    }
+  ],
+  "build_commit": "6efd341cebc7",
+  "build_time": "2026-10-15T04:20:09Z",
+  "publisher_repository": "https://github.com/wangjie0721666-web/doc-tool",
+  "excluded_packaging_residue": [
+    {
+      "path": "DocTool/_internal/base_library.zip.bak",
+      "bytes": 1402481,
+      "sha256": "29bdf754eb15868c7c61bc30180647edaa6120c4abcf557c24958f30ecf3a6e6"
+    },
+    {
+      "path": "DocTool/_internal/cryptography-50.0.1.dist-info/INSTALLERbyef1wnv.tmp",
+      "bytes": 4100,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "DocTool/_internal/docx/__pycache__/shape.cpython-313.pyc.2417690713648",
+      "bytes": 5669,
+      "sha256": "d32d9b3643f817b5f2d605c5bc817f5c8d8cbcc7f4317be2cee73e685f9e2386"
+    },
+    {
+      "path": "DocTool/_internal/openpyxl/chart/__pycache__/scatter_chart.cpython-313.pyc.2474386677136",
+      "bytes": 2055,
+      "sha256": "6715c28b9f3bcd93fadf72ae268876bea1ba3b2469c3cb3b3bd3718666d08714"
+    }
+  ]
+}

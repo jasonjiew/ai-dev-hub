@@ -1,1 +1,4 @@
 * text=auto eol=lf
+
+# Preserve the publisher runtime bytes, including bundled text and bytecode.
+/.tools/doc-tool/DocTool/** -text -diff
