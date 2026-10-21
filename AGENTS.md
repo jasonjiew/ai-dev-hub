@@ -39,6 +39,7 @@
 | 审查 diff 或 MR | [WORKFLOW §审查](WORKFLOW.md#审查) | [workspace-change-review](.agents/skills/workspace-change-review/SKILL.md) |
 | 按评审意见修改（MR 评论、走读意见） | [WORKFLOW §处理评审意见](WORKFLOW.md#处理评审意见) | — |
 | 新需求、需求变化（还没成形） | [change §新需求](workflows/change.md#新需求) | — |
+| 根据需求生成项目计划、拆分开发任务、估工时 | [change §开发计划](workflows/change.md#开发计划) | [project-plan-writer](.agents/skills/project-plan-writer/SKILL.md) |
 | OpenSpec 变更：提案、按变更实现、校验、归档 | [change §OpenSpec](workflows/change.md#openspec) | — |
 | 按已评审的需求或设计开发 | [change §开发实现](workflows/change.md#开发实现)，加 [WORKFLOW §改代码](WORKFLOW.md#改代码) | — |
 | 功能改进、性能优化 | [change §优化](workflows/change.md#功能改进与性能优化) | — |

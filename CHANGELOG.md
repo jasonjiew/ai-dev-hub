@@ -1,5 +1,11 @@
 # 工作流变更记录
 
+## 新增项目计划生成 Skill — 2026-10-21
+
+- 新增 `.agents/skills/project-plan-writer`：按团队 8 列模板生成项目计划，附团队拆解规律、估算规则、HCP 代码调查清单和 CSV→xlsx 脚本。
+- AGENTS 场景表与 `change §开发计划` 接入；`.claude/skills` 和 `agents/openai.yaml` 提供客户端入口，方法仍只在 `.agents/skills` 维护。
+- 验证：xlsx 渲染脚本样例通过；未运行模型评测、业务构建或真实需求生成。
+
 ## 1.0.0-beta.1 — 2026-10-21
 
 - 主线随仓提供 DocTool 3.0.0 的 Windows x64 便携运行组件与许可、来源和逐文件摘要，团队下载整个工作空间即可调用，无需系统 Python、环境变量或初始化。
