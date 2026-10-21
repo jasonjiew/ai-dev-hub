@@ -1,33 +1,20 @@
-/hcp/
-/hcp-boot-ui/
-/hcp-docs/
-/doc-tool/
+# Business projects and local materials placed under this workspace stay in their own repositories.
+/*/
+!/.agents/
+!/.aiassistant/
+!/.github/
+!/workflows/
 
-# Intermediate artifacts & caches
-_work/
-/back/
-*.py[cod]
-__pycache__/
-
-# Local workspace project selection
+# Optional local project selection
 /workflow.workspace.json
 
-# codegraph 本地索引（见 docs/code-search.md）
+# Generated artifacts and caches
+__pycache__/
+*.py[cod]
 .codegraph/
-
-# 任务证据常含客户与现场信息，只放本地，不进框架仓（见 workflows/task-contract.md §存放位置）
-/evidence/
-
-# Local materials belong in ../ai-workflow-lab; guard against accidental reintroduction
-/.learnings/
-/evals/
-/artifacts/
-/local-config/
-/tools/
 *.log
 *.jsonl
 *.tmp
 *.temp
 *.bak
-/browser-profile*/
-/chrome-profile*/
+/*.html

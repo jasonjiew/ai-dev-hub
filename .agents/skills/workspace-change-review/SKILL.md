@@ -25,8 +25,8 @@ license: "MIT AND Apache-2.0"
 | 新增抽象、公共组件、跨模块依赖或调用链明显增长；或用户指定架构、过度设计、复杂度关注点 | [复杂度与复用](references/architecture-simplicity.md) |
 | 变更涉及异常、失败分支、兜底、取消或资源清理；或用户指定该关注点 | [异常处理](references/error-handling.md) |
 | 变更影响行为/测试，或用户要求检查回归用例与测试质量 | [测试质量](references/test-quality.md) |
-| 需要核对公司评审级别、人员边界或准备公司 MR/走读 | [公司评审方法](../../../overlays/company/standards.md#代码评审) |
-| 新增/变更跨端或外部接口，需要公司契约检查 | [接口契约核对](../../../overlays/company/standards.md#接口契约核对) |
+| 需要核对公司评审级别、人员边界或准备公司 MR/走读 | [公司评审方法](../../../workflows/context/company/standards.md#代码评审) |
+| 新增/变更跨端或外部接口，需要公司契约检查 | [接口契约核对](../../../workflows/context/company/standards.md#接口契约核对) |
 
 未覆盖的语言先用通用检查和项目规范，并说明专项覆盖局限。普通只读技术审查不以审批资料齐全为前置。
 

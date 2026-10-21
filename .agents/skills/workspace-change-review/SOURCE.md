@@ -28,5 +28,9 @@
 
 - SKILL.md、原脚本及四份技术栈参考按 MIT；两份 Anthropic 方法参考按 Apache-2.0，包元数据因此列出 `MIT AND Apache-2.0`，不重新许可旧文件。
 - [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) 保留新增来源的完整 MIT 与 Apache-2.0 文本；既有 LICENSE.txt 和通知不删除。原文未提供的桌面/平台检查属于本地适配，不冒充上游内容。
-- 只维护 `.agents/skills/workspace-change-review/`；Claude 经 `.claude/skills` 相对软链接读取同一目录，不维护副本，见 [维护](../../../README.md#维护)。上游更新要重新审查适用版本、差异、许可和风险，不自动覆盖。
+- 只维护 `.agents/skills/workspace-change-review/`；客户端经 AGENTS.md 的场景链接读取同一目录，不维护副本，见 [维护](../../../README.md#维护)。上游更新要重新审查适用版本、差异、许可和风险，不自动覆盖。
 - 来源清单和完整许可只在维护时加载，不注入日常审查；常规审查只加载当前有关参考。
+
+## 本地改动（工作空间精简）
+
+- 2026-10-21：适配独立父工作空间，按场景直接读取权威 Skill；公司引用调整到 workflows/context，无需 Claude 链接安装。

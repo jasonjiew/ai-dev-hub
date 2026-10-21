@@ -3,14 +3,14 @@ name: design-doc-writer
 description: "编写、补全或审查康尚健康云详细设计。适用于依据需求、代码或评审意见，按公司固定六块结构说明模块实现、调用链与核心规则。公司专用。"
 metadata:
   scope: company
-  overlay: overlays/company
+  overlay: workflows/context/company
 ---
 
 # 康尚详细设计文档写作
 
 **何时用**
 
-- 只用于已确认采用固定六块结构的康尚健康云详设。普通技术方案、其他项目的详设和 IEC 受控材料，沿用各自的[已确认模板](../../../overlays/company/standards.md#技术方案与模板)，不互相套用。
+- 只用于已确认采用固定六块结构的康尚健康云详设。普通技术方案、其他项目的详设和 IEC 受控材料，沿用各自的[已确认模板](../../../workflows/context/company/standards.md#技术方案与模板)，不互相套用。
 - 用户要正式正文时，按适用结构完整给出，不因“简洁回答”删掉必需块。
 - 方法和图表自检、AI 内容审查、公司真实人员批准，分别记状态（R-10）。
 

@@ -29,8 +29,8 @@ Bug 场景可以把文件命名为 `incident-facts.json`。两者结构相同，
 以下命令都是只读的，输出 JSON。退出码含义：0 表示结构一致，1 表示发现矛盾，2 表示输入错误。退出码为 0 不代表任务已经闭环。
 
 ```bash
-python scripts/workflow.py validate '<事实文件绝对路径>'
-python scripts/workflow.py summary  '<事实文件绝对路径>'
+python .agents/tools/workflow.py validate '<事实文件绝对路径>'
+python .agents/tools/workflow.py summary  '<事实文件绝对路径>'
 ```
 
 ## 验证命令卡
@@ -53,8 +53,8 @@ Java 项目额外注意两点：
 
 ## 存放位置
 
-- 框架仓只放框架本身。任务证据和故障报告常含客户、现场或缺陷信息，放在目标项目或 overlay 指定的位置；团队共享框架仓时不提交到框架仓。
-- 没有指定位置时，本地放在 `D:/ai-workflow-lab/artifacts/evidence/tasks/<YYYY-MM-DD>-<任务标识>/`，故障报告放在 `D:/ai-workflow-lab/artifacts/evidence/fault-reports/<任务标识>/`。
-- `D:/ai-workflow-lab/artifacts/work/` 只放可以重新生成的中间文件。
+- 框架仓只放框架本身。任务证据和故障报告常含客户、现场或缺陷信息，放在目标工程或公司约定指定的位置；团队共享框架仓时不提交到框架仓。
+- 没有指定位置时，本地放在 `evidence/tasks/<YYYY-MM-DD>-<任务标识>/`，故障报告放在 `evidence/fault-reports/<任务标识>/`。
+- `_work/` 只放可以重新生成的中间文件。
 
 交接时携带三样东西：事实文件及其 SHA-256、必要的证据、待补清单。不携带整段历史对话。

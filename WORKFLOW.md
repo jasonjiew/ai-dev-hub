@@ -70,7 +70,7 @@
 - 格式按目标项目的约定（贡献指南、提交历史、MR 模板）。没有约定时用 Conventional Commits：`type(scope): 描述`，type 按真实变更取 feat、fix、refactor、perf、docs、test、chore 之一。行为修复不写成 refactor。
 - 一次提交只放一个逻辑改动。无关改动单独列出，建议分开提交。
 - 正文写清：改了什么行为、为什么改、怎么验证的（R-08 状态）、关联的需求或缺陷编号。编号不知道就留待填，不编造。
-- 公司项目的提交和评审要求见 [company overlay](overlays/company/standards.md#开发内检查与提交准备)。
+- 公司项目的提交和评审要求见 [公司约定](workflows/context/company/standards.md#开发内检查与提交准备)。
 
 ## 安全分级
 

@@ -1,4 +1,4 @@
-# Overlay：公司研发规范
+# 公司研发规范
 
 | 文件 | 何时读 |
 | --- | --- |
@@ -7,4 +7,4 @@
 
 需求/详设/故障报告的公司模板由 Skill 维护：`requirement-doc-writer`、`design-doc-writer`、`fault-analysis-report-writer`（YMOP-RD-03-501）。
 
-本 overlay 是按需摘要，不是受控原件或批准记录；与核心层冲突时以更严格者为准，未决口径保留 `TODO(待团队确认)`，不由 AI 自选。
+本目录是按需摘要，不是受控原件或批准记录；与核心层冲突时以更严格者为准，未决口径保留 `TODO(待团队确认)`，不由 AI 自选。

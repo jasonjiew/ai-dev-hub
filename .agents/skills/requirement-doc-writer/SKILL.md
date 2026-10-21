@@ -3,14 +3,14 @@ name: requirement-doc-writer
 description: "编写或补全康尚 KF-2090 软件需求说明书的功能需求。适用于将需求要点、页面或草稿细化为分层的字段、行为与验收标准，沿用公司编号和表格。公司专用，普通需求澄清不用。"
 metadata:
   scope: company
-  overlay: overlays/company
+  overlay: workflows/context/company
 ---
 
 # 康尚功能需求文档写作 (Requirement Doc Writer)
 
 **何时用**
 
-- 目标项目已采用 KF-2090 需求格式（看已有文档，或[公司模板范围](../../../overlays/company/standards.md#技术方案与模板)），并且用户要正式的需求文本。普通澄清和草案走 [change §新需求](../../../workflows/change.md#新需求)，不用本 Skill。
+- 目标项目已采用 KF-2090 需求格式（看已有文档，或[公司模板范围](../../../workflows/context/company/standards.md#技术方案与模板)），并且用户要正式的需求文本。普通澄清和草案走 [change §新需求](../../../workflows/change.md#新需求)，不用本 Skill。
 - 端和产品线从已有工程和文档获取，不要求用户先选。“WEB(PC)”沿用原术语，指浏览器端，不代表 C#/.NET 桌面项目。
 - 草稿和内容自检都不等于评审通过（R-10）。
 

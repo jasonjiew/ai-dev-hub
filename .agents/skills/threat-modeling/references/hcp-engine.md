@@ -45,7 +45,7 @@ The enterprise engine is located at `hcp/tools/threat_dragon_engine/`.
 # Execute from workspace root:
 python -m hcp.tools.threat_dragon_engine.cli all --project hcp \
   --model-out hcp/docs/security/threat-model/threat-model.json \
-  --model-sync D:/ai-workflow-lab/artifacts/evidence/threat-modeling/threat-model-full.json \
+  --model-sync evidence/threat-modeling/threat-model-full.json \
   --report-out hcp/docs/security/threat-model/risk-register.md \
   --schema hcp/docs/security/threat-model/threat-dragon-v2.schema.json
 
@@ -58,7 +58,7 @@ cd hcp && python -m tools.threat_dragon_engine.cli all --project hcp
 python -m hcp.tools.threat_dragon_engine.cli build \
   --project hcp \
   --out hcp/docs/security/threat-model/threat-model.json \
-  --sync-to D:/ai-workflow-lab/artifacts/evidence/threat-modeling/threat-model-full.json
+  --sync-to evidence/threat-modeling/threat-model-full.json
 ```
 
 ### 2.3 Health & Schema Validation (CI/CD Quality Gate)

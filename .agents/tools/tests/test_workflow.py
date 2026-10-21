@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 SCRIPT = Path(__file__).resolve().parents[1] / "workflow.py"
 spec = importlib.util.spec_from_file_location("workflow", SCRIPT)
@@ -200,10 +201,16 @@ class FactsTests(unittest.TestCase):
         facts["date"] = "2026-02-30"
         self.assert_rejected(facts, "invalid calendar date")
 
-    def test_legacy_placeholder_is_rejected_as_a_source(self):
+    def test_legacy_placeholder_is_rejected_when_local_exclusions_exist(self):
         facts = runtime_facts()
-        facts["sources"][0]["locator"] = "D:/ai_flow_space/evidence/2026-11-xx-bugfix-pilot.md#结果"
-        self.assert_rejected(facts, "excluded legacy")
+        facts["sources"][0]["locator"] = "synthetic-legacy-placeholder.md#result"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "evidence").mkdir()
+            (root / "evidence/legacy-exclusions.json").write_text(
+                json.dumps({"exclusions": [{"path": "synthetic-legacy-placeholder.md"}]}), encoding="utf-8")
+            with mock.patch.object(workflow, "ROOT", root):
+                self.assert_rejected(facts, "excluded legacy")
 
     def test_summary_preserves_unexecuted_states_and_tracks_digest(self):
         facts = base()
@@ -233,27 +240,54 @@ class FactsTests(unittest.TestCase):
             facts["extensions"]["is_template"] = True
             self.assertTrue(any("template" in x for x in workflow.summary(path, facts)["errors"]))
 
-    def test_workspace_check_reports_invalid_projects_and_broken_links(self):
+    def test_workspace_check_reports_invalid_config_without_falling_back(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root / "api" / ".git").mkdir(parents=True)
-            (root / ".agents/skills/demo").mkdir(parents=True)
-            (root / ".agents/skills/demo/SKILL.md").write_text("x", encoding="utf-8")
             (root / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
-            (root / "workflow.workspace.json").write_text(
-                json.dumps({"projects": ["api", "api", "missing", "../out", "*", ""]}), encoding="utf-8")
+            config = root / "workflow.workspace.json"
+            config.write_text(json.dumps({"projects": ["api", "api", "missing", "../out", "*", ""]}), encoding="utf-8")
             result = workflow.workspace_check(root)
             text = "\n".join(result["issues"])
-            for needle in ("duplicated", "missing: directory does not exist", "outside", "plain relative",
-                           "non-empty", "Claude skill links broken"):
+            for needle in ("duplicated", "missing: directory does not exist", "outside", "plain relative", "non-empty"):
                 self.assertIn(needle, text)
             self.assertEqual(result["projects"][0], {"name": "api", "exists": True, "git": True, "agents_md": False})
-            (root / ".claude/skills/demo").mkdir(parents=True)
-            (root / ".claude/skills/demo/SKILL.md").write_text("x", encoding="utf-8")
-            (root / "workflow.workspace.json").write_text(json.dumps({"projects": ["api"]}), encoding="utf-8")
-            self.assertTrue(workflow.workspace_check(root)["ok"])
-            (root / "workflow.workspace.json").write_text(json.dumps({"projects": ["api"], "x": 1}), encoding="utf-8")
-            self.assertFalse(workflow.workspace_check(root)["ok"])
+            for data in ({"projects": [], "x": 1}, ["api"]):
+                config.write_text(json.dumps(data), encoding="utf-8")
+                result = workflow.workspace_check(root)
+                self.assertFalse(result["ok"])
+                self.assertEqual([], result["projects"])
+            config.write_text("{", encoding="utf-8")
+            result = workflow.workspace_check(root)
+            self.assertFalse(result["ok"])
+            self.assertEqual([], result["projects"])
+
+    def test_projects_are_discovered_without_setup_or_claude_links(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for name in ("service-x", "mobile", "workflows", ".agents", ".github", ".cache", "evidence", "_work", "node_modules"):
+                (root / name).mkdir()
+            (root / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
+            (root / ".agents/skills/demo").mkdir(parents=True)
+            (root / ".agents/skills/demo/SKILL.md").write_text("demo", encoding="utf-8")
+            result = workflow.workspace_check(root)
+            self.assertTrue(result["ok"], result["issues"])
+            self.assertFalse(result["config_present"])
+            self.assertEqual(["mobile", "service-x"], [x["name"] for x in result["projects"]])
+            self.assertEqual(["demo"], result["skills"])
+
+    def test_optional_config_limits_discovery_including_empty_selection(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for name in ("api", "web"):
+                (root / name).mkdir()
+            (root / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
+            config = root / "workflow.workspace.json"
+            for names in (["web"], []):
+                config.write_text(json.dumps({"projects": names}), encoding="utf-8")
+                result = workflow.workspace_check(root)
+                self.assertTrue(result["ok"], result["issues"])
+                self.assertEqual(names, [x["name"] for x in result["projects"]])
 
 
 if __name__ == "__main__":

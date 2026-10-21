@@ -16,7 +16,7 @@ import sys
 from datetime import date, datetime
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = ROOT / "workflows/schemas/task-facts.schema.json"
 STAGE_KINDS = {"static_checks": "static", "runtime_checks": "runtime",
                "document_checks": "document", "deployment": "deployment",
@@ -108,7 +108,7 @@ def validate_facts(facts):
         return errors
     if not facts["task_id"].startswith(facts["date"] + "-"):
         errors.append("task_id: must start with the actual task date")
-    exclusions_file = ROOT.parent / "ai-workflow-lab/artifacts/evidence/legacy-exclusions.json"
+    exclusions_file = ROOT / "evidence/legacy-exclusions.json"
     exclusions = load_json(exclusions_file)["exclusions"] if exclusions_file.is_file() else []
     excluded_paths = [x["path"].replace("\\", "/").lower() for x in exclusions]
     for source in facts["sources"]:
@@ -306,7 +306,8 @@ WORKSPACE_GLOB = re.compile(r"[*?\[\]$%~]")
 
 
 def workspace_check(root=ROOT):
-    """Static onboarding check: project list, project layout and client entry files."""
+    """Discover immediate child projects; an optional config narrows the list."""
+    root = Path(root).resolve()
     issues, projects = [], []
     config = root / "workflow.workspace.json"
     if config.is_file():
@@ -340,14 +341,23 @@ def workspace_check(root=ROOT):
                                      "agents_md": (path / "AGENTS.md").is_file()})
                     if not path.is_dir():
                         issues.append(f"project {item}: directory does not exist")
+    else:
+        reserved = {"workflows", "evidence", "_work", "node_modules", "__pycache__"}
+        for child in sorted(root.iterdir()):
+            if child.name.startswith(".") or child.name in reserved or not child.is_dir():
+                continue
+            resolved = child.resolve()
+            if root not in resolved.parents:
+                issues.append(f"project {child.name}: outside the workspace root")
+                continue
+            projects.append({"name": child.name, "exists": True,
+                             "git": (child / ".git").exists(),
+                             "agents_md": (child / "AGENTS.md").is_file()})
     claude = root / "CLAUDE.md"
     if not (claude.is_file() and "@AGENTS.md" in claude.read_text(encoding="utf-8")):
         issues.append("CLAUDE.md: missing or does not import @AGENTS.md")
     skills = sorted(p.name for p in (root / ".agents/skills").iterdir() if (p / "SKILL.md").is_file()) \
         if (root / ".agents/skills").is_dir() else []
-    broken = [name for name in skills if not (root / ".claude/skills" / name / "SKILL.md").is_file()]
-    if broken:
-        issues.append("Claude skill links broken (Windows: run scripts/link-claude-skills.ps1): " + ", ".join(broken))
     return {"config_present": config.is_file(), "projects": projects, "skills": skills,
             "issues": issues, "ok": not issues}
 
