@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+usage() {
+  cat <<'EOF'
+Usage: .tools/cg <project> <symbol|area|status> "<query>"
+
+  symbol  codegraph query -p <project> "<query>"
+  area    codegraph explore -p <project> "<query>"  (may be slow for large indexes)
+  status  codegraph status <project>
+
+Examples:
+  .tools/cg imms symbol "UploadDataController"
+  .tools/cg ksyun area "OTA upgrade flow"
+  .tools/cg hcp status
+EOF
+}
+
+if [[ $# -lt 2 ]]; then
+  usage
+  exit 1
+fi
+
+project="$1"
+mode="$2"
+shift 2
+
+if [[ "$project" = /* ]]; then
+  project_path="$project"
+else
+  project_path="$root/$project"
+fi
+
+if [[ ! -f "$project_path/.codegraph/codegraph.db" ]]; then
+  echo "codegraph index not found: $project_path/.codegraph/codegraph.db" >&2
+  exit 1
+fi
+
+if ! command -v codegraph >/dev/null 2>&1; then
+  echo "codegraph CLI not found in PATH" >&2
+  exit 1
+fi
+
+case "$mode" in
+  symbol|query)
+    [[ $# -ge 1 ]] || { usage; exit 1; }
+    exec codegraph query -p "$project_path" "$*"
+    ;;
+  area|explore)
+    [[ $# -ge 1 ]] || { usage; exit 1; }
+    exec codegraph explore -p "$project_path" "$*"
+    ;;
+  status)
+    exec codegraph status "$project_path"
+    ;;
+  *)
+    usage
+    exit 1
+    ;;
+esac

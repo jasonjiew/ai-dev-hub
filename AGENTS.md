@@ -21,11 +21,11 @@
 - 选中项目后，先拿到它的文件列表，再只读列表里实际存在的 `AGENTS.md`、`README*`、工程清单和相关代码。不要按常见文件名逐个试读（R-06）。技术栈以工程文件为准，不按目录名推断。
   - 列表优先用宿主的目录/文件搜索工具；允许运行命令时也可用终端列一次（两层即可）。
   - 用户禁止运行命令且没有目录工具时，从已读文件（项目 AGENTS.md、调用链里的 import/require）推出下一个要读的文件。
-- 找代码时按下面的顺序做（[检索约定](workflows/code-search.md)）：
+- 找代码时按下面的顺序做（[检索约定](workflows/code-search.md)）。开始前先检查目标工程：`test -d <工程>/.codegraph && command -v codegraph`；两者都有时优先 Codegraph，并在结果中记一行 `codegraph: used (query/explore)` 或 `codegraph: not used (原因)`。薄封装见 `.tools/cg`。
   1. 业务词（中文菜单名、禅道标题）先换成模块和类名。看目标项目自己的 AGENTS.md 或项目内的 `docs/MODULES.md`（例如 `hcp/docs/MODULES.md`，不是框架根目录）里的模块索引，不要全仓搜中文。
-  2. 有 `codegraph_explore` 工具时，用它查符号、调用链和改动影响面，`projectPath` 传工作区根目录。每换一个类名、方法名就再查一次，不是只查一次。它返回的源码算已读过，同一段不要再读。
+  2. 已建索引且 CLI 可用时，符号/路由用 `codegraph query -p <工程> "<符号>"`；调用链/影响面用 `codegraph explore -p <工程> "<范围>"`（imms 索引较大，`explore` 可能超过 60 秒，优先 `query` 或后台运行）。有 `codegraph_explore` 工具时 `projectPath` 传目标工程目录。每换一个类名、方法名就再查一次，不是只查一次。它返回的源码算已读过，同一段不要再读。薄封装：`.tools/cg <工程> symbol|area|status ...`。
   3. 索引没命中，或者要找配置、SQL、文案、前端字符串时，再用搜索工具。命令行搜索用 `git -C <项目> grep -n`，限定目录或文件类型；不要用 `Get-ChildItem -Recurse | Select-String` 扫全仓，在 Windows 上一次要几分钟。
-  4. 工具不可用就直接搜索。不要自己安装插件或建索引（R-01）。
+  4. 索引或工具不可用就直接搜索。不要自己安装插件、初始化、同步或重建索引（R-01）。
 
 ## 2. 选场景
 

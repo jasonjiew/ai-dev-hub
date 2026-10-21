@@ -1,5 +1,32 @@
 # 工作流变更记录
 
+## 1.0.0-beta.2 — 2026-10-21
+
+- 项目计划 Skill 改为按实际工程调查、按功能模块生成三级 WBS，补充迁移/重构、协议版本兼容和数据迁移拆项；用户明确要求分析时，在计划表前提供简短说明。
+- Codegraph 按目标业务工程查询，区分符号检索 `query` 和调用链调查 `explore`；没有 MCP 时使用现有 CLI，并记录实际使用情况。Bash 薄封装 `.tools/cg` 随仓发布。
+- 新增可选的 `workflow.workspace.example.json`，补充工作区下载说明和 README 静态概览图。
+- 验证：31 项轻量单元测试通过；本次改动 Markdown 的 56 个本地链接、Skill frontmatter 关键字段、名单模板 JSON、Bash 封装语法和 Git 差异检查通过。四个业务工程的现有 Codegraph 索引已抽查查询命中。
+- 未运行模型评测、core-stages 全套回归、业务构建或无提示的任务流程模拟；上述检查不代表模型执行效果已验证。
+
+## 项目计划 Skill 通用化与功能级拆分 — 2026-10-21
+
+- `project-plan-writer` 去掉 hcp/hcp-boot-ui 等硬编码目标工程、技术栈、模块清单和文档路径；目标工程改由用户指定或按 AGENTS 选择，模块与版本从项目构建文件读取。
+- 计划改为功能模块优先：一级功能/二级子功能/三级具体迁移动作，单条 0.25–1.5 人天；新增迁移/重构模式、数据迁移拆项和功能数校验，避免按工程活动堆出虚高工时。
+- 代码调查按 AGENTS 的 codegraph-first 规则：CLI 可用时用 query/explore，并记录 `codegraph: used/not used`；同步更新检索约定、薄入口和示例。
+- 验证：Skill 文件结构、frontmatter 和相对链接检查通过；未运行模型评测或业务构建。
+
+## 工作区候选名单模板 — 2026-10-21
+
+- 新增 `workflow.workspace.example.json`，提供可选本机工程名单的格式示例；复制为 `workflow.workspace.json` 后生效。
+- README 使用步骤补充模板入口、候选范围和本机生效说明。
+- 验证：模板 JSON 解析通过；未运行模型评测或业务构建。
+
+## codegraph 检索规则对齐 — 2026-10-21
+
+- codegraph 索引改为按业务工程查询，`projectPath` 从工作区根目录改为目标工程目录。
+- 没有 MCP 时允许使用本机 CLI `codegraph explore -p <目标工程> "<查询>"`；明确不自行初始化、同步或重建索引。
+- 验证：hcp、hcp-ui、ksyun、imms 四个工程的现有索引已抽查查询命中；未运行模型评测或业务构建。
+
 ## 新增项目计划生成 Skill — 2026-10-21
 
 - 新增 `.agents/skills/project-plan-writer`：按团队 8 列模板生成项目计划，附团队拆解规律、估算规则、HCP 代码调查清单和 CSV→xlsx 脚本。

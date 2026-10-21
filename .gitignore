@@ -5,9 +5,10 @@
 !/.tools/
 !/workflows/
 
-# Only the pinned portable component is shared.
+# Share the pinned portable component and the Codegraph CLI wrapper.
 /.tools/*
 !/.tools/doc-tool/
+!/.tools/cg
 
 # Optional local project selection
 /workflow.workspace.json
