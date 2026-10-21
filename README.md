@@ -29,6 +29,8 @@
    └─ WORKFLOW.md              ← 通用研发标准
    ```
 
+   可选：需要固定 AI 的候选工程范围时，把 `workflow.workspace.example.json` 复制为 `workflow.workspace.json`，再按实际目录修改 `projects`（例如 `{"projects": ["api", "web"]}`）。名单只是候选范围，目录必须真实存在；该文件仅本机生效，不进入 Git，不需要时不要创建。
+
 3. 在已有的 AI 客户端中打开解压后的项目根目录，也就是同时包含 `AGENTS.md`、`POLICY.md`、`.agents/` 和 `.tools/` 的这一层，用对话或 Agent 模式提任务，例如：
 
    - “解释 api 工程的登录调用链，只读，不改代码。”
