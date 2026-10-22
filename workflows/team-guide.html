@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="AI Dev Hub 团队内部使用手册：准备工作空间、选择工程、描述任务和核对交付结果。">
+  <title>AI Dev Hub · 团队使用手册</title>
+  <style>
+    :root { --ink:#15243a; --muted:#5b6c80; --line:#dbe4ed; --paper:#fff; --canvas:#f4f7fb; --nav:#102338; --blue:#1768a8; --blue-light:#e8f3fb; --teal:#087f72; --teal-light:#e6f6f2; --amber:#9b6500; --amber-light:#fff5dc; --shadow:0 12px 38px rgba(19,42,66,.07); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--canvas); color:var(--ink); font:16px/1.75 "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; }
+    a { color:var(--blue); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid #77bbee; outline-offset:3px; border-radius:4px; }
+    .skip { position:absolute; left:-9999px; top:8px; z-index:20; background:#fff; padding:8px 12px; }
+    .skip:focus { left:8px; }
+    .layout { display:grid; grid-template-columns:250px minmax(0,1fr); min-height:100vh; }
+    .sidebar { position:sticky; top:0; height:100vh; overflow:auto; background:var(--nav); color:#d9e8f5; padding:30px 20px; }
+    .brand { display:flex; align-items:center; gap:12px; margin:0 8px 36px; color:#fff; font-size:18px; font-weight:750; letter-spacing:.02em; }
+    .mark { width:34px; height:34px; display:grid; place-items:center; border-radius:10px; background:#33a5d5; color:#082239; font-weight:850; }
+    .side-label { margin:0 12px 10px; color:#89a8bf; font-size:12px; letter-spacing:.12em; }
+    .sidebar nav a { display:block; padding:9px 12px; margin:2px 0; border-radius:8px; color:#d7e4ef; font-size:14px; }
+    .sidebar nav a:hover, .sidebar nav a.active { color:#fff; background:#244662; text-decoration:none; }
+    .side-note { border-top:1px solid #36536c; margin:28px 8px 0; padding-top:18px; color:#a9c0d1; font-size:12px; line-height:1.7; }
+    .side-note a { color:#a9dfff; }
+    main { width:min(100%, 1120px); margin:0 auto; padding:40px clamp(22px,5vw,70px) 68px; }
+    .hero { position:relative; overflow:hidden; background:linear-gradient(130deg,#eaf5fb 0%,#fff 58%,#e9f7f2 100%); border:1px solid #d7e8ee; border-radius:22px; padding:clamp(28px,5vw,54px); box-shadow:var(--shadow); }
+    .hero::after { content:""; position:absolute; width:330px; height:330px; right:-135px; top:-155px; border-radius:50%; border:56px solid rgba(42,145,191,.08); pointer-events:none; }
+    .eyebrow { margin:0 0 10px; color:var(--teal); font-size:12px; font-weight:800; letter-spacing:.13em; }
+    h1 { margin:0 0 14px; font-size:clamp(30px,4vw,46px); line-height:1.2; letter-spacing:-.04em; }
+    .lead { margin:0; max-width:680px; color:#415b70; font-size:18px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:8px 16px; border:1px solid #b8d6e8; border-radius:9px; color:#13527c; background:#fff; font-weight:650; font-size:14px; }
+    .button.primary { color:#fff; background:var(--blue); border-color:var(--blue); }
+    .button:hover { text-decoration:none; filter:brightness(.96); }
+    .hero-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
+    .hero-tags span { border-radius:99px; padding:4px 11px; background:#fff; border:1px solid #dce8ee; color:#46637a; font-size:12px; }
+    section { scroll-margin-top:24px; margin-top:54px; }
+    .section-head { margin-bottom:20px; }
+    .section-head .number { display:inline-block; margin-bottom:6px; color:var(--teal); font-size:12px; font-weight:850; letter-spacing:.1em; }
+    h2 { margin:0 0 8px; font-size:clamp(23px,3vw,29px); line-height:1.3; letter-spacing:-.02em; }
+    h3 { margin:0 0 9px; font-size:17px; line-height:1.4; }
+    p { margin:0 0 12px; }
+    .sub { color:var(--muted); max-width:780px; }
+    .grid { display:grid; gap:14px; }
+    .steps { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .card { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:22px; box-shadow:var(--shadow); }
+    .step-num { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:9px; background:var(--blue-light); color:var(--blue); font-size:14px; font-weight:800; margin-bottom:14px; }
+    .card p:last-child { margin-bottom:0; }
+    .card small { color:var(--muted); }
+    .path { margin:18px 0 0; padding:18px 20px; border:1px solid #d5e2eb; border-radius:12px; background:#f8fbfd; color:#274156; overflow:auto; font:13px/1.65 Consolas, "Cascadia Code", monospace; }
+    .note { display:flex; gap:12px; border:1px solid #c8e6dc; background:var(--teal-light); border-radius:12px; padding:16px 18px; margin-top:18px; color:#215449; }
+    .note strong { white-space:nowrap; color:#0a7164; }
+    .repo-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:var(--shadow); }
+    table { width:100%; border-collapse:collapse; min-width:620px; }
+    th, td { text-align:left; vertical-align:top; padding:13px 16px; border-bottom:1px solid #e6ecf1; }
+    th { color:#436078; background:#f7fafc; font-size:13px; font-weight:800; }
+    tr:last-child td { border-bottom:0; }
+    td:first-child { width:110px; font-weight:750; color:#314a5f; }
+    .hint { color:var(--muted); font-size:13px; margin-top:10px; }
+    .formula { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:10px 0 18px; }
+    .formula span { background:#e8f3fb; color:#125d91; border-radius:8px; padding:5px 10px; font-weight:700; font-size:13px; }
+    .formula b { color:#8ba1b2; }
+    .prompt { border:1px solid var(--line); border-radius:14px; background:#fff; overflow:hidden; box-shadow:var(--shadow); margin:14px 0; }
+    .prompt-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px; border-bottom:1px solid #e6ecf1; background:#f8fbfd; }
+    .prompt-head strong { font-size:14px; }
+    .copy { border:1px solid #bdd5e4; border-radius:7px; color:#1a608e; background:#fff; padding:5px 10px; font:inherit; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; }
+    .copy:hover { background:var(--blue-light); }
+    .prompt pre { white-space:pre-wrap; word-break:break-word; margin:0; padding:16px 18px; color:#263f52; font:14px/1.75 Consolas, "Microsoft YaHei", monospace; }
+    .task-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .task-grid .card { box-shadow:none; }
+    .task-grid code { color:#0c608a; }
+    .card ol { margin:8px 0 0; padding-left:22px; }
+    .card li { margin:5px 0; }
+    .flow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin:22px 0; }
+    .flow div { border-radius:10px; padding:14px 10px; background:#e9f3f9; color:#145b88; text-align:center; font-weight:750; font-size:13px; }
+    .flow div:nth-child(3) { background:#e5f4ee; color:#087569; }
+    .flow div:nth-child(5) { background:#fff1d2; color:#8c5a00; }
+    .status-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+    .status { border:1px solid var(--line); border-radius:10px; background:#fff; padding:12px; min-height:104px; }
+    .status code { display:block; font-size:12px; font-weight:800; margin-bottom:5px; }
+    .status span { color:var(--muted); font-size:12px; line-height:1.55; display:block; }
+    .status.good code { color:#087669; } .status.bad code { color:#b13d43; } .status.wait code { color:#9d6800; }
+    .warning { margin-top:18px; padding:17px 19px; border-left:4px solid #e0a72b; border-radius:0 10px 10px 0; color:#674c18; background:var(--amber-light); }
+    details { border:1px solid var(--line); border-radius:11px; background:#fff; padding:0 16px; margin:9px 0; }
+    summary { cursor:pointer; padding:13px 2px; font-weight:700; }
+    details p { color:var(--muted); padding:0 2px 13px; margin:0; }
+    footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+    footer a { margin-right:14px; }
+    @media (max-width:900px) { .layout { display:block; } .sidebar { position:static; height:auto; padding:15px 20px; } .brand { margin:0 0 8px; } .side-label,.side-note { display:none; } .sidebar nav { display:flex; gap:4px; overflow:auto; } .sidebar nav a { flex:none; white-space:nowrap; padding:6px 10px; } main { padding:24px 18px 50px; } .steps { grid-template-columns:1fr; } .status-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (max-width:640px) { body { font-size:15px; } .hero { border-radius:16px; } .task-grid { grid-template-columns:1fr; } .flow { grid-template-columns:repeat(2,minmax(0,1fr)); } .status-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .note { display:block; } .note strong { display:block; margin-bottom:3px; } }
+    @media print { body { background:#fff; font-size:12px; } .sidebar,.hero-actions,.copy { display:none!important; } .layout { display:block; } main { width:100%; padding:0; } .hero,.card,.prompt,.repo-wrap { box-shadow:none; } section { margin-top:25px; break-inside:avoid; } a { color:inherit; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="手册导航">
+      <div class="brand"><span class="mark" aria-hidden="true">A</span><span>AI Dev Hub</span></div>
+      <p class="side-label">团队使用手册</p>
+      <nav>
+        <a href="#start">01　准备工作空间</a>
+        <a href="#projects">02　选择业务工程</a>
+        <a href="#first-task">03　完成第一个任务</a>
+        <a href="#scenarios">04　任务怎么说清楚</a>
+        <a href="#platform">05　平台端怎么用</a>
+        <a href="#pc">06　PC 端怎么用</a>
+        <a href="#android">07　Android 端怎么用</a>
+        <a href="#without">08　不用 Hub 会怎样</a>
+        <a href="#result">09　怎么看交付结果</a>
+        <a href="#help">10　遇到问题</a>
+      </nav>
+      <p class="side-note">本页可离线打开。规则以当前工作空间的 <a href="../POLICY.md">POLICY.md</a> 和 <a href="../AGENTS.md">AGENTS.md</a> 为准。</p>
+    </aside>
+
+    <main id="content">
+      <header class="hero">
+        <p class="eyebrow">AI DEV HUB / 团队内部</p>
+        <h1>从打开目录到交付一个任务</h1>
+        <p class="lead">把业务仓放进同一个工作空间，告诉 AI 你要改什么、能做什么、怎样算完成。小任务直接做，复杂任务再补需要的文档和证据。</p>
+        <div class="hero-actions"><a class="button primary" href="#start">开始使用</a><a class="button" href="team-guide.md">语雀导入版 Markdown</a><a class="button" href="../README.md">查看 README</a></div>
+        <div class="hero-tags"><span>按任务选仓</span><span>按需加载 Skills</span><span>结果有据可查</span></div>
+      </header>
+
+      <section id="start" aria-labelledby="start-title">
+        <div class="section-head"><span class="number">01 / SETUP</span><h2 id="start-title">准备工作空间</h2><p class="sub">基础使用不需要先安装流程工具。准备 Hub 和这次任务要用的业务仓即可。</p></div>
+        <div class="grid steps">
+          <div class="card"><span class="step-num">1</span><h3>拿到完整 Hub</h3><p>从<a href="http://192.168.0.242:8899/application/ai/ai-dev-hub">内网项目页</a>下载 ZIP 并完整解压。保留 <code>.agents/</code>、<code>.claude/</code>、<code>.tools/</code>、<code>workflows/</code>。</p></div>
+          <div class="card"><span class="step-num">2</span><h3>放入业务仓</h3><p>把这次用到的工程克隆到 Hub 根目录第一层；各仓保留自己的 <code>.git</code>。只做 hcp 后端任务，就先放 hcp。</p></div>
+          <div class="card"><span class="step-num">3</span><h3>打开父目录</h3><p>在 Codex 或 Claude Code 打开同时包含 <code>AGENTS.md</code>、<code>POLICY.md</code> 的目录，然后用对话描述任务。</p></div>
+        </div>
+        <pre class="path" aria-label="目录示例">ai-dev-hub-main/          ← 在 AI 客户端打开这里
+├─ AGENTS.md              ← 选工程、选场景
+├─ POLICY.md              ← 授权与红线
+├─ workflows/             ← 流程和技术栈规则
+├─ .agents/               ← 团队 Skills
+├─ hcp/                   ← 独立 Git 仓
+├─ hcp-boot-ui/           ← 独立 Git 仓
+└─ hcp-docs/              ← 需要正式文档时放入</pre>
+        <div class="note"><strong>先记住</strong><span>业务代码、分支和 MR 在各自业务仓；Hub 负责统一入口和方法。只需放入本次任务相关的工程。</span></div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="section-head"><span class="number">02 / PROJECTS</span><h2 id="projects-title">选择业务工程</h2><p class="sub">在任务里直接说工程名。下面是团队常用入口；不同工程可以一起放入，但 AI 应只读取本次选中的范围。</p></div>
+        <div class="repo-wrap"><table><thead><tr><th>方向</th><th>工程</th><th>适合的任务</th></tr></thead><tbody>
+          <tr><td>Windows PC</td><td><a href="http://192.168.0.242:8899/application/windows/somnus">somnus</a>、<a href="http://192.168.0.242:8899/application/windows/kmepms">kmepms</a></td><td>呼吸机数据、曲线与报告；生产配置、串口与设备验证。</td></tr>
+          <tr><td>Android</td><td><a href="http://192.168.0.242:8899/application/app/kmilight">kmilight</a></td><td>App 多模块、渠道、蓝牙/设备与真机任务。</td></tr>
+          <tr><td>Java + Web</td><td><a href="http://192.168.0.242:8899/application/cloud/hcp/hcp">hcp</a>、<a href="http://192.168.0.242:8899/application/cloud/hcp/individual-services/hcp-boot-ui">hcp-boot-ui</a></td><td>后端服务、Vue 管理端；接口变更需两仓分别验证。</td></tr>
+          <tr><td>正式文档</td><td><a href="http://192.168.0.242:8899/application/cloud/doc/hcp-docs">hcp-docs</a></td><td>需求说明书、详细设计等版本化文档。</td></tr>
+        </tbody></table></div>
+        <p class="hint">项目说明参考团队提供的 2026-10-21 GitLab 调研快照。技术版本、活跃分支和实际构建命令以目标仓当前配置为准。</p>
+      </section>
+
+      <section id="first-task" aria-labelledby="first-title">
+        <div class="section-head"><span class="number">03 / FIRST TASK</span><h2 id="first-title">完成第一个任务</h2><p class="sub">先用一个只读问题检查入口是否真的被客户端读到，再开始实际改动。</p></div>
+        <div class="prompt"><div class="prompt-head"><strong>首次只读校验</strong><button class="copy" type="button" data-copy="first-prompt" aria-label="复制首次只读校验示例">复制示例</button></div><pre id="first-prompt">请先读取本工作空间的 POLICY.md 和 AGENTS.md，说明 R-04 的含义、当前选中的工程和本任务要读取的规则。然后只读查看 hcp-boot-ui 的 package.json，告诉我有哪些构建脚本；不要修改文件或运行构建。</pre></div>
+        <p class="hint">如果没有放入 hcp-boot-ui，就把示例里的工程与文件换成你已经放入的业务仓。确认 AI 能读到入口、选对仓，再给真实任务。</p>
+        <div class="formula" aria-label="描述任务的四个要素"><span>工程</span><b>＋</b><span>目标</span><b>＋</b><span>允许范围</span><b>＋</b><span>验收方式</span></div>
+        <div class="prompt"><div class="prompt-head"><strong>实际任务示例</strong><button class="copy" type="button" data-copy="work-prompt" aria-label="复制实际任务示例">复制示例</button></div><pre id="work-prompt">请在 hcp-boot-ui 定位并修复「某页面分页后列表数据不更新」的问题。只修改相关前端代码，可以运行项目已有的相关测试。先说明现状和影响范围；完成后给出改动、实际运行的命令和结果。不要提交或推送。</pre></div>
+      </section>
+
+      <section id="scenarios" aria-labelledby="scenarios-title">
+        <div class="section-head"><span class="number">04 / WORKFLOW</span><h2 id="scenarios-title">常见任务怎么提</h2><p class="sub">任务越具体，AI 越容易选对仓与规则。下面的句子可替换业务对象后直接使用。</p></div>
+        <div class="grid task-grid">
+          <div class="card"><h3>只读调查</h3><p>“在 <code>hcp</code> 中解释某接口的调用链；只读，不改代码、不运行测试。”</p></div>
+          <div class="card"><h3>跨仓变更</h3><p>“先核对 <code>hcp</code> 与 <code>hcp-boot-ui</code> 的接口契约，再实现已确认的字段变化；两仓测试和联调分别报告。”</p></div>
+          <div class="card"><h3>Android 设备问题</h3><p>“调查 <code>kmilight</code> 某设备连接失败，先核对渠道、模块和真实设备条件；未做真机验证时标明待验。”</p></div>
+          <div class="card"><h3>Windows 桌面</h3><p>“在 <code>somnus</code> 或 <code>kmepms</code> 定位曲线、串口或打印问题；确认目标分支与环境，区分编译、样本校验和设备验收。”</p></div>
+        </div>
+        <div class="flow" aria-label="任务流程"><div>选仓与读现状</div><div>澄清关键缺口</div><div>人工定需求/设计</div><div>实现与验证</div><div>交付与验收</div></div>
+        <p>普通查询或小 Bug 不要求新建任务文件。需求变化较大时，按<a href="change.md">变更流</a>决定是否使用 OpenSpec；跨仓或中断续接可用<a href="task-contract.md">任务事实</a>记录来源和结果。公司正式文档按<a href="document.md">文档流</a>处理。</p>
+      </section>
+
+      <section id="platform" aria-labelledby="platform-title">
+        <div class="section-head"><span class="number">05 / PLATFORM</span><h2 id="platform-title">平台端：按项目边界处理</h2><p class="sub"><code>hcp</code> 是 Java 后端，<code>hcp-boot-ui</code> 是 Vue/TypeScript 管理端，<code>hcp-docs</code> 用于正式需求和设计文档。任务涉及哪一端就选择哪一端；接口联动时同时核对两端。</p></div>
+        <div class="grid task-grid">
+          <div class="card"><h3>怎么做</h3><ol><li>先确认当前分支、模块、接口或页面，以及仓库里实际存在的构建和测试脚本。</li><li>让 AI 找到调用链、字段含义、权限和兼容影响，再改动代码。</li><li>跨仓库变更先对齐接口契约，再分别验证后端、前端和实际联调。</li><li>正式文档只依据已确认的业务规则更新，并标出待确认项。</li></ol></div>
+          <div class="card"><h3>交付要看什么</h3><p><code>hcp</code> 的相关测试、服务运行与接口联调分开写；<code>hcp-boot-ui</code> 的静态检查、构建、页面行为分开写。一个仓库通过，不代表另一个仓库或真实接口已经通过。</p><p>本次只改前端时，后端可作为只读契约来源，避免无依据地扩大范围。</p></div>
+        </div>
+        <div class="prompt"><div class="prompt-head"><strong>例 1：先核对前后端字段（只读）</strong><button class="copy" type="button" data-copy="platform-read" aria-label="复制平台端只读示例">复制示例</button></div><pre id="platform-read">请只读检查 hcp 和 hcp-boot-ui 中“患者列表”页面的接口调用链。列出前端展示字段、后端响应字段和转换位置，说明可能影响的页面。先给出文件证据与修改建议，不改代码。此处页面名称只是示例，请以当前仓库实际内容为准。</pre></div>
+        <div class="prompt"><div class="prompt-head"><strong>例 2：修复管理端分页</strong><button class="copy" type="button" data-copy="platform-fix" aria-label="复制平台端修复示例">复制示例</button></div><pre id="platform-fix">在 hcp-boot-ui 当前分支中，某列表切换筛选条件后页码没有重置，导致有数据却显示空列表。请先定位状态更新和请求参数，再做最小范围修复。运行仓库现有的相关检查；说明是否实际打开页面验证。先不要修改 hcp，除非发现后端契约相关并能给出证据。</pre></div>
+        <p class="hint">跨端新增筛选项时，还要明确默认值、空值、旧客户端兼容及权限规则。完整跨端示例见 <a href="team-guide.md">Markdown 手册</a>。</p>
+      </section>
+
+      <section id="pc" aria-labelledby="pc-title">
+        <div class="section-head"><span class="number">06 / WINDOWS PC</span><h2 id="pc-title">PC 端：区分编译、输出和设备验收</h2><p class="sub"><code>somnus</code> 常涉及呼吸数据、曲线和报告；<code>kmepms</code> 常涉及生产流程、设备配置与串口交互。两个仓库的分支、依赖和验证条件分别核对。</p></div>
+        <div class="grid task-grid">
+          <div class="card"><h3>提供这些信息</h3><p>目标仓库和分支、Windows 环境、复现步骤、脱敏样本、期望结果与实际结果。曲线和打印问题可附截图或导出样例；外设问题补充设备型号和连接条件。</p></div>
+          <div class="card"><h3>按层验收</h3><p>先追踪数据或配置的流向，再做小范围修改。把静态检查、编译、软件内复现、打印/串口/设备验收分开报告。缺少硬件就标为待验证，不把编译成功写成设备通过。</p></div>
+        </div>
+        <div class="prompt"><div class="prompt-head"><strong>例 3：somnus 曲线与报告</strong><button class="copy" type="button" data-copy="pc-report" aria-label="复制 PC 报告示例">复制示例</button></div><pre id="pc-report">请在 somnus 当前目标分支中排查：同一份脱敏测试数据在界面曲线与导出报告中的时间轴刻度不一致。先定位数据处理、绘图和报告生成的位置。修复后运行可用的构建或测试；导出报告的视觉核对、打印机实测若没有环境，请单独列为未验证。</pre></div>
+        <div class="prompt"><div class="prompt-head"><strong>例 4：kmepms 串口配置</strong><button class="copy" type="button" data-copy="pc-device" aria-label="复制 PC 设备示例">复制示例</button></div><pre id="pc-device">请在 kmepms 中调查“重新打开设备配置页后串口参数显示旧值”的示例问题。先只读说明配置读取、保存与界面绑定的顺序，并给出复现步骤。确认根因后再修改相关模块；把本地构建与真实设备读写验证分开报告，不要假设设备已连接。</pre></div>
+      </section>
+
+      <section id="android" aria-labelledby="android-title">
+        <div class="section-head"><span class="number">07 / ANDROID</span><h2 id="android-title">Android 端：先定渠道与设备</h2><p class="sub"><code>kmilight</code> 是多模块 Android 项目，包含不同渠道和设备交互。目标渠道、构建变体、手机系统版本、设备型号要在任务里说清；具体构建命令以当前仓库配置为准。</p></div>
+        <div class="grid task-grid">
+          <div class="card"><h3>怎么做</h3><ol><li>确认现有渠道与模块；未知时先让 AI 只读列出，不猜构建命令。</li><li>提供复现路径、脱敏日志、期望和实际结果。</li><li>排查蓝牙、权限或生命周期时，核对目标 Android 版本的实际代码路径。</li></ol></div>
+          <div class="card"><h3>怎么验收</h3><p>把 Gradle 构建、模拟器行为、目标手机和外设联调写成不同结论。没有手机或外设时，报告准确的缺口和人工验收步骤。</p></div>
+        </div>
+        <div class="prompt"><div class="prompt-head"><strong>例 5：断线后状态仍显示已连接</strong><button class="copy" type="button" data-copy="android-ble" aria-label="复制 Android 蓝牙示例">复制示例</button></div><pre id="android-ble">请在 kmilight 中排查：某 Android 版本上蓝牙设备断开后，页面仍显示“已连接”。目标渠道和测试手机信息见我提供的复现记录。先找到连接回调、状态保存和页面订阅的位置，说明是否受权限或生命周期影响。只修改相关模块，运行该变体可用的检查；真机与外设验证未执行时不要写成通过。</pre></div>
+        <div class="prompt"><div class="prompt-head"><strong>例 6：只读比较渠道差异</strong><button class="copy" type="button" data-copy="android-flavor" aria-label="复制 Android 渠道示例">复制示例</button></div><pre id="android-flavor">请只读比较 kmilight 两个现有渠道中某登录入口的构建配置与代码分支，列出差异和可能影响。先确认仓库实际存在的渠道名称和构建任务，再建议验证矩阵；暂不修改文件。</pre></div>
+      </section>
+
+      <section id="without" aria-labelledby="without-title">
+        <div class="section-head"><span class="number">08 / COMPARISON</span><h2 id="without-title">不用 Hub，会怎样？</h2><p class="sub">仍可直接使用 AI 开发助手；开发者需要在每次任务或新会话中自行交代项目上下文，并检查下列环节有没有遗漏。这里不声称已测得效率或缺陷率变化。</p></div>
+        <div class="repo-wrap"><table><thead><tr><th>环节</th><th>直接用 AI 时要自己交代</th><th>使用 Hub 后仍要确认</th></tr></thead><tbody>
+          <tr><td>选仓与规则</td><td>仓库、分支、技术栈和团队约定。</td><td>AI 是否真的选对仓库并读到规则。</td></tr>
+          <tr><td>改动范围</td><td>哪些仓库/文件可改，哪些只读。</td><td>实际差异是否越界。</td></tr>
+          <tr><td>跨端协作</td><td>接口契约、默认值、兼容和两端验证。</td><td>业务规则与真实联调是否确认。</td></tr>
+          <tr><td>结果与续接</td><td>已运行、未运行、受阻项，以及新会话的任务背景。</td><td>记录是否对应当前代码和环境。</td></tr>
+        </tbody></table></div>
+        <div class="warning"><strong>举例：</strong>只说“把筛选项加上”，可能只改到页面，遗漏后端默认值或旧客户端兼容。只看 Android 构建结果，也无法知道目标手机的断线行为。Hub 提供检查路径，真实业务规则和设备验收仍要由团队确认。</div>
+      </section>
+
+      <section id="result" aria-labelledby="result-title">
+        <div class="section-head"><span class="number">09 / EVIDENCE</span><h2 id="result-title">怎么看交付结果</h2><p class="sub">要求 AI 分开说清“改了什么、实际查了什么、还有什么没完成”。这些状态对应单项检查，不代表整个任务自动验收。</p></div>
+        <div class="status-grid">
+          <div class="status good"><code>passed</code><span>本次执行，有证据支持通过。</span></div>
+          <div class="status bad"><code>failed</code><span>已观察到失败或不符合预期。</span></div>
+          <div class="status wait"><code>not-run</code><span>还没有执行，或结果不足以判通过。</span></div>
+          <div class="status wait"><code>blocked</code><span>已确认环境、报告等阻碍。</span></div>
+          <div class="status"><code>not-applicable</code><span>当前任务不适用，并说明理由。</span></div>
+        </div>
+        <div class="warning"><strong>最容易误判的三件事：</strong>编译成功不等于测试通过；后端通过不等于前端或联调通过；模拟器、Mock 或黄金样本通过不等于真机、打印或客户现场验收。</div>
+      </section>
+
+      <section id="help" aria-labelledby="help-title">
+        <div class="section-head"><span class="number">10 / HELP</span><h2 id="help-title">遇到问题</h2><p class="sub">先确认入口、范围和证据，再决定是否增加工具。</p></div>
+        <details><summary>AI 选错工程怎么办？</summary><p>在任务中明确写工程名与允许范围。候选工程太多时，把 <code>workflow.workspace.example.json</code> 复制为本机的 <code>workflow.workspace.json</code>，只填写实际存在的相对目录。名单只是候选范围，不是授权。</p></details>
+        <details><summary>AI 读不到 AGENTS.md 或显示乱码怎么办？</summary><p>先停止依赖自动路由，让团队核对客户端的合规文件访问方式，再重做上面的首次只读校验。文件存在和静态链接检查都不能证明客户端已加载规则。</p></details>
+        <details><summary>下一次会话怎么接着做？</summary><p>普通任务给出上次的目标、当前分支和未完成项。复杂任务带上已保存的<a href="task-contract.md#续接与旧证据">任务事实与证据</a>，重新检查代码、报告和环境是否变化；旧的 “passed” 不能直接沿用。</p></details>
+        <details><summary>什么时候需要 CodeGraph、OpenSpec 或 DocTool？</summary><p>大型代码检索可按需接入 CodeGraph；显著行为变化且项目采用 OpenSpec 时使用变更规格；公司正式 Word 文档才使用随仓 DocTool。它们都不是日常开工前置条件。安装、初始化和客户端配置变更按<a href="../POLICY.md">授权边界</a>处理。</p></details>
+        <footer><p>AI Dev Hub · 团队内部使用手册</p><a href="team-guide.md">Markdown 导入版</a><a href="../README.md">README</a><a href="../POLICY.md">授权边界</a><a href="../AGENTS.md">规则入口</a><a href="architecture.md">架构约定</a><a href="test-truth.md">测试真相</a></footer>
+      </section>
+    </main>
+  </div>
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(function (button) {
+      button.addEventListener('click', async function () {
+        var source = document.getElementById(button.dataset.copy);
+        if (!source) return;
+        try {
+          await navigator.clipboard.writeText(source.textContent.trim());
+          var old = button.textContent;
+          button.textContent = '已复制';
+          setTimeout(function () { button.textContent = old; }, 1800);
+        } catch (error) {
+          var range = document.createRange();
+          range.selectNodeContents(source);
+          var selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          button.textContent = '已选中，请复制';
+        }
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      var links = Array.from(document.querySelectorAll('.sidebar nav a'));
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          links.forEach(function (link) { link.classList.toggle('active', link.hash === '#' + entry.target.id); });
+        });
+      }, { rootMargin: '-20% 0px -65% 0px' });
+      document.querySelectorAll('main section[id]').forEach(function (section) { observer.observe(section); });
+    }
+  </script>
+</body>
+</html>
