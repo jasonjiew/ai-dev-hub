@@ -18,10 +18,20 @@
   - 有绝对路径、glob 或环境变量。
   - 目录越出根目录或不存在。
 - 文件缺失时，直接根据根目录第一层清单选择工程，不要求创建配置：排除点号开头的目录，以及框架目录 `workflows/`、本地资料 `reports/`、`evidence/`、`_work/`、`node_modules/`、`__pycache__/`；其余实际目录作为候选。用户已点名的工程优先；只有一个候选时可直接选中；多个候选且任务不能明确目标时才询问。目录链接解析后仍须位于当前根目录内。
-- 选中项目后，先拿到它的文件列表，再只读列表里实际存在的 `AGENTS.md`、`README*`、工程清单和相关代码。不要按常见文件名逐个试读（R-06）。技术栈以工程文件为准，不按目录名推断。
+- 选中业务项目后，先按 [进仓与文件保护](workflows/repository-entry.md) 核对本次 ref、活跃分支线索和编码，再拿该 ref 的文件列表。只读列表中存在的入口，顺序为 `AGENTS.md` → 相关 `docs/` → `README*` → `CLAUDE.md` / `GEMINI.md`；技术事实冲突以工程文件为准，授权仍以 POLICY 和本次用户指令为准。不按常见文件名逐个试读（R-06），不按目录名推断技术栈。
   - 列表优先用宿主的目录/文件搜索工具；允许运行命令时也可用终端列一次（两层即可）。
   - 用户禁止运行命令且没有目录工具时，从已读文件（项目 AGENTS.md、调用链里的 import/require）推出下一个要读的文件。
-- 找代码时按下面的顺序做（[检索约定](workflows/code-search.md)）。开始前先检查目标工程：`test -d <工程>/.codegraph && command -v codegraph`；两者都有时优先 Codegraph，并在结果中记一行 `codegraph: used (query/explore)` 或 `codegraph: not used (原因)`。薄封装见 `.tools/cg`。
+- 工程文件确认语言、框架和版本后，只加载命中的栈入口：Spring Boot / Spring Cloud 用 [java-cloud](workflows/stacks/java-cloud.md)（按实际 Java/Boot 版本核对兼容），遗留 WAR / Dubbo 用 [java-legacy](workflows/stacks/java-legacy.md)，Web 用 [web](workflows/stacks/web.md)，Android 用 [android](workflows/stacks/android.md)，.NET 桌面用 [dotnet-desktop](workflows/stacks/dotnet-desktop.md)，iOS 用 [ios](workflows/stacks/ios.md)。每份内的版本与架构分支独立选择；未知栈沿用通用流程并说明专项覆盖局限。新增入口时按 [框架扩展](workflows/framework-evolution.md#2-新增技术栈或架构变体) 维护路由，日常任务不加载扩展流程。
+- 栈入口命中信号（只决定读哪份入口，不代表授权或版本确认；只看文件名与声明，不读凭据文件）：
+  - `*.csproj`、`*.sln` 指向 .NET 桌面工程 → [dotnet-desktop](workflows/stacks/dotnet-desktop.md)。
+  - `Podfile` 或 `*.xcodeproj` → [ios](workflows/stacks/ios.md)。
+  - Gradle 文件与 `AndroidManifest.xml` 或 Android 插件同时存在 → [android](workflows/stacks/android.md)；只有 Gradle 文件不足以判定 Android。
+  - `package.json` 含 Vue、uni-app 相关依赖 → [web](workflows/stacks/web.md)；按 Vue3 管理端、Vue2 遗留前端、uni-app / 静态 H5 分段。
+  - `pom.xml` 为 WAR 打包，或存在 `web.xml`、Dubbo 依赖 → [java-legacy](workflows/stacks/java-legacy.md)。
+  - `pom.xml` 为 Spring Boot / Spring Cloud 且非 WAR 打包 → [java-cloud](workflows/stacks/java-cloud.md)；Java 版本以 POM 与目标仓为准。
+  - 多个信号同时命中：读取全部对应入口；入口之间的约定冲突时说明冲突并询问用户，不默认选一个。
+  - 没有命中：走通用流程，并说明专项覆盖局限。
+- 找代码时按下面的顺序做（[检索约定](workflows/code-search.md)）。开始前按当前 Shell 检查目标工程 `.codegraph` 目录和 `codegraph` 命令是否存在（PowerShell 用 Test-Path / Get-Command，Bash 用 test -d / command -v）；两者都有时优先 Codegraph，并在结果中记一行 `codegraph: used (query/explore)` 或 `codegraph: not used (原因)`。Bash 可选薄封装见 `.tools/cg`；其他 Shell 直接使用已有 CLI。
   1. 业务词（中文菜单名、禅道标题）先换成模块和类名。看目标项目自己的 AGENTS.md 或项目内的 `docs/MODULES.md`（例如 `hcp/docs/MODULES.md`，不是框架根目录）里的模块索引，不要全仓搜中文。
   2. 已建索引且 CLI 可用时，符号/路由用 `codegraph query -p <工程> "<符号>"`；调用链/影响面用 `codegraph explore -p <工程> "<范围>"`（imms 索引较大，`explore` 可能超过 60 秒，优先 `query` 或后台运行）。有 `codegraph_explore` 工具时 `projectPath` 传目标工程目录。每换一个类名、方法名就再查一次，不是只查一次。它返回的源码算已读过，同一段不要再读。薄封装：`.tools/cg <工程> symbol|area|status ...`。
   3. 索引没命中，或者要找配置、SQL、文案、前端字符串时，再用搜索工具。命令行搜索用 `git -C <项目> grep -n`，限定目录或文件类型；不要用 `Get-ChildItem -Recurse | Select-String` 扫全仓，在 Windows 上一次要几分钟。
@@ -40,11 +50,13 @@
 | 按评审意见修改（MR 评论、走读意见） | [WORKFLOW §处理评审意见](WORKFLOW.md#处理评审意见) | — |
 | 新需求、需求变化（还没成形） | [change §新需求](workflows/change.md#新需求) | — |
 | 根据需求生成项目计划、拆分开发任务、估工时 | [change §开发计划](workflows/change.md#开发计划) | [project-plan-writer](.agents/skills/project-plan-writer/SKILL.md) |
-| OpenSpec 变更：提案、按变更实现、校验、归档 | [change §OpenSpec](workflows/change.md#openspec) | — |
+| 采用或初始化 OpenSpec；变更提案、按变更实现、校验、归档 | [change §OpenSpec](workflows/change.md#openspec) | — |
 | 按已评审的需求或设计开发 | [change §开发实现](workflows/change.md#开发实现)，加 [WORKFLOW §改代码](WORKFLOW.md#改代码) | — |
 | 功能改进、性能优化 | [change §优化](workflows/change.md#功能改进与性能优化) | — |
 | 重构 | [change §重构](workflows/change.md#重构) | workspace-change-review |
 | 第三方或协议对接 | [change §对接](workflows/change.md#第三方与协议对接) | — |
+| 需求、设计、任务、实现与交付之间的衔接 | [change §需求到交付的衔接](workflows/change.md#需求到交付的衔接) | — |
+| 复杂任务跨会话续接，或一个目标跨多个仓 | [task-contract §续接与旧证据](workflows/task-contract.md#续接与旧证据)；多仓见 [§多仓协同](workflows/task-contract.md#多仓协同) | — |
 | 安全扫描整改 | [investigation §安全](workflows/investigation.md#安全整改) | threat-modeling（仅 L3） |
 | 按公司模板写需求说明书或详细设计 | [document §正式需求与详设](workflows/document.md#正式需求与详设) | requirement-doc-writer、design-doc-writer |
 | 文档维护、方案评审、故障报告、培训材料 | [document](workflows/document.md) 对应节 | 按文档类型选择 |
@@ -54,6 +66,7 @@
 | 复盘本会话的 AI 工作流（用户明确要求时） | — | [workflow-debug](.agents/skills/workflow-debug/SKILL.md) |
 
 - 一个任务涉及多个场景时，按实际需要组合，不给所有任务套完整流程。
+- 新需求、功能改进、重构和协议对接是否叠加 OpenSpec，按 [change §OpenSpec](workflows/change.md#openspec) 的适用条件判断。
 - 出现权限、隔离或敏感数据线索时，叠加 [WORKFLOW §安全分级](WORKFLOW.md#安全分级)。
 - 用户提到公司模板、开发准入、正式文档、缺陷回复或提交说明时，才读 [公司与项目约定](workflows/context/README.md)；其他任务不读。
 - 需要 Skill 时，直接读上表链接的 `SKILL.md`，不依赖客户端自动加载。

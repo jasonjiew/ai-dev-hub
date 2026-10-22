@@ -7,10 +7,6 @@ metadata:
   version: "2.1.0"
 ---
 
-# Claude 兼容入口
+方法唯一出处：[SKILL.md](../../../.agents/skills/threat-modeling/SKILL.md)。
 
-先遵循工作空间根目录的 [AGENTS.md](../../../AGENTS.md)。
-
-使用本专项方法时，读取并遵循 [权威 SKILL.md](../../../.agents/skills/threat-modeling/SKILL.md)。后续相对路径均以该权威文件所在目录为基准。
-
-本文件仅供 Claude 发现与加载入口；方法正文和参考资料只在 .agents/skills 维护。
+调用时读取该文件及当前场景需要的参考，不在此复制方法。

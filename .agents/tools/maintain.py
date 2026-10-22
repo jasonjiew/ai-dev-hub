@@ -1,0 +1,158 @@
+"""Check framework links, skill entrypoints and optional packaged runtime integrity.
+
+No installation or global configuration. `sync-clients --write` only updates the
+selected workspace's existing Claude compatibility layer from canonical skills.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def frontmatter(path):
+    text = path.read_text(encoding='utf-8-sig')
+    match = re.match(r'\A---\n(.*?)\n---(?:\n|$)', text, re.S)
+    if not match:
+        raise ValueError(f'{path.name}: missing YAML frontmatter')
+    for key in ('name', 'description'):
+        if not re.search(r'^' + key + r':\s*\S', match[1], re.M):
+            raise ValueError(f'{path.name}: missing {key}')
+    return match[0].rstrip() + '\n'
+
+
+def entries(root):
+    return sorted((root / '.agents/skills').glob('*/SKILL.md'))
+
+
+def require_framework(root):
+    if not root.is_dir() or not all((root / name).is_file() for name in ['POLICY.md', 'AGENTS.md', 'WORKFLOW.md']) or not entries(root):
+        raise ValueError('Selected root is not an AI Dev Hub workspace')
+
+
+def alias_text(source):
+    name = source.parent.name
+    return frontmatter(source) + f'\n方法唯一出处：[SKILL.md](../../../.agents/skills/{name}/SKILL.md)。\n\n调用时读取该文件及当前场景需要的参考，不在此复制方法。\n'
+
+
+def sync(root, write=False):
+    pending, writes = [], []
+    for source in entries(root):
+        target = root / '.claude/skills' / source.parent.name / 'SKILL.md'
+        if target.is_symlink() or any(p.is_symlink() or (hasattr(p, 'is_junction') and p.is_junction()) for p in [target.parent, target.parent.parent, root / '.claude']):
+            raise ValueError('Compatibility entries must be ordinary directories/files')
+        wanted = alias_text(source)
+        if not target.is_file() or target.read_text(encoding='utf-8-sig') != wanted:
+            pending.append(str(target.relative_to(root)))
+            writes.append((target, wanted))
+    if write:
+        for target, wanted in writes:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(wanted, encoding='utf-8', newline='\n')
+    return pending
+
+
+def markdown_files(root):
+    files = list(root.glob('*.md'))
+    for folder in ['workflows', '.agents/skills', '.agents/tools', '.claude/skills']:
+        files.extend((root / folder).rglob('*.md'))
+    files.append(root / '.tools/doc-tool/README.md')
+    return sorted(p for p in files if p.is_file())
+
+
+def anchors(content):
+    result, counts = set(), {}
+    content = re.sub(r'^```.*?^```[^\n]*', '', content, flags=re.M | re.S)
+    for heading in re.findall(r'^#{1,6}\s+(.+?)\s*#*$', content, re.M):
+        heading = re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', heading)
+        slug = re.sub(r'[^\w\- ]', '', heading.lower()).replace(' ', '-')
+        count = counts.get(slug, 0)
+        counts[slug] = count + 1
+        result.add(slug + (f'-{count}' if count else ''))
+    result.update(re.findall(r'<a\s+(?:id|name)=["\']([^"\']+)', content))
+    return result
+
+
+def check(root, bundle=False):
+    errors = []
+    files = markdown_files(root)
+    for path in files:
+        content = path.read_text(encoding='utf-8-sig')
+        content = re.sub(r'^```.*?^```[^\n]*', '', content, flags=re.M | re.S)
+        for target in re.findall(r'\[[^\]\n]*\]\(([^)\n]+)\)', content):
+            target, _, fragment = unquote(target.strip('<>')).partition('#')
+            if re.match(r'^[a-zA-Z][a-zA-Z0-9+.-]*:', target) or '<' in target:
+                continue
+            resolved = path.parent / target if target else path
+            if root.resolve() not in resolved.resolve().parents:
+                errors.append(f'{path.relative_to(root)}: link escapes framework root {target}')
+            elif not resolved.exists():
+                errors.append(f'{path.relative_to(root)}: broken file link {target}')
+            elif fragment and resolved.suffix == '.md' and fragment.lower() not in anchors(resolved.read_text(encoding='utf-8-sig')):
+                errors.append(f'{path.relative_to(root)}: broken heading link {target}#{fragment}')
+    for source in entries(root):
+        try:
+            header = frontmatter(source)
+            name = source.parent.name
+            if not re.search(r'^name:\s*' + re.escape(name) + r'\s*$', header, re.M):
+                errors.append(f'{name}: folder/name mismatch')
+            alias = root / '.claude/skills' / name / 'SKILL.md'
+            if not alias.is_file() or frontmatter(alias) != header or f'../../../.agents/skills/{name}/SKILL.md' not in alias.read_text(encoding='utf-8-sig'):
+                errors.append(f'{name}: compatibility metadata/route differs')
+            if 'license:' in header and not (source.parent / 'SOURCE.md').is_file():
+                errors.append(f'{name}: declared license without SOURCE.md')
+        except ValueError as exc:
+            errors.append(str(exc))
+    known = {p.parent.name for p in entries(root)}
+    for alias in (root / '.claude/skills').glob('*/SKILL.md'):
+        if alias.parent.name not in known:
+            errors.append(f'{alias.parent.name}: orphaned Claude entry')
+    manifest_count = 0
+    if bundle:
+        base = root / '.tools/doc-tool'
+        manifest = json.loads((base / 'bundle.json').read_text(encoding='utf-8-sig'))
+        for record in manifest['files']:
+            p = (base / record['path']).resolve()
+            if base.resolve() not in p.parents or not p.is_file():
+                errors.append('doc-tool: missing/outside manifest path ' + record['path'])
+                continue
+            data = p.read_bytes()
+            if len(data) != record['bytes'] or hashlib.sha256(data).hexdigest() != record['sha256']:
+                errors.append('doc-tool: manifest mismatch ' + record['path'])
+            manifest_count += 1
+    return {'kind': 'hub-maintenance', 'format_version': 1, 'ok': not errors,
+            'markdown_files': len(files), 'skills': len(known), 'bundle_files_checked': manifest_count,
+            'errors': errors, 'meaning': 'Static consistency only; external URLs, client behavior and binary functionality are not tested'}
+
+
+def main(argv=None):
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=ROOT)
+    sub = parser.add_subparsers(dest='command', required=True)
+    sub.add_parser('check').add_argument('--bundle', action='store_true')
+    sub.add_parser('sync-clients').add_argument('--write', action='store_true')
+    args = parser.parse_args(argv)
+    try:
+        root = args.root.resolve()
+        require_framework(root)
+        if args.command == 'check':
+            result = check(root, args.bundle)
+            code = 0 if result['ok'] else 1
+        else:
+            pending = sync(root, args.write)
+            result = {'changed' if args.write else 'would_change': pending}
+            code = 0
+    except (ValueError, OSError, KeyError) as exc:
+        result, code = {'error': str(exc)}, 2
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return code
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

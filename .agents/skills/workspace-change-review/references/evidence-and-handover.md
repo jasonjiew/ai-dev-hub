@@ -4,7 +4,7 @@
 
 ## 取证与独立审查
 
-需要时可用既有 [Git 取证脚本](../scripts/collect-git-evidence.ps1)，明确单仓库路径与已确认的 BaseRef；脚本只输出 JSON，不读 remote/文件正文、不构建/测试或写 Git。通过 Bash 显式调用已有 PowerShell 执行器；没有该环境时使用必要的只读 Git，不为此安装工具。警告保留为限制，不当作“干净”证明。
+需要时可用既有 [Git 取证脚本](../scripts/collect-git-evidence.ps1)，明确单仓库路径与已确认的 BaseRef；脚本只输出 JSON，不读 remote/文件正文、不构建/测试或写 Git。按当前 Shell 调用已有 PowerShell 执行器；没有该环境时使用必要的只读 Git，不为此安装工具。警告保留为限制，不当作“干净”证明。
 
 独立审查的触发和人员要求见 [父编码约定](../../../../WORKFLOW.md#改代码)；交接真实 diff、版本、调用契约、分支/等价表与执行边界。自查不构成独立审查，静态审查不替代运行验证。
 
