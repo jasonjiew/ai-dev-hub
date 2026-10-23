@@ -1,0 +1,6 @@
+session_auto_commit: false
+# Team distribution uses Skills in the main session; no installed hooks.
+codex:
+  dispatch_mode: inline
+context_injection:
+  max_file_bytes: 131072

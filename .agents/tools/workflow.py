@@ -428,7 +428,21 @@ def summary(path, facts):
     if not isinstance(facts, dict):
         facts = {}
     if path.parent.parent.name in ("tasks", "fault-reports") and path.parent.name != facts.get("task_id"):
-        errors.append("facts directory: canonical task directory must match task_id")
+        trellis_bound = False
+        if path.parent.parent.name == "tasks" and path.parent.parent.parent.name == ".trellis":
+            task_path = path.parent / "task.json"
+            try:
+                task = load_json(task_path)
+                binding = task.get("hub", {}) if isinstance(task, dict) else {}
+                trellis_bound = (isinstance(binding, dict) and binding.get("format_version") == 1
+                    and isinstance(task.get("id"), str) and bool(task["id"])
+                    and task.get("createdAt") == facts.get("date")
+                    and facts.get("task_id") == task["createdAt"] + "-" + task["id"]
+                    and path.parent.name == task["createdAt"][5:] + "-" + task["id"])
+            except (OSError, ValueError, TypeError, KeyError):
+                pass
+        if not trellis_bound:
+            errors.append("facts directory: canonical task directory must match task_id")
     extensions = facts.get("extensions", {})
     if isinstance(extensions, dict) and extensions.get("is_template") and "templates" not in path.parts:
         errors.append("template: cannot be promoted to a real task without replacing example facts")

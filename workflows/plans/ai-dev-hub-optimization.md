@@ -144,4 +144,4 @@ T02的范围选择已经收到，按第6节执行；T03/T04/T06/T07可直接在�
 - 已修正：task-contract 的框架迭代链接；AGENTS 增加栈入口命中信号表（显式映射，不引入 hook）与两条路由；六份栈入口的来源标注与未覆盖边界；change.md 的 OpenSpec 提示级输入、`tasks.md` 复选框格式和 `--yes`；framework-evolution 的续接/多仓路由行与措辞；C10 的过期表述；新增 C11 续接与多仓静态核对卡。
 - 未采纳：Trellis 式的 hook 注入、预算与刷新票据（需要宿主钩子，违反本期“不新增 hook”）；OpenSpec 的 context 作为强制检查（官方明确其为提示级）。
 - 新增 Skill：0。
-- 执行记录：[2026-10-22 执行报告](../../reports/ai-dev-hub-optimization-execution-2026-10-22.md)。
+- 历史执行报告未随当前工作区提供；现行职责与机制见[架构约定](../architecture.md)。

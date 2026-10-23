@@ -7,6 +7,6 @@ metadata:
   version: "2.1.0"
 ---
 
-方法唯一出处：[SKILL.md](../../../.agents/skills/threat-modeling/SKILL.md)。
+Load the canonical [SKILL.md](../../../.agents/skills/threat-modeling/SKILL.md).
 
-调用时读取该文件及当前场景需要的参考，不在此复制方法。
+Read its instructions and only the references needed for this task.

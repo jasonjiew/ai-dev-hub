@@ -1,5 +1,7 @@
 # 扩展与贡献指南
 
+成员使用 main；共享 Skill 在 .agents/skills 维护，维护者同步兼容入口后通过 MR 合入 main。项目专用 Skill 放在业务仓并在该仓入口列明，个人试用使用客户端原生个人目录；同名 Skill 不视作自动继承。任务局部数据在 .trellis/tasks，不提交到团队仓。
+
 本页面向希望补充团队经验、修改 Skill 或维护框架的成员。日常使用见[团队手册](workflows/team-guide.md)，已有维护原则见[文档流](workflows/document.md)和[框架迭代](workflows/framework-evolution.md)。操作授权仍以 [POLICY](POLICY.md) 和当前用户指令为准。
 
 普通成员使用框架不需要配置 AGY 或运行框架靶场。贡献者提供方法、案例与最小验证；维护者负责整体流程回归、兼容检查和发布。业务任务自身需要的测试仍由任务执行者完成。
@@ -76,7 +78,7 @@ description: 在用户要求核对脱敏样例数据的字段与约束时使用�
 
 显式读取只证明该调用方式可用。希望自然任务能选中 Skill 时，还要检查已有场景的引用：沿用现有流程接入，确需新增场景时由维护者修改根 `AGENTS.md` 的场景表。用新的会话验证自然请求是否命中，同时核对不相关任务是否误触发。
 
-`.claude/skills/` 是兼容薄入口，正文仍指向 `.agents/skills/`。在 Hub 根目录使用本机已有的 Python：
+`.claude/skills/` 与旧版 Antigravity 的 `.agent/skills/` 是生成的兼容薄入口，正文仍指向 `.agents/skills/`。在 Hub 根目录使用本机已有的 Python：
 
 ```text
 python -B .agents/tools/maintain.py sync-clients
@@ -84,7 +86,7 @@ python -B .agents/tools/maintain.py sync-clients --write
 python -B .agents/tools/maintain.py check
 ```
 
-第一条只预览，第二条写入兼容入口，第三条检查本地链接、元数据与入口一致性。写入后检查 diff，仅提交本次相关变化；不要手工复制第二份方法正文。缺少可用解释器或文件读不到时，记录阻碍，交维护者处理。
+第一条只预览，第二条写入兼容入口，第三条检查本地链接、元数据与入口一致性。写入后检查 diff，仅提交本次相关变化；不要手工复制第二份方法正文。缺少可用解释器时按 [Python 与降级](workflows/python-runtime.md)选择宿主已有环境；确实无法运行或文件读不到时记录具体阻碍。
 
 这些检查不证明客户端已加载。其他宿主按其真实加载方式验收，不因存在 Claude 入口就声称 AGY、Qoder 或其他客户端也通过。
 

@@ -4,6 +4,6 @@ description: "调查指定仓库的 Bug、失败测试或异常调用链，核�
 license: MIT
 ---
 
-方法唯一出处：[SKILL.md](../../../.agents/skills/workspace-bug-diagnosis/SKILL.md)。
+Load the canonical [SKILL.md](../../../.agents/skills/workspace-bug-diagnosis/SKILL.md).
 
-调用时读取该文件及当前场景需要的参考，不在此复制方法。
+Read its instructions and only the references needed for this task.

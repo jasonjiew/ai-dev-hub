@@ -36,19 +36,20 @@ def require_framework(root):
 
 def alias_text(source):
     name = source.parent.name
-    return frontmatter(source) + f'\n方法唯一出处：[SKILL.md](../../../.agents/skills/{name}/SKILL.md)。\n\n调用时读取该文件及当前场景需要的参考，不在此复制方法。\n'
+    return frontmatter(source) + f'\nLoad the canonical [SKILL.md](../../../.agents/skills/{name}/SKILL.md).\n\nRead its instructions and only the references needed for this task.\n'
 
 
 def sync(root, write=False):
     pending, writes = [], []
     for source in entries(root):
-        target = root / '.claude/skills' / source.parent.name / 'SKILL.md'
-        if target.is_symlink() or any(p.is_symlink() or (hasattr(p, 'is_junction') and p.is_junction()) for p in [target.parent, target.parent.parent, root / '.claude']):
-            raise ValueError('Compatibility entries must be ordinary directories/files')
-        wanted = alias_text(source)
-        if not target.is_file() or target.read_text(encoding='utf-8-sig') != wanted:
-            pending.append(str(target.relative_to(root)))
-            writes.append((target, wanted))
+        for client in ['.claude', '.agent']:
+            target = root / client / 'skills' / source.parent.name / 'SKILL.md'
+            if target.is_symlink() or any(p.is_symlink() or (hasattr(p, 'is_junction') and p.is_junction()) for p in [target.parent, target.parent.parent, root / client]):
+                raise ValueError('Compatibility entries must be ordinary directories/files')
+            wanted = alias_text(source)
+            if not target.is_file() or target.read_text(encoding='utf-8-sig') != wanted:
+                pending.append(str(target.relative_to(root)))
+                writes.append((target, wanted))
     if write:
         for target, wanted in writes:
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -58,10 +59,10 @@ def sync(root, write=False):
 
 def markdown_files(root):
     files = list(root.glob('*.md'))
-    for folder in ['workflows', '.agents/skills', '.agents/tools', '.claude/skills']:
+    for folder in ['workflows', '.agents/skills', '.agents/tools', '.claude/skills', '.agent', '.trellis/spec']:
         files.extend((root / folder).rglob('*.md'))
-    files.append(root / '.tools/doc-tool/README.md')
-    return sorted(p for p in files if p.is_file())
+    files += [root / '.tools/doc-tool/README.md', root / '.trellis/workflow.md', root / '.trellis/SOURCE.md']
+    return sorted(set(p for p in files if p.is_file()))
 
 
 def anchors(content):
@@ -100,33 +101,44 @@ def check(root, bundle=False):
             name = source.parent.name
             if not re.search(r'^name:\s*' + re.escape(name) + r'\s*$', header, re.M):
                 errors.append(f'{name}: folder/name mismatch')
-            alias = root / '.claude/skills' / name / 'SKILL.md'
-            if not alias.is_file() or frontmatter(alias) != header or f'../../../.agents/skills/{name}/SKILL.md' not in alias.read_text(encoding='utf-8-sig'):
-                errors.append(f'{name}: compatibility metadata/route differs')
+            for client in ['.claude', '.agent']:
+                alias = root / client / 'skills' / name / 'SKILL.md'
+                if not alias.is_file() or frontmatter(alias) != header or f'../../../.agents/skills/{name}/SKILL.md' not in alias.read_text(encoding='utf-8-sig'):
+                    errors.append(f'{name}: {client} compatibility metadata/route differs')
             if 'license:' in header and not (source.parent / 'SOURCE.md').is_file():
                 errors.append(f'{name}: declared license without SOURCE.md')
         except ValueError as exc:
             errors.append(str(exc))
     known = {p.parent.name for p in entries(root)}
-    for alias in (root / '.claude/skills').glob('*/SKILL.md'):
-        if alias.parent.name not in known:
-            errors.append(f'{alias.parent.name}: orphaned Claude entry')
+    for client in ['.claude', '.agent']:
+        for alias in (root / client / 'skills').glob('*/SKILL.md'):
+            if alias.parent.name not in known:
+                errors.append(f'{alias.parent.name}: orphaned {client} entry')
+    upstream_count = 0
+    upstream = root / '.trellis/upstream-manifest.json'
+    if upstream.is_file():
+        for record in json.loads(upstream.read_text(encoding='utf-8'))['files']:
+            path = (root / record['path']).resolve()
+            if root.resolve() not in path.parents or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != record['sha256']:
+                errors.append('trellis: packaged source differs: ' + record['path'])
+            upstream_count += 1
     manifest_count = 0
     if bundle:
         base = root / '.tools/doc-tool'
         manifest = json.loads((base / 'bundle.json').read_text(encoding='utf-8-sig'))
         for record in manifest['files']:
-            p = (base / record['path']).resolve()
-            if base.resolve() not in p.parents or not p.is_file():
+            path = (base / record['path']).resolve()
+            if base.resolve() not in path.parents or not path.is_file():
                 errors.append('doc-tool: missing/outside manifest path ' + record['path'])
                 continue
-            data = p.read_bytes()
-            if len(data) != record['bytes'] or hashlib.sha256(data).hexdigest() != record['sha256']:
+            raw = path.read_bytes()
+            if len(raw) != record['bytes'] or hashlib.sha256(raw).hexdigest() != record['sha256']:
                 errors.append('doc-tool: manifest mismatch ' + record['path'])
             manifest_count += 1
     return {'kind': 'hub-maintenance', 'format_version': 1, 'ok': not errors,
             'markdown_files': len(files), 'skills': len(known), 'bundle_files_checked': manifest_count,
-            'errors': errors, 'meaning': 'Static consistency only; external URLs, client behavior and binary functionality are not tested'}
+            'trellis_sources_checked': upstream_count, 'errors': errors,
+            'meaning': 'Static consistency only; client triggering, actual tool execution and business outcomes are not tested'}
 
 
 def main(argv=None):
