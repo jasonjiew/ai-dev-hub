@@ -1,6 +1,7 @@
 """Synthetic regression of evidence semantics; no child repository access."""
 
 import copy
+from datetime import datetime, timedelta, timezone
 import importlib.util
 import json
 from pathlib import Path
@@ -58,6 +59,24 @@ def final_facts():
     for stage in ("static_checks", "runtime_checks", "deployment", "customer_recovery"):
         facts["delivery"][stage] = {"status": "not-applicable", "check_ids": [], "reason": "Synthetic archival scenario; no software action"}
     return facts
+
+
+TRUTH = Path(__file__).resolve().parents[1] / "test_truth.py"
+TRUTH_SPEC = importlib.util.spec_from_file_location("test_truth", TRUTH)
+truth = importlib.util.module_from_spec(TRUTH_SPEC)
+TRUTH_SPEC.loader.exec_module(truth)
+SCOPE = {"role": "provider", "authority": "synthetic user quote", "prohibited": ["push"]}
+
+
+def repo(path):
+    return {"path": path, "head": None, "base": None, "diff_scope": None}
+
+
+def repo_stages(runtime, runtime_ids=(), reason="not in scope"):
+    stages = {name: {"status": "not-run", "check_ids": [], "reason": "not in scope"}
+              for name in ("static_checks", "runtime_checks", "deployment", "customer_recovery")}
+    stages["runtime_checks"] = {"status": runtime, "check_ids": list(runtime_ids), "reason": reason}
+    return stages
 
 
 class FactsTests(unittest.TestCase):
@@ -161,6 +180,12 @@ class FactsTests(unittest.TestCase):
                 facts["checks"][0]["case_counts"].update(total=total, skipped=skipped)
                 self.assert_rejected(facts, "zero/unknown executed cases")
 
+    def test_passed_with_skipped_cases_is_rejected(self):
+        facts = runtime_facts()
+        facts["checks"][0]["executed_cases"] = 2
+        facts["checks"][0]["case_counts"].update(total=3, skipped=1)
+        self.assert_rejected(facts, "passed with skipped cases")
+
     def test_test_failure_ignored_by_build_is_not_passed(self):
         facts = runtime_facts()
         facts["checks"][0]["case_counts"]["failures"] = 1
@@ -184,8 +209,104 @@ class FactsTests(unittest.TestCase):
         facts = runtime_facts()
         facts["checks"][0]["status"] = "not-run"
         facts["checks"][0]["reason"] = "prohibited"
+        facts["checks"][0]["case_counts"] = None
         self.assert_rejected(facts, "unexecuted state has executed cases")
         self.assert_rejected(facts, "not-run has an exit code")
+
+    def test_partial_run_with_observed_counts_is_not_run_and_consistent(self):
+        facts = runtime_facts()
+        facts["checks"][0].update(status="not-run", reason="2 of 3 executed, 1 skipped", executed_cases=2,
+                                  exit_code=0, case_counts={"total": 3, "failures": 0, "errors": 0, "skipped": 1})
+        facts["delivery"]["runtime_checks"] = {"status": "not-run", "check_ids": ["C1"], "reason": "partial"}
+        self.assertEqual([], workflow.validate_facts(facts))
+        facts["checks"][0]["executed_cases"] = 3
+        self.assertTrue(workflow.validate_facts(facts))
+
+    def test_repositories_need_mapped_checks_or_reason(self):
+        facts = runtime_facts()
+        facts["repositories"] = [repo("repo-a"), repo("repo-b")]
+        facts["extensions"] = {"repository_scopes": {"repo-a": dict(SCOPE), "repo-b": dict(SCOPE)},
+                               "check_repositories": {"C1": "repo-a"},
+                               "repository_delivery": {"repo-a": repo_stages("passed", ["C1"], None),
+                                                       "repo-b": repo_stages("not-run")}}
+        self.assert_rejected(facts, "repository repo-b: no check mapped")
+        facts["extensions"]["repository_scopes"]["repo-b"]["no_check_reason"] = "shared library checked via repo-a"
+        self.assert_rejected(facts, "runtime_checks: status must equal the repository aggregate (not-run)")
+        facts["extensions"]["repository_delivery"]["repo-b"] = repo_stages("not-applicable")
+        self.assertEqual([], workflow.validate_facts(facts))
+
+    def test_global_stage_cannot_pass_while_a_repository_is_not_run(self):
+        facts = runtime_facts()
+        facts["repositories"] = [repo("repo-a"), repo("repo-b")]
+        facts["extensions"] = {"repository_scopes": {"repo-a": dict(SCOPE), "repo-b": dict(SCOPE)},
+                               "check_repositories": {"C1": "repo-a"},
+                               "repository_delivery": {"repo-a": repo_stages("passed", ["C1"], None),
+                                                       "repo-b": repo_stages("not-run")}}
+        facts["extensions"]["repository_scopes"]["repo-b"]["no_check_reason"] = "shared library"
+        self.assert_rejected(facts, "runtime_checks: status must equal the repository aggregate (not-run)")
+
+    def test_repository_stage_check_must_belong_to_that_repository(self):
+        facts = runtime_facts()
+        facts["repositories"] = [repo("repo-a"), repo("repo-b")]
+        facts["extensions"] = {"repository_scopes": {"repo-a": dict(SCOPE), "repo-b": dict(SCOPE)},
+                               "check_repositories": {"C1": "repo-a"},
+                               "repository_delivery": {"repo-a": repo_stages("passed", ["C1"], None),
+                                                       "repo-b": repo_stages("passed", ["C1"], None)}}
+        self.assert_rejected(facts, "belongs to another repository")
+
+    def test_observed_counts_need_execution_source(self):
+        facts = runtime_facts()
+        facts["checks"][0].update(status="not-run", reason="partial", executed_cases=2, exit_code=0,
+                                  case_counts={"total": 3, "failures": 0, "errors": 0, "skipped": 1},
+                                  version=None, environment=None, method=None, source_ids=[])
+        facts["delivery"]["runtime_checks"] = {"status": "not-run", "check_ids": ["C1"], "reason": "partial"}
+        self.assert_rejected(facts, "executed result needs version/environment/method/sources")
+        facts["checks"][0].update(version="v1", environment="env", method="cmd", source_ids=["E1"])
+        facts["sources"][0]["type"] = "document"
+        self.assert_rejected(facts, "observed case counts need an execution source")
+
+    def test_repository_scope_shape_is_enforced(self):
+        facts = runtime_facts()
+        facts["repositories"] = [repo("repo-a")]
+        facts["extensions"] = {"repository_scopes": {"repo-a": "anything"}, "check_repositories": {"C1": "repo-a"}}
+        self.assert_rejected(facts, "repository_scopes.repo-a: expected")
+        facts["extensions"]["repository_scopes"] = {"repo-a": dict(SCOPE, prohibited="push")}
+        self.assert_rejected(facts, "prohibited: expected")
+        facts["extensions"]["repository_scopes"] = {}
+        self.assert_rejected(facts, "exactly one entry per repositories")
+
+    def test_repository_mapping_rejects_unknown_check_and_duplicate_path(self):
+        facts = runtime_facts()
+        facts["repositories"] = [repo("repo-a"), repo("repo-a")]
+        facts["extensions"] = {"repository_scopes": {"repo-a": dict(SCOPE)}, "check_repositories": {"C9": "repo-a"}}
+        self.assert_rejected(facts, "duplicate path")
+        facts["repositories"] = [repo("repo-a")]
+        self.assert_rejected(facts, "check_repositories C9: unknown check")
+
+    def test_parser_output_maps_to_facts_without_loss(self):
+        cases = (
+            ('<testsuite tests="3"><testcase name="x"/><testcase name="y"/><testcase name="z"><skipped/></testcase></testsuite>', "not-run"),
+            ('<testsuite tests="2"><testcase name="x"/><testcase name="y"/></testsuite>', "passed"),
+        )
+        for xml, expected in cases:
+            with self.subTest(expected=expected), tempfile.TemporaryDirectory() as tmp:
+                project = Path(tmp)
+                report = project / "svc/target/surefire-reports/TEST-a.xml"
+                report.parent.mkdir(parents=True)
+                report.write_text(xml, encoding="utf-8")
+                now = datetime.now(timezone.utc)
+                out = truth.evaluate(project, [report], "synthetic command", "synthetic environment",
+                                     "synthetic-v1", (now - timedelta(seconds=5)).isoformat(),
+                                     (now + timedelta(seconds=1)).isoformat(), 0, None)
+                self.assertEqual(expected, out["status"])
+                facts = runtime_facts()
+                facts["checks"][0].update(status=out["status"], reason=out["reason"],
+                                          executed_cases=out["executed_cases"], exit_code=out["exit_code"],
+                                          version="synthetic-code-revision", environment=out["environment"],
+                                          method=out["command"], case_counts=out["counts"])
+                facts["delivery"]["runtime_checks"] = {"status": out["status"], "check_ids": ["C1"],
+                                                       "reason": out["reason"]}
+                self.assertEqual([], workflow.validate_facts(facts))
 
     def test_version_and_evidence_are_required_for_passed(self):
         facts = runtime_facts()

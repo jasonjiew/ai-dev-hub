@@ -1,14 +1,10 @@
 ---
 name: project-plan-writer
-description: "按团队 8 列模板生成项目计划：功能模块三级 WBS、阶段、用户端、工作量、责任人和截止时间。目标工程由用户指定或按 AGENTS.md 选择，不预设项目/技术栈；默认只输出计划表，用户要求分析时先给简短分析。"
+description: "根据需求和现有代码，按团队 8 列项目计划模板生成可执行计划：功能模块三级 WBS、项目阶段、用户端、工作量、责任人和截止时间。用于用户要求出项目计划、拆开发任务、估工时、迁移/重构计划时。目标工程由用户指定或按 AGENTS.md 选择，不预设项目、技术栈或模块名；默认只输出计划表，用户要求分析时先给简短分析。"
 metadata:
   scope: workspace
 ---
 
-# Claude 兼容入口
+方法唯一出处：[SKILL.md](../../../.agents/skills/project-plan-writer/SKILL.md)。
 
-先遵循工作空间根目录的 [AGENTS.md](../../../AGENTS.md)。
-
-使用本专项方法时，读取并遵循 [权威 SKILL.md](../../../.agents/skills/project-plan-writer/SKILL.md)。后续相对路径均以该权威文件所在目录为基准。
-
-本文件仅供 Claude 发现与加载入口；方法正文和参考资料只在 .agents/skills 维护。
+调用时读取该文件及当前场景需要的参考，不在此复制方法。

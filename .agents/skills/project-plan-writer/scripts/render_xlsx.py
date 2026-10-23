@@ -3,6 +3,7 @@
 
 import argparse
 import csv
+import math
 import datetime as dt
 import sys
 from pathlib import Path
@@ -13,7 +14,7 @@ try:
     from openpyxl.utils import get_column_letter
 except ImportError:
     raise SystemExit(
-        "需要 openpyxl 才能生成 xlsx。可运行 `pip install openpyxl`；"
+        "需要 openpyxl 才能生成 xlsx。使用已有含 openpyxl 的运行环境；"
         "当前客户端不能运行 Python 时，直接输出 Markdown 或 CSV 计划表。"
     )
 
@@ -73,8 +74,8 @@ def read_rows(path):
                 value = float(effort)
             except ValueError:
                 raise SystemExit(f"第 {lineno} 行工作量 '{effort}' 不是数值，也不是待估/待定")
-            if value < 0:
-                raise SystemExit(f"第 {lineno} 行工作量为负数")
+            if not math.isfinite(value) or value < 0:
+                raise SystemExit(f"第 {lineno} 行工作量须为有限非负数")
         due = row[7]
         if due not in PLACEHOLDERS:
             try:
@@ -93,6 +94,7 @@ def build_workbook(rows, title, sheet_name):
 
     ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=last_col)
     title_cell = ws.cell(1, 1, title)
+    title_cell.data_type = "s"
     title_cell.font = Font(name="微软雅黑", size=14, bold=True, color="FFFFFF")
     title_cell.fill = PatternFill("solid", fgColor="2F5597")
     title_cell.alignment = Alignment(horizontal="center", vertical="center")
@@ -119,6 +121,8 @@ def build_workbook(rows, title, sheet_name):
                 except ValueError:
                     pass
             cell = ws.cell(r, c, cell_value)
+            if isinstance(cell_value, str):
+                cell.data_type = "s"  # Task text is data, never an Excel formula.
             cell.font = Font(name="微软雅黑", size=10)
             cell.alignment = Alignment(
                 horizontal="center" if c in (1, 2, 6, 7, 8) else "left",

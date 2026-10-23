@@ -56,7 +56,7 @@ def shape_errors(value, schema, definitions, location="$", errors=None):
         ref = schema["$ref"]
         if not ref.startswith("#/$defs/"):
             raise ValueError("Only local definitions are supported")
-        return shape_errors(value, definitions[ref.split("/")[-1]], definitions, location, errors)
+        shape_errors(value, definitions[ref.split("/")[-1]], definitions, location, errors)
     types = {"object": lambda x: isinstance(x, dict), "array": lambda x: isinstance(x, list),
              "string": lambda x: isinstance(x, str), "integer": lambda x: type(x) is int,
              "boolean": lambda x: type(x) is bool, "null": lambda x: x is None}
@@ -76,6 +76,9 @@ def shape_errors(value, schema, definitions, location="$", errors=None):
         if schema.get("additionalProperties") is False:
             for key in value.keys() - props.keys():
                 errors.append(f"{location}.{key}: unknown field; use extensions for scenario data")
+        if isinstance(schema.get("additionalProperties"), dict):
+            for key in value.keys() - props.keys():
+                shape_errors(value[key], schema["additionalProperties"], definitions, f"{location}.{key}", errors)
         for key in value.keys() & props.keys():
             shape_errors(value[key], props[key], definitions, f"{location}.{key}", errors)
     if isinstance(value, list):
@@ -99,6 +102,20 @@ def shape_errors(value, schema, definitions, location="$", errors=None):
     if type(value) is int and value < schema.get("minimum", value):
         errors.append(f"{location}: below minimum")
     return errors
+
+
+def aggregate_stage(states):
+    """Total stage verdict from repository states: failed wins, not-applicable is neutral."""
+    values = [s for s in states if s != "not-applicable"]
+    if not values:
+        return "not-applicable" if states else "not-run"
+    if "failed" in values:
+        return "failed"
+    if "blocked" in values:
+        return "blocked"
+    if all(v == "passed" for v in values):
+        return "passed"
+    return "not-run"
 
 
 def validate_facts(facts):
@@ -142,9 +159,18 @@ def validate_facts(facts):
                 errors.append(f"check {check['id']}: inconsistent case counts")
             if state == "passed" and (counts["failures"] or counts["errors"]):
                 errors.append(f"check {check['id']}: test failures/errors cannot be passed")
-        if state in ("passed", "failed"):
+            if state == "passed" and counts["skipped"]:
+                errors.append(f"check {check['id']}: passed with skipped cases; record the executed subset or use not-run")
+        if counts and (counts["failures"] or counts["errors"]) and state != "failed":
+            errors.append(f"check {check['id']}: known failures/errors require failed")
+        if state == "not-applicable" and (counts is not None or check["exit_code"] is not None or check["executed_cases"] not in (None, 0)):
+            errors.append(f"check {check['id']}: not-applicable cannot carry execution results")
+        observed = counts is not None
+        if state in ("passed", "failed") or observed:
             if not all(check[k] for k in ("version", "environment", "method", "source_ids")):
                 errors.append(f"check {check['id']}: executed result needs version/environment/method/sources")
+            if observed and not any(sources.get(s, {}).get("type") == "execution" for s in check["source_ids"]):
+                errors.append(f"check {check['id']}: observed case counts need an execution source")
         if state == "passed":
             if check["exit_code"] not in (0, None):
                 errors.append(f"check {check['id']}: passed with nonzero exit code")
@@ -152,10 +178,108 @@ def validate_facts(facts):
                 errors.append(f"check {check['id']}: runtime passed with zero/unknown executed cases")
         if state in ("not-run", "blocked", "not-applicable") and not check["reason"]:
             errors.append(f"check {check['id']}: state needs a reason")
-        if state in ("not-run", "blocked", "not-applicable") and check["executed_cases"] not in (0, None):
+        # State is the verdict. Without observed counts an unexecuted state must not carry
+        # execution fields; with observed counts (e.g. partial skip) they are checked above.
+        if state in ("not-run", "blocked", "not-applicable") and not observed and check["executed_cases"] not in (0, None):
             errors.append(f"check {check['id']}: unexecuted state has executed cases")
-        if state == "not-run" and check["exit_code"] is not None:
+        if state == "not-run" and not observed and check["exit_code"] is not None:
             errors.append(f"check {check['id']}: not-run has an exit code")
+    repos = facts["repositories"]
+    paths = [item["path"] for item in repos]
+    if len(paths) != len({os.path.normcase(os.path.normpath(p.replace("\\", "/"))) for p in paths}):
+        errors.append("repositories: duplicate path")
+    extensions = facts["extensions"]
+    scopes = extensions.get("repository_scopes", {})
+    mapping = extensions.get("check_repositories", {})
+    if not isinstance(scopes, dict) or not isinstance(mapping, dict):
+        errors.append("repository extensions: repository_scopes and check_repositories must be objects")
+        scopes, mapping = {}, {}
+    if not repos and (scopes or mapping):
+        errors.append("repository extensions require declared repositories")
+    if repos and set(scopes) != set(paths):
+        errors.append("repository_scopes: must have exactly one entry per repositories[].path")
+    for path, scope in scopes.items():
+        where = f"repository_scopes {path}"
+        if not isinstance(scope, dict):
+            errors.append(f"{where}: must be an object")
+            continue
+        for key in ("role", "authority"):
+            if not isinstance(scope.get(key), str) or not scope[key].strip():
+                errors.append(f"{where}: {key} is required")
+        prohibited = scope.get("prohibited")
+        if not isinstance(prohibited, list) or not all(isinstance(x, str) and x for x in prohibited):
+            errors.append(f"{where}: prohibited must be a list of non-empty strings")
+    covered = set()
+    for check_id, names in mapping.items():
+        if check_id not in checks:
+            errors.append(f"check_repositories {check_id}: unknown check")
+        names = names if isinstance(names, list) else [names]
+        if not names or any(not isinstance(p, str) or p not in paths for p in names):
+            errors.append(f"check_repositories {check_id}: unknown repository")
+        else:
+            covered.update(names)
+    for path in paths:
+        if path not in covered and not str(scopes.get(path, {}).get("no_check_reason") or "").strip():
+            errors.append(f"repository {path}: no check mapped; add check_repositories or no_check_reason")
+    if repos:
+        unmapped = sorted(set(checks) - set(mapping))
+        if unmapped:
+            errors.append("check_repositories: every check must map to a repository: " + ", ".join(unmapped))
+    # Legacy hand-maintained views are optional. New tasks only store check facts.
+    repo_delivery = extensions.get("repository_delivery")
+    if repo_delivery is not None:
+        if set(repo_delivery) != set(paths):
+            errors.append("repository_delivery: must have exactly one stage set per repositories[].path")
+        else:
+            for stage_name, kind in STAGE_KINDS.items():
+                if stage_name not in facts["delivery"]:
+                    continue
+                states, ids_union = [], set()
+                for path in paths:
+                    stage = repo_delivery[path].get(stage_name)
+                    where = f"repository_delivery {path}.{stage_name}"
+                    if stage is None:
+                        errors.append(f"{where}: status is required")
+                        continue
+                    ids = stage["check_ids"]
+                    expected_ids = {cid for cid, c in checks.items() if c["kind"] == kind and path in repository_names(mapping.get(cid))}
+                    if set(ids) != expected_ids:
+                        errors.append(f"{where}: include all matching checks; check belongs to another repository or is missing")
+                    if ids and stage["status"] != aggregate_stage([checks[c]["status"] for c in ids if c in checks]):
+                        errors.append(f"{where}: status contradicts recorded checks")
+                    if stage["status"] in ("passed", "failed") and not ids:
+                        errors.append(f"{where}: executed state needs check_ids")
+                    if stage["status"] in ("not-run", "blocked", "not-applicable") and not stage["reason"]:
+                        errors.append(f"{where}: state needs a reason")
+                    states.append(stage["status"])
+                    ids_union.update(ids)
+                expected = aggregate_stage(states)
+                if facts["delivery"][stage_name]["status"] != expected:
+                    errors.append(f"{stage_name}: status must equal the repository aggregate ({expected})")
+                if set(facts["delivery"][stage_name]["check_ids"]) != ids_union:
+                    errors.append(f"{stage_name}: check_ids must equal the union of repository check_ids")
+    if repos and repo_delivery is None:
+        views = repository_views(facts)
+        for stage_name in STAGE_KINDS:
+            if stage_name in facts["delivery"]:
+                expected = aggregate_stage([v[stage_name]["status"] for v in views.values()])
+                if facts["delivery"][stage_name]["status"] != expected:
+                    errors.append(f"{stage_name}: status must equal the repository aggregate ({expected})")
+    handoff = extensions.get("handoff", {})
+    for key in ("context_source_ids", "requirement_source_ids", "design_source_ids", "decision_source_ids"):
+        references({"source_ids": handoff.get(key, [])}, "handoff." + key)
+    for sid in handoff.get("decision_source_ids", []):
+        if sources.get(sid, {}).get("type") != "approval":
+            errors.append("handoff: decision sources must be approval records, not AI conclusions")
+    criteria = handoff.get("acceptance", [])
+    if len({c["id"] for c in criteria}) != len(criteria):
+        errors.append("handoff: duplicate acceptance IDs")
+    for criterion in criteria:
+        references(criterion, "acceptance " + criterion["id"])
+        if not criterion["source_ids"]:
+            errors.append("acceptance: criterion requires its requirement source")
+        if any(cid not in checks for cid in criterion["check_ids"]):
+            errors.append("acceptance: unknown check")
     impl = facts["delivery"]["implementation"]
     references(impl, "implementation")
     if impl["status"] in ("done", "partial") and not impl["source_ids"]:
@@ -179,14 +303,10 @@ def validate_facts(facts):
             errors.append(f"{stage_name}: include all recorded checks of this kind, not a selected subset")
         if stage["status"] in ("passed", "failed") and not linked:
             errors.append(f"{stage_name}: executed stage requires matching checks")
-        if stage["status"] == "passed" and any(x["status"] != "passed" for x in linked):
-            errors.append(f"{stage_name}: cannot promote failed/unexecuted checks")
-        if stage["status"] == "failed" and not any(x["status"] == "failed" for x in linked):
-            errors.append(f"{stage_name}: failed without a failed check")
+        if linked and not repos and stage["status"] != aggregate_stage([x["status"] for x in linked]):
+            errors.append(f"{stage_name}: status contradicts recorded checks; cannot promote failed/unexecuted checks")
         if stage["status"] in ("not-run", "blocked", "not-applicable") and not stage["reason"]:
             errors.append(f"{stage_name}: state needs a reason")
-        if stage["status"] in ("not-run", "not-applicable") and any(x["status"] != stage["status"] for x in linked):
-            errors.append(f"{stage_name}: unexecuted stage contradicts recorded checks")
     if any(x["kind"] == "document" for x in checks.values()) and "document_checks" not in facts["delivery"]:
         errors.append("document_checks: required when document checks are recorded")
     mode = facts["routing"]["report_mode"]
@@ -272,6 +392,37 @@ def validate_facts(facts):
     return errors
 
 
+def repository_names(value):
+    return value if isinstance(value, list) else ([value] if isinstance(value, str) else [])
+
+
+def repository_views(facts):
+    """Derived views, never a second writable source of task state."""
+    mapping = facts["extensions"].get("check_repositories", {})
+    result = {}
+    for repo in facts["repositories"]:
+        stages = {}
+        for name, kind in STAGE_KINDS.items():
+            linked = [c for c in facts["checks"] if c["kind"] == kind and repo["path"] in repository_names(mapping.get(c["id"]))]
+            exemption = facts["extensions"].get("repository_scopes", {}).get(repo["path"], {}).get("stage_exemptions", {}).get(name)
+            legacy = facts["extensions"].get("repository_delivery", {}).get(repo["path"], {}).get(name)
+            if not linked and legacy:
+                stages[name] = dict(legacy)
+                continue
+            stages[name] = {"status": aggregate_stage([c["status"] for c in linked]) if linked else ("not-applicable" if exemption else "not-run"),
+                            "check_ids": [c["id"] for c in linked],
+                            "reason": None if linked else (exemption or "No check recorded for this repository/stage; coverage not established")}
+        result[repo["path"]] = stages
+    return result
+
+
+def acceptance_views(facts):
+    checks = {c["id"]: c for c in facts["checks"]}
+    return [{"id": item["id"], "text": item["text"], "check_ids": item["check_ids"],
+             "status": aggregate_stage([checks[c]["status"] for c in item["check_ids"]])}
+            for item in facts["extensions"].get("handoff", {}).get("acceptance", [])]
+
+
 def summary(path, facts):
     errors = validate_facts(facts)
     if not isinstance(facts, dict):
@@ -281,11 +432,14 @@ def summary(path, facts):
     extensions = facts.get("extensions", {})
     if isinstance(extensions, dict) and extensions.get("is_template") and "templates" not in path.parts:
         errors.append("template: cannot be promoted to a real task without replacing example facts")
-    return {"schema_version": "1.0", "facts_path": str(path.resolve()),
+    return {"kind": "task-facts-summary", "format_version": 1, "schema_version": "1.0", "facts_path": str(path.resolve()),
             "facts_sha256": digest(path), "task_id": facts.get("task_id"),
             "facts_consistency": "failed" if errors else "passed", "errors": errors,
             "routing": facts.get("routing"), "delivery": facts.get("delivery"),
             "artifacts": facts.get("artifacts"),
+            "repository_delivery": repository_views(facts) if not errors else None,
+            "acceptance": acceptance_views(facts) if not errors else None,
+            "handoff": extensions.get("handoff") if isinstance(extensions, dict) else None,
             "open_todos": [x for x in facts.get("todos", []) if isinstance(x, dict) and x.get("status") != "closed"]
                           if isinstance(facts.get("todos", []), list) else [],
             "meaning": "Consistency only; no commands executed, no approval or recovery implied."}
@@ -296,7 +450,9 @@ def snapshot(root, rules):
     records = []
     for name in dict.fromkeys(paths):
         path = Path(name)
-        path = path if path.is_absolute() else root / path
+        path = (path if path.is_absolute() else root / path).resolve()
+        if root.resolve() not in path.parents:
+            raise ValueError("Rule snapshot path is outside the selected root")
         records.append({"path": name, "sha256": digest(path) if path.is_file() else None})
     return {"root": str(root.resolve()), "rule_snapshot": records,
             "meaning": "File snapshot only; not proof that a rule was loaded or authorization."}
@@ -320,7 +476,7 @@ def workspace_check(root=ROOT):
             if not isinstance(data, dict) or set(data) != {"projects"} or not isinstance(data["projects"], list):
                 issues.append('workflow.workspace.json: must be {"projects": [...]} with no other fields')
             else:
-                seen = set()
+                seen, resolved_paths = set(), set()
                 for item in data["projects"]:
                     if not isinstance(item, str) or not item.strip():
                         issues.append(f"project {item!r}: must be a non-empty string")
@@ -336,6 +492,10 @@ def workspace_check(root=ROOT):
                     if root.resolve() not in path.parents:
                         issues.append(f"project {item}: outside the workspace root")
                         continue
+                    if path in resolved_paths:
+                        issues.append(f"project {item}: duplicated resolved directory")
+                        continue
+                    resolved_paths.add(path)
                     projects.append({"name": item, "exists": path.is_dir(),
                                      "git": (path / ".git").exists(),
                                      "agents_md": (path / "AGENTS.md").is_file()})

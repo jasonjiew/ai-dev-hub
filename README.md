@@ -1,70 +1,100 @@
-# AI 研发工作空间
+# AI Dev Hub
 
-团队共用的 AI 研发工作空间：下载项目，放入工程，打开根目录即可提任务。
+> 团队内部的 AI 研发工作空间。打开一个父目录，按任务读取对应工程、规则和 Skills；业务代码、需求文档、构建与 Git 仍由各业务仓管理。
 
-## 为什么要用
-
-统一团队的 AI 工作方式，减少反复交代规范、改错工程，以及没验证就说“完成”的问题。
+[团队使用手册](workflows/team-guide.html) · [语雀导入版 Markdown](workflows/team-guide.md) · [团队介绍](workflows/team-promotion.html) · [规则入口](AGENTS.md) · [架构与职责](workflows/architecture.md) · [授权边界](POLICY.md)
 
 ![工作流概览：工程与任务 → 统一工作流 → 按需执行 → 清楚交付](.agents/assets/workflow-overview.svg)
 
-查询、开发、修 Bug、审查和写文档共用这一入口，具体方法按[任务场景](AGENTS.md#2-选场景)加载。
+## 能做什么
 
-## 使用
+- **少交代背景**：按任务选工程，读取该工程的规则、当前配置和对应技术栈入口。
+- **按需走流程**：查询、小 Bug 保持轻量；需求变化、正式文档、跨仓协作再使用相应流程或 Skill。
+- **说清结果**：把实现、测试、联调、部署和人工验收分开报告；没有运行的检查不会写成通过。
 
-1. [直接下载项目 ZIP](http://192.168.0.242:8899/application/ai/ai-dev-hub/-/archive/main/ai-dev-hub-main.zip)，完整解压到本地目录。下载入口也可从 [内网项目页](http://192.168.0.242:8899/application/ai/ai-dev-hub) 进入；日常使用直接下载主线项目即可，文档工具已经包含在项目中。
-2. 把业务工程放到根目录下，例如：
+AI Dev Hub 提供团队方法和辅助校验，不代替业务仓的构建工具、GitLab/CI、客户端权限或人工决策。详细边界见[架构约定](workflows/architecture.md)。
 
-   ```text
-   ai-dev-hub-main/            ← 解压后的项目根目录，打开这一层
-   ├─ api/                     ← 你的后端工程
-   ├─ web/                     ← 你的前端工程
-   ├─ project-docs/            ← 你的业务文档（如果有）
-   ├─ .agents/                 ← Skills 和维护工具
-   ├─ .claude/                 ← Claude 兼容入口
-   ├─ .tools/                  ← 随仓提供的文档工具运行组件
-   ├─ workflows/               ← 按任务加载的流程与公司约定
-   ├─ AGENTS.md                ← AI 入口
-   ├─ POLICY.md                ← 授权与红线
-   └─ WORKFLOW.md              ← 通用研发标准
-   ```
+## 快速开始
 
-   可选：需要固定 AI 的候选工程范围时，把 `workflow.workspace.example.json` 复制为 `workflow.workspace.json`，再按实际目录修改 `projects`（例如 `{"projects": ["api", "web"]}`）。名单只是候选范围，目录必须真实存在；该文件仅本机生效，不进入 Git，不需要时不要创建。
+1. 从[内网项目页](http://192.168.0.242:8899/application/ai/ai-dev-hub)获取完整工作空间；可以[下载主线 ZIP](http://192.168.0.242:8899/application/ai/ai-dev-hub/-/archive/main/ai-dev-hub-main.zip)并解压。保留 `.agents/`、`.claude/`、`.tools/` 和 `workflows/`。
+2. 把本次需要的**独立业务 Git 仓**放在父目录第一层。建议保留各仓的 `.git`，方便核对分支、diff 与证据；普通只读查询可以在没有 Git 元数据时进行，但无法据此证明版本和差异。
+3. 在 Codex 或 Claude Code 中打开**父目录**，即同时包含 `AGENTS.md`、`POLICY.md` 和 `WORKFLOW.md` 的目录。
+4. 第一次使用，先给一个只读任务，核对客户端确实读到入口和正确业务仓：
 
-3. 在已有的 AI 客户端中打开解压后的项目根目录，也就是同时包含 `AGENTS.md`、`POLICY.md`、`.agents/` 和 `.tools/` 的这一层，用对话或 Agent 模式提任务，例如：
+   > 请先读取本工作空间的 POLICY.md 和 AGENTS.md，说明 R-04 的含义、当前选中的工程和本任务要读取的规则。然后只读查看 hcp-boot-ui 的 package.json，告诉我有哪些构建脚本；不要修改文件或运行构建。
 
-   - “解释 api 工程的登录调用链，只读，不改代码。”
-   - “修复 web 工程的列表分页问题，允许修改代码和运行已有单测。”
-   - “按 project-docs 中已评审的需求，在 api 和 web 中实现。”
-   - “根据这个需求调研 hcp 和 hcp-boot-ui，按项目计划模板拆开发任务并估工时。”
+5. 之后直接描述真实任务，写清 **工程、目标、可操作范围、验收方式**。例如：“在 hcp-boot-ui 修复某页面的分页问题；可改前端代码并运行现有相关测试，先说明影响范围，最后给出实际结果。”
 
-完整保留项目随附的 `.agents/`、`.claude/`、`.tools/` 和 `workflows/`。项目名称和解压位置不限；无需配置环境变量、注册项目、安装插件或运行初始化脚本。AI 根据根目录清单和你的任务选择工程；不能确定目标时才询问。多个工程的代码和 Git 分别管理，父框架默认忽略放入的工程目录。
+业务仓按需放入，不要求一次准备全部项目。根目录当前可放置如下结构：
 
-## 文档工具
+```text
+ai-dev-hub-main/                 ← 在客户端打开这一层
+├─ AGENTS.md                     ← 选工程、选场景
+├─ POLICY.md                     ← 授权与红线
+├─ WORKFLOW.md                   ← 通用研发标准
+├─ .agents/                      ← 团队 Skills 与辅助工具
+├─ .claude/                      ← Claude Code 薄入口
+├─ .tools/                       ← 随附文档工具等组件
+├─ workflows/                    ← 场景与技术栈规则
+├─ hcp/                          ← 业务仓，各自保留 .git
+├─ hcp-boot-ui/                  ← 业务仓，各自保留 .git
+└─ hcp-docs/                     ← 需要正式文档时放入
+```
 
-仓库已包含 Windows 10/11 x64 的 DocTool 3.0.0 便携运行组件。项目 ZIP 完整解压后，AI 直接调用工作空间内的固定入口；无需单独下载工具、安装 Python、配置 PATH 或设置环境变量，也不需要运行初始化脚本。目录可整体搬到其他盘符或带空格的路径。
+候选工程较多时，可把 `workflow.workspace.example.json` 复制为本机的 `workflow.workspace.json`，将 `projects` 改成实际存在的相对目录，例如 `{"projects": ["hcp", "hcp-boot-ui", "hcp-docs"]}`。它只限定候选范围，不授予修改权限；不需要时无需创建。
 
-正式交付物的 Word 目录与页码刷新仍依赖本机 Microsoft Word；普通代码任务不使用它。组件版本和维护方法见 [.tools/doc-tool/README.md](.tools/doc-tool/README.md)，文档任务的调用与输出约定见 [文档工具链](workflows/context/company/document-toolchain.md)。
+## 团队常用工程
 
-## 客户端入口
+| 方向 | 工程 | 用在什么任务 |
+| --- | --- | --- |
+| Windows PC | [somnus](http://192.168.0.242:8899/application/windows/somnus)、[kmepms](http://192.168.0.242:8899/application/windows/kmepms) | 呼吸机数据、曲线/报告；生产配置、串口与设备验证 |
+| Android | [kmilight](http://192.168.0.242:8899/application/app/kmilight) | App 多模块、渠道、设备与真机任务 |
+| 云端 | [hcp](http://192.168.0.242:8899/application/cloud/hcp/hcp)、[hcp-boot-ui](http://192.168.0.242:8899/application/cloud/hcp/individual-services/hcp-boot-ui) | Java 后端与 Vue 管理端；跨仓变更要分别验证 |
+| 正式文档 | [hcp-docs](http://192.168.0.242:8899/application/cloud/doc/hcp-docs) | 需求说明书、详细设计等受控文档 |
 
-- 读取 AGENTS.md 的客户端：从根目录打开后使用。
-- Claude Code：根目录 CLAUDE.md 导入 AGENTS.md；.claude/skills 提供普通目录入口，按需读取 .agents/skills 权威方法，无需软链接或安装脚本。
+上表用于选仓，来源是团队提供的 [2026-10-21 GitLab 调研快照](workflows/context/stack-survey-evidence.md)；当前分支、版本、构建命令和项目约定始终以目标仓的实际文件为准。Windows、Android、Java 和 Web 的入口由 [AGENTS.md](AGENTS.md#1-选项目) 按实际工程信号加载。
 
-可先问 AI：“按本工作空间的 POLICY.md，R-04 是什么？”确认它读取了框架入口。客户端本身的访问权限仍由使用者配置。
+## 一次任务怎么走
 
-## 任务边界
+```text
+说明目标与边界 → AI 选仓并读取现状 → 澄清关键缺口 / 人工决策
+             → 按需实现 → 运行获准的验证 → 分仓说明结果与待办
+```
 
-每次说明目标工程、预期结果，以及允许修改、运行测试或提交的范围。规则见 [POLICY.md](POLICY.md)。框架规则是工作约定，不能替代客户端权限和人工评审。
+查询和小 Bug 用会话记录即可。复杂变更可按[变更流](workflows/change.md)使用 OpenSpec；跨会话、多仓或客户故障可按[任务事实](workflows/task-contract.md)保存来源、检查和下一步。正式需求、详设与故障报告按[文档流](workflows/document.md)选择公司 Skill。每个场景的入口见 [AGENTS.md](AGENTS.md#2-选场景)。
 
-- 普通查询、修复和审查按对应流程执行，不要求维护额外的任务表。
-- 公司模板、评审、缺陷回复和正式报告需要时才读 [公司与项目约定](workflows/context/README.md)。
-- 任务证据默认放根目录 evidence/，可重建产物放 _work/；二者由父仓忽略。
-- reports/ 集中保存本机找回的历史测试报告与推广 HTML，不加入框架 Git，也不参与工程发现。
+**结果只按实际证据写。** `passed` 为该检查的已验证通过，`failed` 为已观察失败，`not-run` 为未执行，`blocked` 为已确认的阻碍，`not-applicable` 为有理由的不适用。构建通过不等于测试通过，单仓通过不等于跨仓联调通过。详见[测试真相](workflows/test-truth.md)。
+
+## 可选能力准备
+
+基础流程不要求额外初始化。以下工具只在任务需要时接入，安装、项目初始化或更改客户端配置须符合 [POLICY R-01](POLICY.md#授权)。具体命令以官方文档和本机环境为准。
+
+<details>
+<summary>CodeGraph：已有大型工程的代码图检索</summary>
+
+维护者在获准环境按 [CodeGraph 官方说明](https://github.com/colbymchenry/codegraph#get-started)安装 CLI；对**需要索引的业务仓**运行 `codegraph init <业务仓目录>`。需要 MCP 时再按官方步骤执行 `codegraph install` 并核对客户端配置。索引建在各业务仓，父工作区没有总索引。未接入时按[检索约定](workflows/code-search.md)使用限定范围搜索。
+
+</details>
+
+<details>
+<summary>OpenSpec：复杂行为变更的规格与任务</summary>
+
+确认目标业务仓已采用 OpenSpec，或由维护者按 [OpenSpec 安装说明](https://github.com/Fission-AI/OpenSpec/blob/main/docs/installation.md)准备 Node.js、CLI，并在**目标业务仓**执行 `openspec init --tools <客户端 ID>`；客户端 ID 先用 `openspec init --help` 核实。初始化前核对已有生成文件及其影响，不在父工作区初始化。提案、实现、校验与归档时机见[变更流 §OpenSpec](workflows/change.md#openspec)。
+
+</details>
+
+<details>
+<summary>DocTool：公司 Word 文档</summary>
+
+仓库随附 Windows x64 便携组件；团队交付包使用前应按[组件说明](.tools/doc-tool/README.md)核对来源与完整性。正式 Word 的目录和页码刷新仍需要本机 Microsoft Word。普通代码任务无需调用。文档调用与输出见[文档工具链](workflows/context/company/document-toolchain.md)。
+
+</details>
 
 ## 维护
 
-- 授权边界改 POLICY.md，任务路由改 AGENTS.md，专项方法只维护 .agents/skills/，不用给不同客户端复制一套规则。
-- .agents/tools/ 是可选的事实校验与静态发现工具，日常开工不需要先运行。
-- 评测只由维护者在独立的 evaluation 分支中执行，不是使用主线的前置步骤。
-- 维护记录见 [CHANGELOG.md](CHANGELOG.md)，检索方法见 [代码检索约定](workflows/code-search.md)。
+- 团队规则改 `POLICY.md` / `AGENTS.md` / `WORKFLOW.md`；专项方法只维护 `.agents/skills/`，`.claude/skills/` 是兼容入口。具体职责见[架构约定](workflows/architecture.md)。
+- 辅助脚本见[工具说明](.agents/tools/README.md)，维护者可按[团队试点](workflows/validation-cards/team-pilot.md)运行静态检查、合成回归和真实任务验证。静态通过不证明客户端已加载，也不证明业务构建或设备验收。
+- 升级与本地定制按[框架迭代](workflows/framework-evolution.md)逐项合并；变更记录见[CHANGELOG.md](CHANGELOG.md)。父仓默认忽略放入的业务仓；它们的代码、分支和 MR 始终独立管理。
+- 如果客户端把入口显示为受控格式或乱码，暂停依赖该入口的自动路由，按团队合规方式核对文件访问并重做首次只读校验；不要把“文件存在”当作“客户端已读”。
+
+团队宣讲可用[团队介绍](workflows/team-promotion.html)。更具体的上手示例、常见任务和交付检查见[团队使用手册](workflows/team-guide.html) · [语雀导入版 Markdown](workflows/team-guide.md)。

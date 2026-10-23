@@ -37,7 +37,7 @@ metadata:
 ## 客户端适配
 
 - 方法只维护在 `.agents/skills/project-plan-writer/`；`.claude/skills/project-plan-writer/` 和 `agents/openai.yaml` 是薄入口，不是第二份方法。
-- Qoder/Claude 可直接发现；只读 `AGENTS.md` 的客户端按场景表读取本文件。没有自动 Skill 发现时，用户说“读取 project-plan-writer 的 SKILL.md”即可。
+- 客户端是否自动发现须以实际宿主验证为准；只读 `AGENTS.md` 的客户端按场景表读取本文件。没有自动 Skill 发现时，用户说“读取 project-plan-writer 的 SKILL.md”即可。
 - 不依赖特定 MCP 或子代理。代码调查按 [AGENTS.md §1](../../../AGENTS.md#1-选项目) 的检索顺序：先检查 `.codegraph` + `codegraph`，有则用 `query`/`explore`，无则限定范围用 Grep/Glob；在调查记录中写 `codegraph: used/not used`。
 - 输出默认 Markdown 表格。客户端不能运行 Python/openpyxl 时，直接输出 CSV 文本（首行 8 列），不强行生成 xlsx。
 - 不使用客户端专有 API、绝对路径或操作系统专有命令；脚本只依赖 Python 标准库和可选的 openpyxl。
@@ -97,7 +97,7 @@ metadata:
 ### 工作量和总数
 
 - 单条任务按 [估算规则](references/estimation.md) 取最可能值；不写区间。
-- 普通功能可参考 [团队历史中位数](references/team-patterns.md)，但不要把它当目标行数。
+- 普通功能可参考 [团队样例](references/team-patterns.md)，未提供统计样本时不称历史中位数，但不要把它当目标行数。
 - 迁移/重构用功能数校验：总人天通常在“功能数 × 0.75–1.5”附近；明显高于“功能数 × 2”时，检查是否把工程活动堆成了功能行；明显低于“功能数 × 0.5”时，检查是否漏了数据迁移、联调和测试支持。
 - 测试阶段（含 bug 修改/回归）按实际风险列，不强制接近开发工作量。
 
@@ -115,7 +115,7 @@ metadata:
 
 用户明确要求分析时，在表前加三段以内的“范围/映射/风险”，不新增列，不写长报告。
 
-需要 `.xlsx` 时，先确认输出路径，再把行写成 CSV 并运行：
+需要 `.xlsx` 时，沿用用户给定或工作区内合理的输出路径；仅关键路径不明时询问。把行写成 CSV 并运行：
 
 ```bash
 python "<skill>/scripts/render_xlsx.py" --input plan.csv --output plan.xlsx
