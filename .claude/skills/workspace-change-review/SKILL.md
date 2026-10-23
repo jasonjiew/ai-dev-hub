@@ -4,6 +4,6 @@ description: "只读审查指定仓库的实际差异，定位缺陷、兼容风
 license: "MIT AND Apache-2.0"
 ---
 
-方法唯一出处：[SKILL.md](../../../.agents/skills/workspace-change-review/SKILL.md)。
+Load the canonical [SKILL.md](../../../.agents/skills/workspace-change-review/SKILL.md).
 
-调用时读取该文件及当前场景需要的参考，不在此复制方法。
+Read its instructions and only the references needed for this task.

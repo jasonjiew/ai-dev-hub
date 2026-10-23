@@ -95,6 +95,7 @@
   </style>
 </head>
 <body>
+<aside style="padding:16px;background:#edf5ff;color:#183153;font:16px/1.7 sans-serif">当前使用：拉取 main → 项目放根目录 → AI 打开父目录 → 直接描述任务，Skills 自动接续。复杂任务由 AI 使用 .trellis 管理；成员无需初始化。<a href="../README.md">查看当前入口</a></aside>
   <a class="skip" href="#content">跳到正文</a>
   <div class="layout">
     <aside class="sidebar" aria-label="手册导航">
@@ -118,7 +119,7 @@
 
     <main id="content">
       <header class="hero">
-        <p class="eyebrow">AI DEV HUB / 团队内部</p>
+        <p class="eyebrow">AI DEV HUB / 1.0.0-beta</p>
         <h1>从打开目录到交付一个任务</h1>
         <p class="lead">把业务仓放进同一个工作空间，告诉 AI 你要改什么、能做什么、怎样算完成。小任务直接做，复杂任务再补需要的文档和证据。</p>
         <div class="hero-actions"><a class="button primary" href="#start">开始使用</a><a class="button" href="team-guide.md">语雀导入版 Markdown</a><a class="button" href="../README.md">查看 README</a></div>
@@ -128,7 +129,7 @@
       <section id="start" aria-labelledby="start-title">
         <div class="section-head"><span class="number">01 / SETUP</span><h2 id="start-title">准备工作空间</h2><p class="sub">基础使用不需要先安装流程工具。准备 Hub 和这次任务要用的业务仓即可。</p></div>
         <div class="grid steps">
-          <div class="card"><span class="step-num">1</span><h3>拿到完整 Hub</h3><p>从<a href="http://192.168.0.242:8899/application/ai/ai-dev-hub">内网项目页</a>下载 ZIP 并完整解压。保留 <code>.agents/</code>、<code>.claude/</code>、<code>.tools/</code>、<code>workflows/</code>。</p></div>
+          <div class="card"><span class="step-num">1</span><h3>拿到完整 Hub</h3><p>从<a href="http://192.168.0.242:8899/application/ai/ai-dev-hub">内网项目页</a>克隆或拉取 main；也可从<a href="releases/1.0.0-beta.md">当前 Release</a>下载 ZIP 并完整解压。保留 <code>.agents/</code>、<code>.claude/</code>、<code>.agent/</code>、<code>.trellis/</code>、<code>.tools/</code>、<code>workflows/</code>。</p></div>
           <div class="card"><span class="step-num">2</span><h3>放入业务仓</h3><p>把这次用到的工程克隆到 Hub 根目录第一层；各仓保留自己的 <code>.git</code>。只做 hcp 后端任务，就先放 hcp。</p></div>
           <div class="card"><span class="step-num">3</span><h3>打开父目录</h3><p>在 Codex 或 Claude Code 打开同时包含 <code>AGENTS.md</code>、<code>POLICY.md</code> 的目录，然后用对话描述任务。</p></div>
         </div>
@@ -232,10 +233,11 @@
         <div class="section-head"><span class="number">10 / HELP</span><h2 id="help-title">遇到问题</h2><p class="sub">先确认入口、范围和证据，再决定是否增加工具。</p></div>
         <details><summary>AI 选错工程怎么办？</summary><p>在任务中明确写工程名与允许范围。候选工程太多时，把 <code>workflow.workspace.example.json</code> 复制为本机的 <code>workflow.workspace.json</code>，只填写实际存在的相对目录。名单只是候选范围，不是授权。</p></details>
         <details><summary>AI 读不到 AGENTS.md 或显示乱码怎么办？</summary><p>先停止依赖自动路由，让团队核对客户端的合规文件访问方式，再重做上面的首次只读校验。文件存在和静态链接检查都不能证明客户端已加载规则。</p></details>
-        <details><summary>下一次会话怎么接着做？</summary><p>普通任务给出上次的目标、当前分支和未完成项。复杂任务带上已保存的<a href="task-contract.md#续接与旧证据">任务事实与证据</a>，重新检查代码、报告和环境是否变化；旧的 “passed” 不能直接沿用。</p></details>
+        <details><summary>下一次会话怎么接着做？</summary><p>说明继续哪个项目，或提供上次交付的任务路径。AI 读取当前任务材料和对应的本地 journal，多个匹配任务时只澄清目标；复杂实施任务由 AI 记录进展与下一步，成员无需手动初始化。续接时仍按<a href="task-contract.md#续接与旧证据">任务事实与证据</a>核对代码、报告和环境，旧的 “passed” 不能直接沿用。</p></details>
         <details><summary>什么时候需要 CodeGraph、OpenSpec 或 DocTool？</summary><p>大型代码检索可按需接入 CodeGraph；显著行为变化且项目采用 OpenSpec 时使用变更规格；公司正式 Word 文档才使用随仓 DocTool。它们都不是日常开工前置条件。安装、初始化和客户端配置变更按<a href="../POLICY.md">授权边界</a>处理。</p></details>
+        <details><summary>机器没有 Python，或新项目没有规范怎么办？</summary><p>AI 先选择宿主已有解释器，缺工具时在会话中读取当前材料并说明验证缺口，见<a href="python-runtime.md">Python 与降级</a>。新项目约定由相关代码和真实命令取证，见<a href="repository-entry.md#项目规范提炼">项目规范提炼</a>；关键需求按<a href="change.md#澄清">决策依赖逐轮澄清</a>，已确认决定直接沿用。</p></details>
         <details><summary>想补充团队经验或新增 Skill，怎么做？</summary><p>专项方法优先完善 <code>.agents/skills/</code> 中已有 Skill；项目命令和业务规则放在业务仓自己的说明里。成员提供脱敏案例与最小验证，维护者负责兼容检查、集中流程回归和发布，日常使用无需搭建 AGY 靶场。具体编写、调用、验证和提交步骤见<a href="../CONTRIBUTING.md">扩展与贡献指南</a>；业务任务自身的测试仍需按任务完成。</p></details>
-        <footer><p>AI Dev Hub · 团队内部使用手册</p><a href="team-guide.md">Markdown 导入版</a><a href="../README.md">README</a><a href="../POLICY.md">授权边界</a><a href="../AGENTS.md">规则入口</a><a href="architecture.md">架构约定</a><a href="test-truth.md">测试真相</a></footer>
+        <footer><p>AI Dev Hub 1.0.0-beta · 团队内部使用手册</p><a href="team-guide.md">Markdown 导入版</a><a href="../README.md">README</a><a href="../POLICY.md">授权边界</a><a href="../AGENTS.md">规则入口</a><a href="architecture.md">架构约定</a><a href="test-truth.md">测试真相</a></footer>
       </section>
     </main>
   </div>

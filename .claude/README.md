@@ -1,7 +1,9 @@
 # Claude 兼容入口
 
-根目录 CLAUDE.md 导入 AGENTS.md；skills/ 中的普通目录提供 Claude Skill 发现入口，路由到唯一的 .agents/skills 权威方法。无需软链接、安装脚本或系统权限修改。
+根目录 CLAUDE.md 导入 AGENTS.md。skills/ 由 maintain.py 从 .agents/skills 生成，保留 frontmatter 与权威正文链接。开工由 hub-start 接续；实施、检查和交付读取对应 Hub Skill。
 
-入口保留权威 Skill 的完整元数据，包括 workflow-debug 的 disable-model-invocation。维护元数据后同步对应入口；可选的 .agents/tools/workflow.py doctor 会检查一致性和路由。
+团队正文只维护在 .agents/skills；同一同步命令也生成 .agent/skills 的 Antigravity 入口。没有新增 Hook、符号链接、全局配置或客户端安装步骤。
 
-Claude 项目内 Skill 目录格式参见 [官方说明](https://code.claude.com/docs/en/skills)。
+维护后运行 sync-clients 和 check，并在实际客户端验证自然语言触发。文件和元数据一致只能证明静态接入。
+
+项目级 Skills 参见 [Claude 官方说明](https://code.claude.com/docs/en/skills)。

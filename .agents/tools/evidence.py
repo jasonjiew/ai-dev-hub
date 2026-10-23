@@ -137,6 +137,28 @@ def workflow_module():
     return module
 
 
+def binding_gaps(root, facts, receipt, require_revisions=True):
+    """Reuse the same report/revision binding for Trellis and legacy resume."""
+    gaps = []
+    for repo in facts['repositories']:
+        name = local(root, repo['path']).relative_to(root).as_posix()
+        record = receipt['repositories'].get(name)
+        if record is None and not require_revisions and not (local(root, repo['path']) / '.git').exists():
+            continue  # File-only evidence is valid only when the project has no Git metadata.
+        if not record or not repo['head'] or record['head'] != repo['head']:
+            gaps.append('Repository revision is not bound: ' + name)
+    for source in facts['sources']:
+        if source['sha256']:
+            name = source['locator'].split('#', 1)[0]
+            if receipt['files'].get(name) != source['sha256']:
+                gaps.append('Source digest is not bound: ' + source['id'])
+    sources = {source['id']: source for source in facts['sources']}
+    for check in facts['checks']:
+        if check['status'] == 'passed' and not any(sources[s]['type'] == 'execution' and sources[s]['sha256'] for s in check['source_ids']):
+            gaps.append('Passed check lacks hash-bound execution evidence: ' + check['id'])
+    return gaps
+
+
 def resume(root, facts_path, receipt, labels=None):
     root = Path(root).resolve()
     relative = Path(facts_path).resolve().relative_to(root).as_posix()
@@ -152,22 +174,7 @@ def resume(root, facts_path, receipt, labels=None):
         if not receipt['labels'].get(key) or not (labels or {}).get(key):
             gaps.append('Missing current execution identity: ' + key)
     if not result['errors']:
-        for repo in facts['repositories']:
-            name = local(root, repo['path']).relative_to(root).as_posix()
-            record = receipt['repositories'].get(name)
-            if not record or not repo['head'] or record['head'] != repo['head']:
-                gaps.append('Repository revision is not bound: ' + name)
-        for source in facts['sources']:
-            if source['sha256']:
-                # Hash-bearing file sources must use root-relative paths; opaque
-                # conversation/URL references remain human-reviewed, never fetched.
-                name = source['locator'].split('#', 1)[0]
-                if receipt['files'].get(name) != source['sha256']:
-                    gaps.append('Source digest is not bound: ' + source['id'])
-        sources = {s['id']: s for s in facts['sources']}
-        for check in facts['checks']:
-            if check['status'] == 'passed' and not any(sources[s]['type'] == 'execution' and sources[s]['sha256'] for s in check['source_ids']):
-                gaps.append('Passed check lacks hash-bound execution evidence: ' + check['id'])
+        gaps.extend(binding_gaps(root, facts, receipt))
     if gaps or result['errors']:
         freshness['status'] = 'unknown'
     freshness['binding_gaps'] = gaps

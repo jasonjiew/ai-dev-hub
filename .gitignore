@@ -2,6 +2,8 @@
 /*/
 !/.agents/
 !/.claude/
+!/.agent/
+!/.trellis/
 !/.tools/
 !/workflows/
 
@@ -29,3 +31,10 @@ __pycache__/
 
 # These files are part of the original portable runtime.
 !/.tools/doc-tool/DocTool/_internal/**/*.py[cod]
+
+# Per-member Trellis tasks and session state stay local.
+/.trellis/tasks/
+/.trellis/workspace/
+/.trellis/.runtime/
+/.trellis/.developer
+/.trellis/.current-task

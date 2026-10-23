@@ -1,0 +1,125 @@
+{
+  "upstream": "mindfold-ai/Trellis",
+  "commit": "f089cb3286071199e84118dee86b6d76aab032f1",
+  "files": [
+    {
+      "path": ".trellis/scripts/common/__init__.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/__init__.py",
+      "blob_sha": "4d8e0fe6044236ab57476faecc8ea85c2a4a07fa",
+      "sha256": "f258cd873681dc5a4d71db0dd71d10fd78656de55bec96418d6702503c16e87d",
+      "modified": false
+    },
+    {
+      "path": ".trellis/scripts/common/log.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/log.py",
+      "blob_sha": "839c643bbfbfff6018119ae6e1433a011d8aae52",
+      "sha256": "471df6895cfac80f995edebbf9974f6b7440634b7a688f28b8331c868bc0f3cf",
+      "modified": false
+    },
+    {
+      "path": ".trellis/scripts/common/paths.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/paths.py",
+      "blob_sha": "64d21686bce64c69e0b20313798a67685623a657",
+      "sha256": "d8586d4d3f9bb2dd46b7f11b0f038b5340d283f41b6fa2c76bb8235c13bbb0b7",
+      "modified": false
+    },
+    {
+      "path": ".trellis/scripts/common/git.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/git.py",
+      "blob_sha": "48e7141031d333d35c6ae73cb54ef362a709d7c7",
+      "sha256": "b9521725d73ac94a22a3e13ad6818c0f305c06c375fee0488af2f3bbfc6af6a5",
+      "modified": true
+    },
+    {
+      "path": ".trellis/scripts/common/active_task.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/active_task.py",
+      "blob_sha": "375976973038e40af8de1b8bc5922eecf926e674",
+      "sha256": "63d5bc308ac4939fde8923775ced2a76125a4dbbd868b23b6c2857bfbace3bbf",
+      "modified": false
+    },
+    {
+      "path": ".trellis/scripts/common/io.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/io.py",
+      "blob_sha": "f0491094ad6449d10148aeb124d29f88aa1a8f31",
+      "sha256": "f85e4be771f1511effd9cc86df29d88886351ecd809623910105c6490cb12e80",
+      "modified": true
+    },
+    {
+      "path": ".trellis/scripts/common/task_utils.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/task_utils.py",
+      "blob_sha": "a6e34704506c0b4fc82b57aad0c2b42b3ebbb833",
+      "sha256": "37b8e8bb1330b73689cf22815ee74a4f8e74d86f8fab317538b291c6f2db48cf",
+      "modified": true
+    },
+    {
+      "path": ".trellis/scripts/common/tasks.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/tasks.py",
+      "blob_sha": "ae7f46f4ab7b728897f9625f97c51464be834b25",
+      "sha256": "87aca6b73ec4524450cfff8e2ae561b1f2e53bd62a185f036a7a2d484d90c8a2",
+      "modified": false
+    },
+    {
+      "path": ".trellis/scripts/common/task_store.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/task_store.py",
+      "blob_sha": "3dc3c47222973ff588fea171e946a10f2e214ccb",
+      "sha256": "dd6d79c93437d56bfe1e3a641bba0e9c2d064167a834ecf03228ff808cd704e1",
+      "modified": false
+    },
+    {
+      "path": ".trellis/scripts/common/task_context.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/task_context.py",
+      "blob_sha": "5465b22638c4a91c05640ebd360a84ac42cbd42f",
+      "sha256": "245e654713e6030f9e7b5cee474efc06343ecc0d7f66f6455098874239355ce3",
+      "modified": false
+    },
+    {
+      "path": ".trellis/scripts/common/config.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/config.py",
+      "blob_sha": "f8fb7f8d9db2fc38938475c5195c6d347a30bef6",
+      "sha256": "9a042d6f0e25a33a567510760e87c1e389af14a41faf1daeb1190a00f3df7f5e",
+      "modified": false
+    },
+    {
+      "path": ".trellis/scripts/common/trellis_config.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/trellis_config.py",
+      "blob_sha": "800a5910b62364b5aead6b8762b02a5ab3df0a9c",
+      "sha256": "f1fc705ec463b0b9c163672dc9e50f10d29da967775a1900429205f7c4fcb51c",
+      "modified": false
+    },
+    {
+      "path": ".trellis/scripts/common/safe_commit.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/safe_commit.py",
+      "blob_sha": "19afa4d44fd2c49a0adbf96dd72ac0a0a00e01c9",
+      "sha256": "262ad740552279fe6ec6a2a9865b2965ce2448577cf973a4d702dfe2f5f91f04",
+      "modified": false
+    },
+    {
+      "path": ".trellis/scripts/common/types.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/types.py",
+      "blob_sha": "5802e1012260fabac067b13f2307df36910df1d7",
+      "sha256": "9962081cc2608fb9d1deb32c6880e336f62cdca6b338e7ae813304701e155ee9",
+      "modified": false
+    },
+    {
+      "path": ".trellis/scripts/task.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/task.py",
+      "blob_sha": "dd7e71f276ccc4f18e3478952a0a97be35444f9b",
+      "sha256": "f68f1d13fdf31bae679098fffeeb2c52c82c52b341820600ed250d90cab524e3",
+      "modified": true
+    },
+    {
+      "path": ".trellis/scripts/add_session.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/add_session.py",
+      "blob_sha": "40f368081037b44bb078147d17f5374068173392",
+      "sha256": "386a01b6098ff16e8cd29db61e2e51e277445de95b4b5b30453ff94fe12e859b",
+      "modified": true
+    },
+    {
+      "path": ".trellis/scripts/common/developer.py",
+      "upstream": "packages/cli/src/templates/trellis/scripts/common/developer.py",
+      "blob_sha": "52cb9e1336b83b07b8f324c9a40f527cb72f45d8",
+      "sha256": "20acd376aa01a185e7ede18fcaa4a3d836573e7ac770788dc2a5d321fa9b75a9",
+      "modified": true
+    }
+  ]
+}
