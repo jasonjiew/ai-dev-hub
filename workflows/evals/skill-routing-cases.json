@@ -42,10 +42,10 @@
     {
       "name": "project-plan-writer",
       "disable_model_invocation": false,
-      "must_mention": ["WBS", "工作量"],
-      "anti_trigger_markers": ["不预设项目"],
+      "must_mention": ["阶段任务", "工时"],
+      "anti_trigger_markers": ["默认只评估立项阶段和开发阶段"],
       "positive_prompts": [
-        "根据这份 PRD 帮我拆解开发任务并估算人天，输出 8 列项目计划表"
+        "根据这份 PRD 帮我拆解开发任务并估算工时，按团队阶段任务模板输出计划表"
       ],
       "negative_prompts": [
         "直接帮我把这个按钮的样式改一下"

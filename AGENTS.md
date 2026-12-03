@@ -37,7 +37,7 @@
 | --- | --- |
 | 定位复杂 Bug / 失败测试 / 缺陷回复 | [workspace-bug-diagnosis](.agents/skills/workspace-bug-diagnosis/SKILL.md) |
 | 只读审查 diff / MR | [workspace-change-review](.agents/skills/workspace-change-review/SKILL.md) |
-| 项目计划、拆 WBS、估工时 | [project-plan-writer](.agents/skills/project-plan-writer/SKILL.md) |
+| 项目计划、拆任务、估工时 | [project-plan-writer](.agents/skills/project-plan-writer/SKILL.md) |
 | 康尚正式需求（KF-2090） | [requirement-doc-writer](.agents/skills/requirement-doc-writer/SKILL.md) |
 | 康尚健康云详设（固定六块） | [design-doc-writer](.agents/skills/design-doc-writer/SKILL.md) |
 | 真实客户/系统故障报告（YMOP-RD-03-501） | [fault-analysis-report-writer](.agents/skills/fault-analysis-report-writer/SKILL.md) |
