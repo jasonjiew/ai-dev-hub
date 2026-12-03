@@ -38,3 +38,7 @@ __pycache__/
 /.trellis/.runtime/
 /.trellis/.developer
 /.trellis/.current-task
+
+# Local cross-repo handoff cards and build-time distribution artifacts
+/_work/
+/dist/

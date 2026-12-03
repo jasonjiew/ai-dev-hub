@@ -1,5 +1,13 @@
 # 工作流变更记录
 
+## v1.1.0-beta — 2026-12-03
+
+- **入口精简**：`AGENTS.md` 精简至 54 行（硬预算 ≤80 行），聚焦沟通分流、选仓、先例优先、安全护栏例外、冲突仲裁与红线；同步精简 `README.md`、`WORKFLOW.md`、`workflows/architecture.md` 与 `.agent/rules/ai-dev-hub.md`。
+- **手动触发与 Codex 补齐**：4 个 `hub-*` 技能（`hub-start`、`hub-before-dev`、`hub-check`、`hub-finish`）改为显式手动触发（`disable-model-invocation: true`），并在 `.agents/skills/hub-*/agents/openai.yaml` 补齐 Codex 显式调用策略（`allow_implicit_invocation: false`）；新增技能静态评估 `.agents/tools/eval_skills.py` 与用例集 `workflows/evals/skill-routing-cases.json`。
+- **老仓排雷规则按栈下沉**：将 Maven 防跳测参数下沉至 `workflows/stacks/java-cloud.md` 与 `java-legacy.md`，将密文/受控工程熔断规则下沉至 `workflows/stacks/dotnet-desktop.md`；新增 `gitlab-mr-template.md`、`handoff-card.md`、`project-agents.md` 模板。
+- **测试真相解析升级**：`.agents/tools/test_truth.py` 升级至 `0.4.0`，新增 Jest/Vitest JSON 报告解析与对应单元测试。
+- **只读探测与会话级环境包装**：新增只读技术栈探测脚本 `.agents/tools/detect.py` 与 Windows 会话级环境包装脚本 `.agents/tools/hub-env.cmd`。
+
 ## 1.0.0-beta — 2026-10-24
 
 - 统一父工作区入口：拉取 main、放入独立项目、AI 打开父目录后直接描述任务，成员无需初始化或输入阶段命令。

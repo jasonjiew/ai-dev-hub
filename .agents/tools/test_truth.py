@@ -1,4 +1,4 @@
-"""Read explicit JUnit/TRX evidence; never execute tests or inspect project config.
+"""Read explicit JUnit/TRX/Jest-Vitest JSON evidence; never execute tests or inspect project config.
 
 This checks the supplied reports, not whether the claimed command really ran or
 whether the reports cover the requested behavior. See workflows/test-truth.md.
@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 MAX_REPORT_BYTES = 32 * 1024 * 1024
 COUNT_KEYS = ("tests", "failures", "errors", "skipped")
 FORMAT_VERSION = 2
-PARSER_VERSION = "0.3.1"
+PARSER_VERSION = "0.4.0"
 # Output folders that normally sit directly under a module; the module is the path before them.
 OUTPUT_DIRS = frozenset({"target", "build", "bin", "obj", "surefire-reports",
                          "failsafe-reports", "TestResults", "test-results"})
@@ -192,6 +192,76 @@ def trx_counts(root):
     return result, failed_run, identities
 
 
+
+
+CONFIG_JSON_NAMES = frozenset({
+    "package.json", "package-lock.json", "tsconfig.json", "jsconfig.json",
+    "composer.json", "workflow.workspace.json", "facts.json", "task.json",
+    "verification-receipt.json", "bundle.json", "upstream-manifest.json",
+})
+
+
+def jest_vitest_counts(payload):
+    """Return counts, whether the run failed, and (suite, fullName) per assertion."""
+    if not isinstance(payload, dict):
+        raise EvidenceError("unsupported JSON test report root")
+    required = ("numTotalTests", "numPassedTests", "numFailedTests", "testResults")
+    if not all(k in payload for k in required) or not isinstance(payload["testResults"], list):
+        raise EvidenceError("unsupported Jest/Vitest JSON report schema")
+    if "success" in payload and not isinstance(payload["success"], bool):
+        raise EvidenceError("invalid Jest/Vitest success flag")
+
+    def nonneg_int(val):
+        if isinstance(val, bool) or not isinstance(val, int) or val < 0:
+            raise EvidenceError("invalid JSON report counter")
+        return val
+
+    declared_total = nonneg_int(payload["numTotalTests"])
+    declared_passed = nonneg_int(payload["numPassedTests"])
+    declared_failed = nonneg_int(payload["numFailedTests"])
+    declared_pending = nonneg_int(payload.get("numPendingTests", 0))
+    declared_todo = nonneg_int(payload.get("numTodoTests", 0))
+
+    result = empty_counts()
+    identities = []
+    failed_run = payload.get("success") is False
+
+    for suite in payload["testResults"]:
+        if not isinstance(suite, dict):
+            raise EvidenceError("invalid Jest/Vitest suite entry")
+        suite_name = str(suite.get("name", ""))
+        assertions = suite.get("assertionResults")
+        if not isinstance(assertions, list):
+            raise EvidenceError("Jest/Vitest suite missing assertionResults")
+        if suite.get("status") == "failed" and not assertions:
+            failed_run = True
+        for item in assertions:
+            if not isinstance(item, dict):
+                raise EvidenceError("invalid Jest/Vitest assertion entry")
+            status = str(item.get("status", "")).lower()
+            full_name = str(item.get("fullName") or item.get("title") or "")
+            identities.append((suite_name, full_name))
+            result["tests"] += 1
+            if status == "passed":
+                continue
+            if status == "failed":
+                result["failures"] += 1
+            elif status in ("pending", "skipped", "todo", "disabled"):
+                result["skipped"] += 1
+            else:
+                raise EvidenceError("unsupported Jest/Vitest assertion status")
+
+    observed_passed = result["tests"] - result["failures"] - result["errors"] - result["skipped"]
+    if (
+        declared_total != result["tests"]
+        or declared_passed != observed_passed
+        or declared_failed != result["failures"]
+        or (declared_pending + declared_todo) != result["skipped"]
+    ):
+        raise EvidenceError("Jest/Vitest summary counters disagree with assertionResults")
+    return result, failed_run, identities
+
+
 def timestamp(value):
     try:
         result = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -211,9 +281,10 @@ def read_report(project, report, started_at, finished_at):
         relative = path.relative_to(project)
     except ValueError as exc:
         raise EvidenceError("report is outside the selected project") from exc
-    if path.suffix.lower() not in (".xml", ".trx"):
-        raise EvidenceError("only explicit XML/TRX report files are accepted")
-    if path.name.lower() in ("pom.xml", "settings.xml", "nuget.config"):
+    suffix = path.suffix.lower()
+    if suffix not in (".xml", ".trx", ".json"):
+        raise EvidenceError("only explicit XML/TRX/JSON report files are accepted")
+    if path.name.lower() in ("pom.xml", "settings.xml", "nuget.config") or path.name.lower() in CONFIG_JSON_NAMES:
         raise EvidenceError("configuration files are not test reports")
     if not path.is_file():
         raise EvidenceError("report is missing")
@@ -230,16 +301,25 @@ def read_report(project, report, started_at, finished_at):
     after = path.stat()
     if (before.st_mtime_ns, before.st_size) != (after.st_mtime_ns, after.st_size):
         raise EvidenceError("report changed while being read")
-    # UTF-16/32 files can hide ASCII declaration markers among NULs. Such
-    # report encodings require manual conversion outside this read-only tool.
-    if b"\x00" in data or b"<!doctype" in data.lower() or b"<!entity" in data.lower():
-        raise EvidenceError("DTD/entity or NUL-encoded XML is unsupported")
-    try:
-        root = ET.fromstring(data)
-    except ET.ParseError as exc:
-        raise EvidenceError("report XML is malformed") from exc
-    parser = trx_counts if local_name(root.tag) == "TestRun" else junit_counts
-    counts, failed_run, identities = parser(root)
+    if suffix == ".json":
+        if b"\x00" in data:
+            raise EvidenceError("NUL-encoded JSON report is unsupported")
+        try:
+            payload = json.loads(data.decode("utf-8-sig"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise EvidenceError("report JSON is malformed") from exc
+        counts, failed_run, identities = jest_vitest_counts(payload)
+    else:
+        # UTF-16/32 files can hide ASCII declaration markers among NULs. Such
+        # report encodings require manual conversion outside this read-only tool.
+        if b"\x00" in data or b"<!doctype" in data.lower() or b"<!entity" in data.lower():
+            raise EvidenceError("DTD/entity or NUL-encoded XML is unsupported")
+        try:
+            root = ET.fromstring(data)
+        except ET.ParseError as exc:
+            raise EvidenceError("report XML is malformed") from exc
+        parser = trx_counts if local_name(root.tag) == "TestRun" else junit_counts
+        counts, failed_run, identities = parser(root)
     if counts["tests"] < sum(counts[key] for key in COUNT_KEYS[1:]):
         raise EvidenceError("outcome counts exceed total tests")
     module = module_of(relative.parts)

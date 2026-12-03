@@ -1,0 +1,6 @@
+interface:
+  display_name: "Hub 复杂任务开工"
+  short_description: "仅跨会话或多仓需要 .trellis/tasks/ 时显式调用"
+  default_prompt: "仅在用户明确要求维护 .trellis/tasks/ 持久化任务时使用 $hub-start；日常研发直接按根 AGENTS.md 执行。"
+policy:
+  allow_implicit_invocation: false

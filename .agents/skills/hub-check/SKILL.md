@@ -1,6 +1,7 @@
 ---
 name: hub-check
-description: 在 AI Dev Hub 完成代码改动后，重新对照当前任务需求、设计、业务规格和真实 diff 检查实现并收集验证证据。只读 diff 审查使用 workspace-change-review。
+disable-model-invocation: true
+description: "仅在已建立 .trellis/tasks/ 任务目录的复杂任务中按 check.jsonl 与 hub.py verify 绑定证据快照时按需调用；只读 diff 审查使用 workspace-change-review。"
 ---
 
 # 检查实现和证据

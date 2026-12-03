@@ -292,5 +292,79 @@ class TestTruth(unittest.TestCase):
         self.assertEqual("test-truth", result["kind"])
 
 
+
+    def test_jest_vitest_json_pass_skip_fail_and_counter_mismatch(self):
+        from datetime import datetime, timedelta, timezone
+        now = datetime.now(timezone.utc)
+        started = (now - timedelta(seconds=5)).isoformat()
+        finished = now.isoformat()
+        with tempfile.TemporaryDirectory() as folder:
+            project = Path(folder)
+            good = project / "test-results/vitest.json"
+            good.parent.mkdir(parents=True)
+            good.write_text(json.dumps({
+                "success": True,
+                "numTotalTests": 2,
+                "numPassedTests": 2,
+                "numFailedTests": 0,
+                "numPendingTests": 0,
+                "numTodoTests": 0,
+                "testResults": [{
+                    "name": "src/date.test.ts",
+                    "status": "passed",
+                    "assertionResults": [
+                        {"fullName": "date handles leap year", "status": "passed"},
+                        {"fullName": "date handles month end", "status": "passed"},
+                    ],
+                }],
+            }), encoding="utf-8")
+            result = truth.evaluate(project, ["test-results/vitest.json"],
+                                         "npm run test", "node-22", "vitest-2",
+                                         started, finished, 0)
+            self.assertEqual("passed", result["status"])
+            self.assertEqual({"total": 2, "failures": 0, "errors": 0, "skipped": 0}, result["counts"])
+
+            skipped = project / "test-results/skip.json"
+            skipped.write_text(json.dumps({
+                "success": True,
+                "numTotalTests": 2,
+                "numPassedTests": 1,
+                "numFailedTests": 0,
+                "numPendingTests": 1,
+                "testResults": [{
+                    "name": "src/date.test.ts",
+                    "status": "passed",
+                    "assertionResults": [
+                        {"fullName": "case 1", "status": "passed"},
+                        {"fullName": "case 2", "status": "pending"},
+                    ],
+                }],
+            }), encoding="utf-8")
+            skip_res = truth.evaluate(project, ["test-results/skip.json"],
+                                           "npm run test", "node-22", "vitest-2",
+                                           started, finished, 0)
+            self.assertEqual("not-run", skip_res["status"])
+
+            bad_counters = project / "test-results/mismatch.json"
+            bad_counters.write_text(json.dumps({
+                "success": True,
+                "numTotalTests": 5,
+                "numPassedTests": 5,
+                "numFailedTests": 0,
+                "testResults": [{"name": "a.test.ts", "status": "passed", "assertionResults": []}],
+            }), encoding="utf-8")
+            bad_res = truth.evaluate(project, ["test-results/mismatch.json"],
+                                          "npm run test", "node-22", "vitest-2",
+                                          started, finished, 0)
+            self.assertEqual("blocked", bad_res["status"])
+
+            pkg = project / "package.json"
+            pkg.write_text("{}", encoding="utf-8")
+            cfg_res = truth.evaluate(project, ["package.json"],
+                                          "npm run test", "node-22", "vitest-2",
+                                          started, finished, 0)
+            self.assertEqual("blocked", cfg_res["status"])
+
+
 if __name__ == "__main__":
     unittest.main()

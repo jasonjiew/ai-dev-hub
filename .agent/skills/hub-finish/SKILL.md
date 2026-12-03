@@ -1,6 +1,7 @@
 ---
 name: hub-finish
-description: AI Dev Hub 研发任务交付或跨会话交接时，核对当前证据、任务状态和未完成项，判断经验回写并记录任务会话，生成清楚的交付说明；不自动操作 Git。
+disable-model-invocation: true
+description: "仅在已建立 .trellis/tasks/ 任务目录的复杂任务交付或跨会话交接时核对 hub.py state 并写本地 journal；不自动操作 Git。"
 ---
 
 Load the canonical [SKILL.md](../../../.agents/skills/hub-finish/SKILL.md).

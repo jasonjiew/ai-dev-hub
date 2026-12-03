@@ -1,6 +1,7 @@
 ---
 name: hub-before-dev
-description: 在 AI Dev Hub 中即将实施功能、修复或重构时，加载当前任务的需求、设计、项目规范与实施上下文；简单单点修改保留会话载体。
+disable-model-invocation: true
+description: "仅在已建立 .trellis/tasks/ 任务目录的复杂实施任务中加载 implement.jsonl 上下文时按需调用；日常单会话修改直接按根 AGENTS.md 执行。"
 ---
 
 # 实施前加载上下文

@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "description": "Positive/negative trigger & invocation-policy evaluation cases for AI Dev Hub v2.0 skills",
+  "skills": [
+    {
+      "name": "workspace-bug-diagnosis",
+      "disable_model_invocation": false,
+      "must_mention": ["Bug", "根因"],
+      "anti_trigger_markers": ["纯代码现状查询不使用"],
+      "positive_prompts": [
+        "帮我定位 my-api 订单超时回调偶尔丢单的根因",
+        "单元测试 TestDateBoundary 失败了，排查一下异常调用链"
+      ],
+      "negative_prompts": [
+        "只读解释一下 my-api 的订单状态机怎么流转的"
+      ]
+    },
+    {
+      "name": "workspace-change-review",
+      "disable_model_invocation": false,
+      "must_mention": ["只读审查", "差异"],
+      "anti_trigger_markers": ["仅在要求时整理 MR 草稿"],
+      "positive_prompts": [
+        "帮我只读审查一下当前分支的 git diff，看看有没有兼容性风险"
+      ],
+      "negative_prompts": [
+        "帮我顺手把这段代码重构一下并提交"
+      ]
+    },
+    {
+      "name": "threat-modeling",
+      "disable_model_invocation": false,
+      "must_mention": ["L3", "STRIDE"],
+      "anti_trigger_markers": ["仅在需要 L3"],
+      "positive_prompts": [
+        "我们要新增一套跨租户 OAuth2 信任边界，做一份完整 L3 STRIDE 威胁建模"
+      ],
+      "negative_prompts": [
+        "检查这个接口有没有漏掉空指针校验"
+      ]
+    },
+    {
+      "name": "project-plan-writer",
+      "disable_model_invocation": false,
+      "must_mention": ["WBS", "工作量"],
+      "anti_trigger_markers": ["不预设项目"],
+      "positive_prompts": [
+        "根据这份 PRD 帮我拆解开发任务并估算人天，输出 8 列项目计划表"
+      ],
+      "negative_prompts": [
+        "直接帮我把这个按钮的样式改一下"
+      ]
+    },
+    {
+      "name": "requirement-doc-writer",
+      "disable_model_invocation": false,
+      "must_mention": ["KF-2090", "功能需求"],
+      "anti_trigger_markers": ["普通需求澄清不用"],
+      "positive_prompts": [
+        "按公司 KF-2090 格式把这几条慢病随访要点扩写成正式软件需求说明书"
+      ],
+      "negative_prompts": [
+        "先口头帮我澄清一下这个接口的字段含义"
+      ]
+    },
+    {
+      "name": "design-doc-writer",
+      "disable_model_invocation": false,
+      "must_mention": ["详细设计", "六块"],
+      "anti_trigger_markers": ["公司专用"],
+      "positive_prompts": [
+        "按康尚健康云固定六块结构补全随访管理模块的详细设计文档"
+      ],
+      "negative_prompts": [
+        "给我写一份普通开源项目的架构草图"
+      ]
+    },
+    {
+      "name": "fault-analysis-report-writer",
+      "disable_model_invocation": false,
+      "must_mention": ["YMOP-RD-03-501", "5 Whys"],
+      "anti_trigger_markers": ["普通开发自查Bug不适用"],
+      "positive_prompts": [
+        "昨晚医院现场设备断连导致客诉，按 YMOP-RD-03-501 出 12 章研发故障分析报告"
+      ],
+      "negative_prompts": [
+        "我本地联调报了个 500，帮我简单记一下原因"
+      ]
+    },
+    {
+      "name": "workflow-debug",
+      "disable_model_invocation": true,
+      "must_mention": ["复盘", "只读"],
+      "anti_trigger_markers": ["不重做业务分析"],
+      "positive_prompts": [
+        "流程 debug：复盘一下刚才这轮 AI 工具流实际走了哪些节点"
+      ],
+      "negative_prompts": [
+        "代码改完了，帮我总结一下改了什么"
+      ]
+    },
+    {
+      "name": "hub-start",
+      "disable_model_invocation": true,
+      "must_mention": [".trellis/tasks/"],
+      "anti_trigger_markers": ["日常单会话研发直接按根 AGENTS.md 执行"],
+      "positive_prompts": [
+        "这是一个跨 3 个仓的周级重构任务，帮我建立 .trellis/tasks 任务记录"
+      ],
+      "negative_prompts": [
+        "修复 my-api 里一个日期边界 Bug"
+      ]
+    },
+    {
+      "name": "hub-before-dev",
+      "disable_model_invocation": true,
+      "must_mention": ["implement.jsonl"],
+      "anti_trigger_markers": ["日常单会话修改直接按根 AGENTS.md 执行"],
+      "positive_prompts": [
+        "加载 .trellis/tasks/2026-12-02-refactor 的 implement.jsonl 准备实施"
+      ],
+      "negative_prompts": [
+        "直接改一下这个表单校验"
+      ]
+    },
+    {
+      "name": "hub-check",
+      "disable_model_invocation": true,
+      "must_mention": ["check.jsonl"],
+      "anti_trigger_markers": ["只读 diff 审查使用 workspace-change-review"],
+      "positive_prompts": [
+        "按 check.jsonl 和 hub.py verify 绑定跨仓任务的验证快照"
+      ],
+      "negative_prompts": [
+        "帮我 review 一下这个 PR 的 diff"
+      ]
+    },
+    {
+      "name": "hub-finish",
+      "disable_model_invocation": true,
+      "must_mention": ["journal"],
+      "anti_trigger_markers": ["不自动操作 Git"],
+      "positive_prompts": [
+        "核对 hub.py state 并把本轮跨会话进展写入本地 journal"
+      ],
+      "negative_prompts": [
+        "帮我顺手 git commit 并 push"
+      ]
+    }
+  ]
+}

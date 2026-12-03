@@ -104,4 +104,4 @@
 ## 记录
 
 - 普通任务的信息留在会话或宿主任务卡里，不新建文件，也不在正文里复制整张卡。
-- 复杂实施任务由 [Hub Skills](.agents/skills/hub-start/SKILL.md) 建立 .trellis/tasks 局部记录；生命周期只在 task.json，已发生的检查继续用[任务事实](workflows/task-contract.md)。客户故障按实际需要补充故障事实。
+- 跨仓或跨天任务优先使用父仓 `/_work/` 脱敏交接卡（模板见 [handoff-card.md](workflows/templates/handoff-card.md)）；确需持久化状态机时，再显式调用 [Hub Skills](.agents/skills/hub-start/SKILL.md) 建立 `.trellis/tasks/` 局部记录。客户故障按实际需要补充故障事实。

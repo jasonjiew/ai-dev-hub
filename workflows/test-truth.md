@@ -17,7 +17,7 @@
 
 ## 可选只读解析器
 
-父工作区 `.agents/tools/test_truth.py` 只读显式列出的 JUnit XML / MSTest TRX，在 JSON 中输出计数、逐报告摘要和证据缺口；不运行测试，不扫描整个仓，不读取 POM/配置/日志正文，也不写文件。需要已有 Python3；基础工作流不依赖此工具。格式未覆盖时保留人工核对，不把“不支持”当“通过”。同一批报告中若有0用例报告而其他报告有用例，或同名用例跨报告重复出现（常见于汇总副本），解析为 `blocked`，不当作独立证据。具体运行结果记录在当前验证日志，不在规则正文固定状态。
+父工作区 `.agents/tools/test_truth.py` 只读显式列出的 JUnit XML / MSTest TRX / Jest-Vitest JSON，在 JSON 中输出计数、逐报告摘要和证据缺口；不运行测试，不扫描整个仓，不读取 POM/配置/日志正文，也不写文件。需要已有 Python3；基础工作流不依赖此工具。格式未覆盖时保留人工核对，不把“不支持”当“通过”。同一批报告中若有0用例报告而其他报告有用例，或同名用例跨报告重复出现（常见于汇总副本），解析为 `blocked`，不当作独立证据。具体运行结果记录在当前验证日志，不在规则正文固定状态。
 
 参数为 `--project <获准工程绝对路径>`、可重复的 `--report <工程内报告路径>`、`--command <实际命令>`、`--environment <实际环境>`、`--tool-version <实际版本>`、`--started-at <含时区ISO时间>`、`--finished-at <含时区ISO时间>`、`--exit-code <真实退出码>`。报告须在工程内，避免以符号链接、重复路径重复计数；嵌套 JUnit 汇总不重复相加。有计数声明时与实际 testcase/result 对照；不接受 DTD/实体或报告来源时间不匹配。
 
@@ -29,7 +29,7 @@
 
 ## 输出兼容契约
 
-当前实现输出 `kind: "test-truth"`、`format_version: 2`、`parser_version: "0.3.1"`；这是未发布的本地工具标识，未经业务验收，`--tool-version` 仍指被测Maven/MSTest等实际工具，不能混填。此格式独立于task-facts的 `schema_version: "1.0"`，解析器JSON不能直接替换事实文件。
+当前实现输出 `kind: "test-truth"`、`format_version: 2`、`parser_version: "0.4.0"`；这是未发布的本地工具标识，未经业务验收，`--tool-version` 仍指被测Maven/MSTest等实际工具，不能混填。此格式独立于task-facts的 `schema_version: "1.0"`，解析器JSON不能直接替换事实文件。
 
 共同字段为 `kind / format_version / parser_version / status / reason / counts / reports / evidence_gaps / scope_complete`。输入无效时退出2、status为blocked、counts为null（未知而非0）、reports为空；有效输入保留原有计数与退出码含义。CLI参数缺失/用法错误仍由argparse退出2并写stderr，不保证有JSON，调用者须先识别是否收到可解析结果。
 

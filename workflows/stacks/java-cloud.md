@@ -9,4 +9,5 @@
 - **集成**：接口、租户、事务、缓存、MQ 和设备协议按影响面选验收；跨 Web 或 App 时关联共享契约与逐端检查。单元测试不代表真实联调。
 - **交付**：代码与 MR 属于本仓；部署由项目已有方式完成，单列版本和环境。日志查询复用项目现有工具，避免父框架另造平台。
 
+- **防跳测硬反射**：执行 Maven 单测时显式追加 `-DskipTests=false -Dmaven.test.skip=false -Dmaven.test.failure.ignore=false`，只认 `Tests run > 0` 与 `Failures: 0`，严禁将退出码 0 当作通过。
 历史适配依据与命令候选见 [S02/S11](../context/stack-survey-evidence.md) 和 [C02](../validation-cards/stack-adaptation.md#c02)，仅在维护或核对来源时加载。

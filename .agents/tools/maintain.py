@@ -12,6 +12,7 @@ import sys
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
+MAX_ROOT_AGENTS_LINES = 80
 
 
 def frontmatter(path):
@@ -39,7 +40,21 @@ def alias_text(source):
     return frontmatter(source) + f'\nLoad the canonical [SKILL.md](../../../.agents/skills/{name}/SKILL.md).\n\nRead its instructions and only the references needed for this task.\n'
 
 
-def sync(root, write=False):
+def _thin_root_pointer(client_name):
+    if client_name == 'cursor':
+        return (
+            '---\ndescription: AI Dev Hub v2.0 root rules pointer\nalwaysApply: true\n---\n\n'
+            'Read and follow the canonical root `AGENTS.md` and `POLICY.md` in this workspace.\n'
+            'Load specialist skills on demand from `.agents/skills/<name>/SKILL.md`.\n'
+        )
+    return (
+        '# AI Dev Hub Instructions\n\n'
+        'Read and follow the canonical root `AGENTS.md` and `POLICY.md` in this workspace.\n'
+        'Load specialist skills on demand from `.agents/skills/<name>/SKILL.md`.\n'
+    )
+
+
+def sync(root, write=False, extra_clients=()):
     pending, writes = [], []
     for source in entries(root):
         for client in ['.claude', '.agent']:
@@ -50,6 +65,20 @@ def sync(root, write=False):
             if not target.is_file() or target.read_text(encoding='utf-8-sig') != wanted:
                 pending.append(str(target.relative_to(root)))
                 writes.append((target, wanted))
+    extra_targets = {
+        'cursor': root / '.cursor/rules/ai-dev-hub.mdc',
+        'copilot': root / '.github/copilot-instructions.md',
+    }
+    for name in extra_clients:
+        if name not in extra_targets:
+            raise ValueError('Unsupported extra client: ' + name)
+        target = extra_targets[name]
+        if target.is_symlink():
+            raise ValueError('Compatibility entries must be ordinary directories/files')
+        wanted = _thin_root_pointer(name)
+        if not target.is_file() or target.read_text(encoding='utf-8-sig') != wanted:
+            pending.append(str(target.relative_to(root)))
+            writes.append((target, wanted))
     if write:
         for target, wanted in writes:
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -80,6 +109,11 @@ def anchors(content):
 
 def check(root, bundle=False):
     errors = []
+    agents_file = root / 'AGENTS.md'
+    if agents_file.is_file():
+        agents_lines = len(agents_file.read_text(encoding='utf-8-sig').splitlines())
+        if agents_lines > MAX_ROOT_AGENTS_LINES:
+            errors.append(f'AGENTS.md: exceeds hard line budget ({agents_lines} > {MAX_ROOT_AGENTS_LINES})')
     files = markdown_files(root)
     for path in files:
         content = path.read_text(encoding='utf-8-sig')
@@ -95,6 +129,9 @@ def check(root, bundle=False):
                 errors.append(f'{path.relative_to(root)}: broken file link {target}')
             elif fragment and resolved.suffix == '.md' and fragment.lower() not in anchors(resolved.read_text(encoding='utf-8-sig')):
                 errors.append(f'{path.relative_to(root)}: broken heading link {target}#{fragment}')
+        for script_ref in re.findall(r'`((?:\.agents/tools|\.trellis/scripts)/[A-Za-z0-9_./-]+\.py)`', content):
+            if not (root / script_ref).is_file():
+                errors.append(f'{path.relative_to(root)}: stale script reference {script_ref}')
     for source in entries(root):
         try:
             header = frontmatter(source)
@@ -105,6 +142,10 @@ def check(root, bundle=False):
                 alias = root / client / 'skills' / name / 'SKILL.md'
                 if not alias.is_file() or frontmatter(alias) != header or f'../../../.agents/skills/{name}/SKILL.md' not in alias.read_text(encoding='utf-8-sig'):
                     errors.append(f'{name}: {client} compatibility metadata/route differs')
+            if re.search(r'^disable-model-invocation:\s*true\s*$', header, re.M | re.I):
+                openai_yaml = source.parent / 'agents/openai.yaml'
+                if openai_yaml.is_file() and not re.search(r'^\s*allow_implicit_invocation:\s*false\s*$', openai_yaml.read_text(encoding='utf-8-sig'), re.M | re.I):
+                    errors.append(f'{name}: manual-only skill agents/openai.yaml missing allow_implicit_invocation: false')
             if 'license:' in header and not (source.parent / 'SOURCE.md').is_file():
                 errors.append(f'{name}: declared license without SOURCE.md')
         except ValueError as exc:
@@ -148,7 +189,9 @@ def main(argv=None):
     parser.add_argument('--root', type=Path, default=ROOT)
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('check').add_argument('--bundle', action='store_true')
-    sub.add_parser('sync-clients').add_argument('--write', action='store_true')
+    sync_parser = sub.add_parser('sync-clients')
+    sync_parser.add_argument('--write', action='store_true')
+    sync_parser.add_argument('--extra-clients', default='', help='Optional comma-separated extra clients: cursor,copilot')
     args = parser.parse_args(argv)
     try:
         root = args.root.resolve()
@@ -157,7 +200,8 @@ def main(argv=None):
             result = check(root, args.bundle)
             code = 0 if result['ok'] else 1
         else:
-            pending = sync(root, args.write)
+            extras = [c.strip() for c in args.extra_clients.split(',') if c.strip()]
+            pending = sync(root, args.write, extra_clients=extras)
             result = {'changed' if args.write else 'would_change': pending}
             code = 0
     except (ValueError, OSError, KeyError) as exc:

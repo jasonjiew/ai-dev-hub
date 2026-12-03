@@ -1,6 +1,7 @@
 ---
 name: hub-start
-description: 在 AI Dev Hub 父工作区开始或续接项目研发任务时，选择目标业务仓、加载工程入口，恢复匹配的本地任务并接续适用 Skills。适用于查询、需求、开发、排障、审查或文档任务的开工；简单聊天不使用。
+disable-model-invocation: true
+description: "仅在跨会话或多仓复杂任务需要显式建立/恢复 .trellis/tasks/ 局部任务记录时按需调用；日常单会话研发直接按根 AGENTS.md 执行。"
 ---
 
 Load the canonical [SKILL.md](../../../.agents/skills/hub-start/SKILL.md).

@@ -15,4 +15,5 @@
 - JDK、依赖源、注册中心、数据库按目标调用实际需求核对；未探测为 not-run，已知不可达才为 blocked。
 - 编译产物不当源码检索；设备长连接与报表等实际行为单列联调。
 
+- **防跳测硬反射**：执行 Maven 单测时显式追加 `-DskipTests=false -Dmaven.test.skip=false -Dmaven.test.failure.ignore=false`，只认 `Tests run > 0` 与 `Failures: 0`，严禁将退出码 0 当作通过。
 测试按 [测试真相](../test-truth.md)，历史依据见 [S06](../context/stack-survey-evidence.md#s06)，历史命令卡见 [C01](../validation-cards/stack-adaptation.md)。

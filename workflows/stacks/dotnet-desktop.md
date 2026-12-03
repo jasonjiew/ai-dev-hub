@@ -17,4 +17,5 @@
 
 独立核对旧 .NET 目标包、平台、WinSpool 和驱动。构建、真机打印、安装升级分别记结果；实际 A4/A5、离线/断纸、多语言、PDF 需要对应环境。沿用人工打包或现有流水线，项目未采用 Inno 时不补造 Inno 配置。
 
+- **密文 / 受控工程熔断**：读取 `.csproj` / 源码遇二进制头、乱码或 XML 根级数据无效时立即熔断标 `blocked`，可用 `git -C <仓> show HEAD:<文件>` 区分仓库密文与本机透明加密，严禁强行覆写。
 历史依据见 [S01/S04/S07/S12](../context/stack-survey-evidence.md)，人工卡见 [C03/C04](../validation-cards/stack-adaptation.md)；历史 ref 不代表当前活跃分支。
