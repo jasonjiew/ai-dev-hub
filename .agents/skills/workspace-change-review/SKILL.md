@@ -1,6 +1,6 @@
 ---
 name: workspace-change-review
-description: "只读审查指定仓库的实际差异，定位缺陷、兼容风险及复杂度、异常处理和测试质量问题；按技术栈加载参考。仅在要求时整理 MR 草稿。"
+description: "独立深度只读代码审查（CR/MR Review）。按实际技术栈加载参考，深入定位缺陷、兼容风险、架构复杂度、异常处理与测试质量问题；开发者提交前按打回点快扫 diff 请用 pre-commit-self-check。"
 license: "MIT AND Apache-2.0"
 ---
 
