@@ -1,6 +1,6 @@
 ---
 name: project-plan-writer
-description: "根据需求和现有代码，按团队阶段任务模板生成项目计划、拆任务或估工时。默认只评估立项阶段和开发阶段，输出任务名称、天/小时工时、负责人、开始/完成时间和备注，并保留项目开发内容变更记录表。目标工程由用户指定或按 AGENTS.md 选择。"
+description: "根据需求和现有代码，按团队阶段任务模板生成项目计划、拆任务或估工时。当用户要求排期、拆解立项与开发任务或导出计划表时触发；默认只评估立项阶段和开发阶段。"
 metadata:
   scope: workspace
 ---
@@ -16,7 +16,7 @@ metadata:
 ## 输入
 
 - 需求：PRD、设计、缺陷或一句话目标；优先沿用已有验收标准。
-- 目标工程：用户指定；未指定时按 [AGENTS.md](../../../AGENTS.md#1-选项目) 选择。从实际入口、模块索引和工程声明确认栈与范围，不预设项目名、模块名或文档路径。
+- 目标工程：默认当前工作目录所在的业务仓；多仓场景由用户指定。从实际入口、模块索引和工程声明确认栈与范围，不预设项目名、模块名或文档路径。
 - 工时口径：按团队约定 **1 天 = 8 小时**；可选人员名单、起止日期、工作日历和已有变更记录。
 
 缺少人员或日期时填“待定”。能根据需求和代码估算的任务给出单一数值；影响面不足以判断时填“待估”，并在备注写明缺口。
@@ -37,22 +37,22 @@ metadata:
 ## 工作流程
 
 1. **提取功能和验收标准。** 确认评估范围；只有关键缺口会影响拆解或工时时才澄清，其他缺口放备注。
-2. **定向调查工程。** 按[代码调查清单](references/code-investigation.md)核对入口、契约、数据、调用方、页面及现有测试。按 [AGENTS](../../../AGENTS.md#1-选项目) 检查已有 Codegraph 索引和 CLI，缺少时限定范围搜索；调查记录写明实际使用情况。
+2. **定向调查工程。** 按[代码调查清单](references/code-investigation.md)核对入口、契约、数据、调用方、页面及现有测试。若目标仓已有 Codegraph 索引且本机有 `codegraph` CLI 则优先使用，否则限定范围搜索；调查记录写明实际使用情况。
 3. **按功能拆开发任务。** 迁移/重构先列源功能及目标落点，分别拆旧逻辑、页面、数据、联调与各版本兼容；不迁移的功能不计入。未知项生成有明确出口的确认/预研任务。
 4. **补齐本范围标准行。** 对照模板检查需求、详设、开发、自测（包含外发接口）与 checklist、测试用例编写及评审、提交测试里程碑。MR 审核按模块或提交批次安排在任务或备注中。
 5. **估工时和排期。** 使用[估算规则](references/estimation.md)；[历史计划规律](references/team-patterns.md)只作类比参考，不用于恢复旧列或自动扩展阶段。
 6. **自检并输出。** 核对验收覆盖、阶段范围、列顺序、工时单位、人员和日期来源；样例见 [examples.md](references/examples.md)。
 
-## 客户端与文件输出
+## 文件输出
 
-方法仅维护在 .agents/skills/project-plan-writer/，.claude/skills/、.agent/skills/ 是兼容入口，agents/openai.yaml 只提供调用元数据。静态入口存在不表示所有客户端已通过自然语言触发验证。
+默认在会话中输出 Markdown。需要文件时沿用用户指定或当前业务仓合理路径。已有 CSV → Excel 渲染器接受新主表格式，并在同一工作表下方生成 9 列变更记录区：
 
-默认在会话中输出 Markdown。需要文件时沿用用户指定或工作区内合理路径。已有 CSV → Excel 渲染器接受新主表格式，并在同一工作表下方生成 9 列变更记录区：
+```bash
+python <skill>/scripts/render_xlsx.py --input plan.csv --output plan.xlsx
+python <skill>/scripts/render_xlsx.py --input plan.csv --changes changes.csv --output plan.xlsx
+```
 
-    python <skill>/scripts/render_xlsx.py --input plan.csv --output plan.xlsx
-    python <skill>/scripts/render_xlsx.py --input plan.csv --changes changes.csv --output plan.xlsx
-
-plan.csv 和可选的 changes.csv 表头见模板；没有变更输入时生成空白记录区。输出文件存在时默认拒绝覆盖。脚本使用已有 Python 和可选的 openpyxl；缺少运行环境时直接交付 Markdown 或两份 CSV 文本，不安装依赖作为前提。
+`plan.csv` 和可选的 `changes.csv` 表头见模板；没有变更输入时生成空白记录区。输出文件存在时默认拒绝覆盖。脚本使用已有 Python 和可选的 `openpyxl`；缺少运行环境时直接交付 Markdown 或两份 CSV 文本，不安装依赖作为前提。
 
 ## 自检
 
@@ -62,4 +62,4 @@ plan.csv 和可选的 changes.csv 表头见模板；没有变更输入时生成�
 - [ ] 自测覆盖涉及的外发接口，checklist、用例评审、MR 和提测事件均有落点。
 - [ ] 天/小时按 1 天 = 8 小时换算；里程碑没有重复估算。
 - [ ] 人员、起止日期和变更内容有来源，否则待定或留空。
-- [ ] 调查记录说明 codegraph: used/not used 及原因；没有编造实现或验证结果。
+- [ ] 调查记录说明 `codegraph: used/not used` 及原因；没有编造实现或验证结果。

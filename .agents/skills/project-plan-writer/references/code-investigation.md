@@ -4,7 +4,7 @@
 
 ## 先确定项目与规则
 
-- 目标工程由用户指定；未指定时按 [AGENTS.md §1](../../../../AGENTS.md#1-选项目) 选择。不要预设项目名、技术栈或模块名。
+- 目标工程默认为当前工作目录所在的业务仓；多仓时由用户指定，不预设项目名、技术栈或模块名。
 - 读目标工程实际存在的 `AGENTS.md`、`README*`、根 `pom.xml`/`build.gradle`/`package.json`、模块清单；模块索引存在才读。不要按常见文件名逐个试读，也不要假设 `docs/MODULES.md` 一定存在。
 - 技术栈以构建文件和锁文件为准；不要按目录名猜框架或版本。
 
@@ -18,10 +18,10 @@
 
 ## 代码检索
 
-按 [AGENTS.md §1](../../../../AGENTS.md#1-选项目) 的检索顺序执行：
+按以下顺序定向检索：
 
 - 开始前检查 `test -d <工程>/.codegraph && command -v codegraph`。
-- 两者都有时优先 Codegraph：符号/路由用 `codegraph query -p <工程> "<符号>"`；调用链/影响面用 `codegraph explore -p <工程> "<范围>"`。大索引 `explore` 可能超过 60 秒，优先 `query` 或后台运行。薄封装 `.tools/cg <工程> symbol|area|status ...`。
+- 两者都有时优先 Codegraph：符号/路由用 `codegraph query -p <工程> "<符号>"`；调用链/影响面用 `codegraph explore -p <工程> "<范围>"`。大索引 `explore` 可能超过 60 秒，优先 `query` 或后台运行。
 - Codegraph 返回的源码算已读过，同一段不要重复读。
 - 索引或 CLI 不可用时，用限定范围的 `Grep`/`Glob`；终端用 `git -C <工程> grep -n`。不要全仓扫描。
 - 在调查记录中写一行 `codegraph: used (query/explore)` 或 `codegraph: not used (原因)`。
@@ -78,7 +78,7 @@
 
 | 项 | 来源 |
 |---|---|
-| 目标工程/模块 | 用户指定或 AGENTS 选择；根目录/构建文件 |
+| 目标工程/模块 | 当前业务仓或用户指定；根目录/构建文件 |
 | 语言/框架/版本 | `pom.xml`、`build.gradle`、`package.json`、锁文件 |
 | 模块边界 | 根构建文件 modules、目录、项目 AGENTS |
 | 入口/调用链 | Codegraph query/explore 或限定范围搜索 |
