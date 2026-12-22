@@ -1,7 +1,7 @@
 # ai-dev-hub 1.2.0 状态记录
 
 ## 当前轮次
-- 轮次：50（第 1–10 轮完成 1.2.0 全部待办与 4 项自查项；第 11–30 轮完成首轮 20 轮探索优化；第 31–50 轮完成第二批 20 轮深度优化并全量验收通过；触发停止条件：满 20 轮优化且自查项全过）
+- 轮次：55（第 1–10 轮完成 1.2.0 全部待办与 4 项自查项；第 11–50 轮完成两批 40 轮探索优化；第 51–55 轮完成两波 5 关卡靶场盲测实战校准并全量验收通过）
 - 分支：`release/1.2.0`
 - 基线提交：`a656855`
 
@@ -24,26 +24,15 @@
 - **开工 (`4ffc61c`)**：创建分支 `release/1.2.0`，保存 `_work/1.2.0/LOOP.md`，初始化 `STATE.md` 与 `cards.md`。
 - **第 1–10 轮 (`f430491`..`d319695`)**：完成首批 20 条经验卡确认、清框架、7 个既有 Skill 自包含与脱敏、新增 `requirement-intake` 与 `pre-commit-self-check`、`hcp-AGENTS.md` 草稿、三端一条命令安装与 5 分钟上手指南，并首次全量通过 4 项自查。
 - **第 11–30 轮 (`1a5dd95`..`65655f2`)**：补齐全部 10 个 Skill 的 Codex `openai.yaml`、补充新 Skill 脱敏样例与中英双语触发边界、升级 `project-agents.md`/`gitlab-mr-template.md`/`handoff-card.md` 并建立模板索引、重写 `CONTRIBUTING.md` 与 `CHANGELOG.md`、清理文档/工程类 Skill 残留工作区措辞、新增安全卸载与排查、沉淀第二批 10 条待确认经验卡（`C-21`–`C-30`）。
-- **第 31 轮 (`42f619c`)**：重写 `WORKFLOW.md` 为 1.2.0 研发全流程 Skill 路由地图（30 行），所有链接校验通过。
-- **第 32 轮 (`5bc64bf`)**：对齐 `POLICY.md` 为 1.2.0 独立业务仓模型，移除 `AGENTS.md#1-选项目` 断锚与 `.trellis/tasks/` 残留引用。
-- **第 33 轮 (`f78d551`)**：按 1.2.0 独立业务仓模式重写 `workflows/team-guide.md`（52 行），提供 4 个高频日常可直接复制提示词与 PC/移动端通用原则。
-- **第 34 轮 (`381ece4`)**：更新 `workflows/evals/skill-routing-cases.json` 覆盖全部 10 个发布 Skill（移除 `hub-*`，补齐 `requirement-intake` 与 `pre-commit-self-check`），运行 `eval_skills.py` 10/10 通过。
-- **第 35 轮 (`5a9d992`)**：为 `workspace-bug-diagnosis` 新增 `references/bug-reply-and-repro.md`，落地已确认经验卡 `C-14`/`C-15` 与脱敏缺陷回复模板（`SKILL.md` 23 行）。
-- **第 36 轮 (`5a0976f`)**：在 `design-doc-writer/references/review-checklist.md` 嵌入已确认详设红线 `C-04`–`C-06`。
-- **第 37 轮 (`3cde3dd`)**：在 `project-plan-writer/references/estimation.md` 嵌入已确认拆项必查 `C-01`/`C-03`/`C-16`/`C-17`。
-- **第 38 轮 (`4033b1f`)**：在 `requirement-intake/references/clarification-questions.md` 补充跨端/PC/移动端通用澄清问题（不涉栈内编造）。
-- **第 39 轮 (`ef915b3`)**：在 `pre-commit-self-check/references/checklist.md` 增加 P0/P1/待人工核实命中分级与统一输出表头。
-- **第 40 轮 (`b8bb565`)**：在 `workspace-change-review/references/company-review-and-api.md` 对齐已确认 `C-16`/`C-17`/`C-19`/`C-20`（AI 生成代码与两阶段发布兼容）。
-- **第 41 轮 (`e936356`)**：更新 `workflows/context/company/document-toolchain.md`，移除 `.tools/doc-tool` 与 `workflow.py doctor` 旧引用，对齐外部 `DOC_TOOL_CLI` 约定。
-- **第 42 轮 (`c08f683`)**：新增 `workflows/templates/release-checklist.md`（上线前检查与回滚预案模板，`C-13`/`C-16`/`C-17`）并索引。
-- **第 43 轮 (`bcc61e7`)**：新增 `workflows/templates/bug-reply-template.md`（标准缺陷回复模板，`C-14`/`C-15`）并索引。
-- **第 44 轮 (`fd1c47c`)**：重写 `workflows/architecture.md`（28 行）为 1.2.0 发布源薄架构，移除已删组件引用。
-- **第 45 轮 (`37e9e41`)**：新增通用前端独立业务仓模板 `workflows/templates/frontend-agents.md`（22 行，仅含通用工程护栏）并索引。
-- **第 46 轮 (`76c3750`)**：沉淀第三批 10 条社区经验卡 `C-31`–`C-40`（结构化日志与 Trace ID、文件上传安全、大批量流式导出、API 向后兼容与弃用、UTC 时区、金额定点精度、特性开关生命周期与双路径测试、锁文件依赖固定、异常日志防重复），均标 `待确认`，0 泄漏进 Skill。
-- **第 47 轮 (`c237680`)**：在 `README.md` 增加「从 1.1.x 升级到 1.2.0」迁移指南并关联 `WORKFLOW.md` 与 `workflows/team-guide.md`，8 份核心文档链接全校验通过。
-- **第 48 轮 (`fe3d6da`)**：统一并校验全部 10 个 Skill 的 `agents/openai.yaml`（统一 `$skill` 调用与最新输出规范），`eval_skills.py` 通过。
-- **第 49 轮 (`aba1ff2`)**：更新 `CHANGELOG.md` 的 `v1.2.0` 发布说明并完成全仓合规、脱敏、链接、行数与待确认卡零泄漏审计（0 错误）。
-- **第 50 轮（本轮最终验收）**：更新 `STATE.md`，复跑 4 项自查、`eval_skills.py` 与空目录 10 Skill × 3 客户端安装/安全卸载/重装演练，导出最终 `release/1.2.0` 离线补丁包与 40 条经验卡清单。
+- **第 31–50 轮 (`42f619c`..`6700147`)**：重写 `WORKFLOW.md`、`POLICY.md`、`workflows/team-guide.md`、`workflows/architecture.md` 与 `document-toolchain.md`；更新 `skill-routing-cases.json`（`eval_skills.py` 10/10 PASS）；将 `C-01`–`C-20` 嵌入工程/文档类 Skill；新增上线、缺陷、前端通用模板；沉淀 `C-31`–`C-40` 待确认卡；补齐 1.1.x 迁移指南与 `openai.yaml` 统一校验。
+- **第 51 轮 (`0ad3590`)**（第一波盲测修复）：统一 `pre-commit-self-check` 的 6 列表头（消除 `SKILL.md`/`checklist.md`/`examples.md` 漂移），补充同卡多点拆分、已删公开常量检查及 `C-16` 与 `C-17` 分工细则。
+- **第 52 轮 (`9f9fbeb`)**（第一波盲测修复）：在 `requirement-intake/references/clarification-questions.md` 补齐 `C-08`/`C-09`/`C-16`/`C-17` 自包含解释，在 `dev-readiness-20.md` 标明 8 条默认阻断项，并在 `examples.md` 补充 `已满足`/`不适用` 判定样例。
+- **第 53 轮 (`7dd8d7c`)**（第一波盲测修复）：在 `workspace-bug-diagnosis/references/bug-reply-and-repro.md` 与 `workflows/templates/bug-reply-template.md` 补齐 `failed` 状态与工单描述 vs 代码现实偏差核对步骤。
+- **第 54 轮 (`b507751`)**（第二波盲测修复）：
+  - `pre-commit-self-check`（盲测回归确认 11/11 命中、0 表头漂移）：统一 `P0 阻断` / `P1 建议修改` / `待人工核实` 精确标签、理清 `C-13` 分级边界、按编号排列 `C-18` 并在 `examples.md` 补齐 `待人工核实` 样例行。
+  - `workspace-change-review`（Level 4 盲测命中 11 项，含 9/9 预埋坑 + 删常量 + `bool` 边界缺陷）：在 `company-review-and-api.md` 显式增加「公开常量/导出符号删除」核查并泛化敏感数据表述。
+  - `project-plan-writer`（Level 5 盲测完整输出两阶段 6.7 人天计划、正确处理 `codegraph` 缺失与破坏性迁移冻结）：在 `estimation.md` 优先统一 `0.25 天` 取整步进并增加「分支已有破坏性迁移脚本需单列冻结/撤出任务」规则；在 `template.md` 明确纯契约对齐无前端开发时放立项阶段、省略前台占位行。
+- **第 55 轮（本轮最终验收）**：更新 `CHANGELOG.md` 与 `STATE.md`，重装更新后的 10 个 Skill 到三端用户目录，复跑 4 项自查、`eval_skills.py` 10/10 与空目录三端安装/安全卸载/重装演练，导出最新 `release/1.2.0` 离线补丁包与 5 关卡靶场演练包。
 
 ## 待你回答/确认的问题（非阻塞 1.2.0）
 1. **待确认的 20 条经验卡（`C-21`–`C-40`）是否确认合入 Skill（或挑选其中哪几条）？**（当前均标 `待确认`，0 条进入 Skill）
