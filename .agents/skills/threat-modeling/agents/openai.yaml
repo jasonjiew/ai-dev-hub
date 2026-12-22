@@ -1,0 +1,4 @@
+interface:
+  display_name: "L3 安全威胁建模"
+  short_description: "针对新信任边界或认证架构变化，基于真实源码证据进行数据流与 STRIDE 威胁建模"
+  default_prompt: "使用 $threat-modeling，基于当前仓库真实入口、身份与数据流证据进行 STRIDE 威胁建模，区分架构风险、源码事实与运行缺陷，并给出最小验证建议。"
