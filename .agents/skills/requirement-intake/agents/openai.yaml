@@ -1,0 +1,4 @@
+interface:
+  display_name: "接需求澄清与准入核对"
+  short_description: "接需求时梳理澄清问题并逐项核对开发准入 20 项，输出缺项与依据"
+  default_prompt: "使用 $requirement-intake，根据当前需求材料梳理缺失的关键澄清问题，并按开发准入 20 项逐项核对，输出准入结论、澄清问题列表与缺项依据。"
