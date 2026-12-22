@@ -24,3 +24,13 @@
 | C-18 | 组内同步 | 同一类打回点或线上踩坑出现两次以上时，必须提炼成“可执行的一句话检查点 + 脱敏反例”沉淀到团队经验卡并同步全组。 | 踩坑只在个人复盘文档或群聊提了一句，两周后另一位同事在同类模块再次踩坑。 | Definition of Ready Retrospective Rule；王杰确认（2026-12-21） | 已确认 |
 | C-19 | AI赋能 | 严禁合并自己无法逐行解释的 AI 生成代码；合并前必须核对所有新增导入包、API 和配置项是否真实存在于当前项目依赖版本中。 | AI 编造了高版本 SDK 才有的参数名，本地未跑编译或测试直接提交，CI 直接挂掉。 | Practical Checklist for Reviewing AI-Generated Code；王杰确认（2026-12-21） | 已确认 |
 | C-20 | AI赋能 | AI 编写的代码不得仅靠同一个模型自审放行，且任何情况下禁止通过修改/放宽 CI、跳过测试或删除断言来“变绿”；最终合并必须由具名工程师负责。 | AI 为了让单测通过，直接删掉了原有边界断言并放宽 lint 规则，掩盖了真实回归。 | Greptile & AI Code Review Best Practices & `standards.md` RD517；王杰确认（2026-12-21） | 已确认 |
+| C-21 | 开发 | 禁止在数据库事务内发起外部 HTTP/RPC 调用，防止慢响应拉长事务持锁时间并打满数据库连接池。 | 下单事务内同步调第三方通知接口，对方超时 30 秒拖死全部业务连接池。 | Community: Making API Calls within a Transaction Boundary & Connection Pool Exhaustion Guide | 待确认 |
+| C-22 | 开发 | 存在并发修改的共享记录（库存、配额、状态机）必须使用版本号乐观锁或悲观锁，冲突时返回明确错误或有界退避重试，防止丢失更新。 | 两位运营同时编辑同一配置记录，后提交者直接覆盖前者修改且无任何冲突提示。 | Community: Optimistic Locking Implementation & Concurrent Updates Guide | 待确认 |
+| C-23 | 开发 | Cache-Aside 写路径必须先更新数据库再删除所有受影响缓存键，并为缓存 TTL 增加随机抖动，防止脏缓存与同时失效引发雪崩。 | 先删缓存再写库，高并发下旧值被并发读重新回填，导致用户长期看到过期数据。 | Community: Redis Cache Layer Architecture Guide & AWS Builder Cache Invalidation | 待确认 |
+| C-24 | 开发 | 热点缓存失效须考虑请求合并或限流降级，且核心交易校验必须以数据库为准，不得把缓存当强一致性唯一数据源。 | 缓存集群短暂重启时全量请求直接穿透数据库，导致主库 CPU 100% 不可用。 | Community: Redis Cache Layer Architecture Guide & AWS Builder Cache Invalidation | 待确认 |
+| C-25 | 开发 | 异步消息消费与定时任务必须基于业务唯一键或 Tick ID 做幂等去重，定时任务配置防重入锁/并发策略，失败消息设重试上限并入死信队列（DLQ）。 | 多实例部署未加调度锁，定时结算任务同时跑出三份重复账单。 | Community: Azure Architecture Center Background Jobs & Distributed Cron Checklist | 待确认 |
+| C-26 | 开发 | 禁止在异步消息队列 Payload 中明文携带密钥、Token 或敏感个人数据，仅传递受保护存储的引用 ID 由消费者按最小权限查询。 | 队列消息体直接塞入完整用户身份与凭证，死信队列排查日志直接泄露敏感信息。 | Community: Azure Architecture Center Best Practices for Background Jobs | 待确认 |
+| C-27 | 开发 | 列表与搜索接口必须强制分页并校验最大页大小上限，禁止无界全表查询；禁止在循环中逐条查库（N+1 查询）。 | 列表接口未限制 `pageSize`，调用方传入 100000 导致服务 OOM 崩溃。 | Community: The N+1 Query Problem & Unbounded List Pagination Checklist | 待确认 |
+| C-28 | 开发（前端通用） | 表单提交进行中必须禁用防连点，搜索/切换类异步请求须取消或丢弃过期响应，组件卸载时清理事件监听与定时器。 | 快速切换筛选条件时旧请求晚于新请求返回，页面列表被旧数据覆盖。 | Community: Frontend System Design & Frontend Engineering Pitfalls | 待确认 |
+| C-29 | 开发（移动端通用） | 弱网或离线重试场景下，幂等键必须按“单次用户意图”生成并在重试时复用，禁止每次重试生成新键，且重试须设上限并明确反馈用户。 | 弱网重试逻辑每次重新生成请求 ID，网络恢复后同一提交被重复落库 3 次。 | Community: Slow Mobile Networks Idempotency Checklist | 待确认 |
+| C-30 | 开发（移动端/边缘端通用） | 关键写操作在弱网断连或切后台恢复时必须以服务端权威结果为准，不得仅凭客户端按钮禁用或本地内存状态判定业务成功。 | 请求发出后 App 被系统杀进程，用户重开后以为失败再次提交，产生重复单据。 | Community: Mobile Observability Architecture & Store-and-Forward Design | 待确认 |
