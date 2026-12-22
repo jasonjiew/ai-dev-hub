@@ -2,10 +2,10 @@
 
 ## v1.2.0 — 2026-12-21
 
-- **定位升级为 Skill 与模板发布源**：移除 `hub-*`、`.trellis/`、`.agents/tools/workflow.py`、`.agents/tools/evidence.py`、`.claude/`、`.agent/` 与 `workflow.workspace.example.json`；重写 `README.md`、`AGENTS.md`（24 行）、`CONTRIBUTING.md`（30 行）与 `.gitignore`，同事直接在各自业务仓开发即可自动带上团队经验。
-- **10 个发布 Skill 全部自包含并补齐 Codex 元数据**：`requirement-doc-writer`、`design-doc-writer`、`fault-analysis-report-writer`、`project-plan-writer` 及既有 3 个工程 Skill 均内嵌本地 `references/`，移除仓外相对链接与内网 IP；`.tools/doc-tool` 移出仓库，下载地址标记 `未知` 待补充；全部 10 个 Skill 补齐 `agents/openai.yaml`。
-- **新增「接需求」与「提交前自查」Skill**：基于 20 条已确认经验卡（`C-01`–`C-20`）新增 `requirement-intake`（澄清必问清单 + 开发准入 20 项 + 脱敏样例）与 `pre-commit-self-check`（逐条对照 `git diff` 命中清单 + 脱敏样例），并明确与 `requirement-doc-writer`、`workspace-change-review` 的触发边界。
-- **业务仓模板与一条命令安装**：提供 `hcp` 业务仓 `AGENTS.md` 草稿（`_work/1.2.0/drafts/hcp-AGENTS.md`，28 行），升级 `workflows/templates/` 下的单仓 `AGENTS.md`、GitLab MR 与交接卡模板；`README.md` 提供 Gemini CLI（`~/.gemini/skills/`）、Codex（`~/.agents/skills/`）、Claude Code（`~/.claude/skills/`）Bash/PowerShell 一条命令安装与 5 分钟上手指南，并在空目录演练通过。
+- **定位升级为 Skill 与模板发布源**：移除 `hub-*`、`.trellis/`、`.agents/tools/workflow.py`、`.agents/tools/evidence.py`、`.claude/`、`.agent/` 与 `workflow.workspace.example.json`；重写 `README.md`（含 1.1.x 迁移指南、安全卸载与常见排查）、`AGENTS.md`（24 行）、`WORKFLOW.md`（全流程 Skill 地图）、`POLICY.md`、`CONTRIBUTING.md`（30 行）、`workflows/team-guide.md`、`workflows/architecture.md` 与 `.gitignore`。
+- **10 个发布 Skill 全部自包含并补齐 Codex 元数据**：`requirement-doc-writer`、`design-doc-writer`、`fault-analysis-report-writer`、`project-plan-writer` 及既有 3 个工程 Skill 均内嵌本地 `references/`，移除仓外相对链接、内网 IP 与旧父工作区措辞；`.tools/doc-tool` 移出仓库，下载地址标记 `未知` 待补充；全部 10 个 Skill 补齐并统一 `agents/openai.yaml`；更新 `workflows/evals/skill-routing-cases.json` 并通过 `eval_skills.py` 10/10 静态校验。
+- **新增「接需求」与「提交前自查」并贯穿已确认经验卡（`C-01`–`C-20`）**：新增 `requirement-intake`（澄清清单 + 跨端通用补充 + 开发准入 20 项 + 脱敏样例）与 `pre-commit-self-check`（P0/P1/待人工核实分级 + 脱敏 diff 命中样例），并将已确认经验卡同步嵌入 `workspace-bug-diagnosis`（`C-14`/`C-15`）、`design-doc-writer`（`C-04`–`C-06`）、`project-plan-writer`（`C-01`/`C-03`/`C-16`/`C-17`）与 `workspace-change-review`（`C-16`/`C-17`/`C-19`/`C-20`）。另沉淀 20 条待确认社区经验卡（`C-21`–`C-40`）于 `_work/1.2.0/cards.md`，确认前不合入 Skill。
+- **业务仓模板体系与三端一条命令安装**：提供 `hcp` 业务仓 `AGENTS.md` 草稿（`_work/1.2.0/drafts/hcp-AGENTS.md`，28 行），升级并新增 `workflows/templates/` 下的单仓 `AGENTS.md`、前端通用 `AGENTS.md`、GitLab MR、上线与回滚检查、缺陷回复、交接卡与模板索引；`README.md` 提供 Gemini CLI（`~/.gemini/skills/`）、Codex（`~/.agents/skills/`）、Claude Code（`~/.claude/skills/`）Bash/PowerShell 一条命令安装、安全卸载与 5 分钟上手指南，并在空目录演练通过。
 
 ## v1.1.0-beta — 2026-12-03
 
