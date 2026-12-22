@@ -1,22 +1,25 @@
-# AGENTS.md（单业务仓速查模板 · 建议控制在 25 行内）
+# AGENTS.md（单业务仓速查模板 · 建议控制在 35 行内）
 
-> 只写 AI 无法从代码直接推断的事实。通用编码纪律与红线由父工作区或用户全局 `AGENTS.md` 承接，不在此重复。
-> 如需兼容旧版或自定义 Claude Code，在同目录放一个仅含 1 行 `@AGENTS.md` 的 `CLAUDE.md`。
+> 拷入业务仓根目录后按实际代码填写，只写 AI 无法从代码直接推断的事实。通用接需求、提交前自查与文档规范由用户级 Skill 承接，不在此重复。
+> 如需兼容 Claude Code，可在同目录放一个仅含 1 行 `@AGENTS.md` 的 `CLAUDE.md`。
 
-## 1. 精确命令（可直接运行 `python -B .agents/tools/detect.py --project <项目> --emit-template` 生成初稿）
+## 1. 精确命令（须核实真实存在，未知项填“未知”）
 
 - 构建：`<精确构建命令，例如 mvn -pl module-a -am test-compile>`
-- 单测：`<精确单测命令，例如 npm test -- --run / mvn test -Dtest=FooTest>`
-- 检查 / Lint：`<精确静态检查命令>`
+- 单测：`<精确单测命令，例如 mvn test -Dtest=FooTest -DskipTests=false / npm test>`
+- 静态检查 / Lint：`<精确检查命令，无则写“无”>`
 
-## 2. 核心目录地图
+## 2. 核心目录地图与关联仓
 
 - `<src/api/>`：对外接口与路由入口
 - `<src/domain/>`：核心业务规则与状态流转
 - `<tests/>`：单元测试与集成测试
+- 关联仓 / 文档归属：`<例如前端仓、需求/设计文档仓，无则写“无”>`
 
-## 3. 统一安全护栏与本仓特殊坑
+## 3. 安全护栏、禁区与宿主注意
 
-- 鉴权 / 权限校验统一入口：`<例如 src/security/AuthGuard.java>`（新增接口必须复用，禁止照抄旧模块绕过写法）
+- 鉴权 / 租户隔离统一入口：`<例如 src/security/AuthGuard.java>`（新增接口必须复用，禁止照抄旧模块绕过写法）
 - 输入校验 / 防注入工具：`<例如 src/common/Validator.ts>`
-- 特殊坑：`<例如 legacy/ 目录为 GBK 编码；generated/ 为自动生成文件禁止手改；默认活跃分支为 release-v1.x>`
+- 禁止 AI 修改的目录或文件：`<例如 generated/、旧迁移脚本、受控配置>`
+- 编码与加密提示：保持原文件编码与行尾；如遇透明加密导致读到密文/乱码，直接报告“读不到”，严禁猜测。
+- 严禁读取 `.env` 与密钥；日志与提交说明不得包含客户名、患者数据或内网地址。
