@@ -11,6 +11,6 @@
 - 对文件/本地数据库/缓存、升级兼容与关闭保存流程检查真实错误后果；EF Core/ASP.NET 专属建议仅在依赖和任务确实涉及时采用。
 - 沿用已有 MSTest/NUnit/xUnit 或 UI/设备验收，不自动引入测试框架。命令行构建与桌面运行/交互验证分开说明。
 
-本参考尚未在本工作区真实 PC 仓库验证。异步、取消、资源方法参考 awesome-skills/code-review-skill 的 csharp.md（MIT）；桌面生命周期与旧版本约束为本地适配，移除了上游 ASP.NET/.NET 8 默认前提。
+本参考尚未在真实 PC 业务仓验证，仅作为通用审查提示。异步、取消、资源方法参考 awesome-skills/code-review-skill 的 csharp.md（MIT）；桌面生命周期与旧版本约束为本地适配，移除了上游 ASP.NET/.NET 8 默认前提。
 
 来源与许可见 [来源](../SOURCE.md) 和 [新增来源许可](../THIRD_PARTY_LICENSES.md)。
