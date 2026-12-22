@@ -53,7 +53,7 @@ Get-ChildItem -Directory ".agents\skills" | ForEach-Object { $n = $_.Name; @("$H
    - Codex：会话中输入 `/skills` 或 `$`
    - Claude Code：会话中输入 `/` 查看已发现的 Skill（如未显示请重开会话）
 4. **照常干活（2 分钟）**：在业务仓直接用自然语言接需求、做提交前自查、写需求/详设/故障报告、拆计划、查 Bug 或做 MR 只读审查，客户端会按 `description` 自动触发对应 Skill。
-5. **按需补业务仓 `AGENTS.md`（30 秒）**：若业务仓还没有 `AGENTS.md`，可参考 [单仓速查模板](workflows/templates/project-agents.md) 写 20 行以内的构建命令、单测命令与安全护栏。
+5. **按需补业务仓模板（30 秒）**：若业务仓还没有 `AGENTS.md` 或 MR 模板，可查阅 [业务仓模板索引](workflows/templates/README.md)（含 [单仓速查模板](workflows/templates/project-agents.md)、GitLab MR 模板与交接卡）。
 6. **后续升级**：团队发布新版本时，在本仓 `git pull` 后重新执行上方一条安装命令即可覆盖更新。
 
 ### 常见排查
