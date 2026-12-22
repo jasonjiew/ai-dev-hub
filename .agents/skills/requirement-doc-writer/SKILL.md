@@ -1,6 +1,6 @@
 ---
 name: requirement-doc-writer
-description: "编写或补全康尚 KF-2090 软件需求说明书的功能需求。仅当目标项目已采用 KF-2090 格式且需要产出正式分层字段、行为与验收标准时触发；普通需求澄清与草案不用本 Skill。"
+description: "编写或补全康尚 KF-2090 软件需求说明书的正式功能需求。仅当目标项目已采用 KF-2090 格式且需产出正式分层字段、行为与验收标准时触发；刚接需求做澄清提问与开发准入 20 项核对请用 requirement-intake。"
 metadata:
   scope: company
 ---
