@@ -1,20 +1,3 @@
-# Business projects and local materials placed under this workspace stay in their own repositories.
-/*/
-!/.agents/
-!/.claude/
-!/.agent/
-!/.trellis/
-!/.tools/
-!/workflows/
-
-# Share the pinned portable component and the Codegraph CLI wrapper.
-/.tools/*
-!/.tools/doc-tool/
-!/.tools/cg
-
-# Optional local project selection
-/workflow.workspace.json
-
 # Generated artifacts and caches
 __pycache__/
 *.py[cod]
@@ -26,19 +9,7 @@ __pycache__/
 *.bak
 /*.html
 
-# Recovered historical reports are local reference material
-/reports/
-
-# These files are part of the original portable runtime.
-!/.tools/doc-tool/DocTool/_internal/**/*.py[cod]
-
-# Per-member Trellis tasks and session state stay local.
-/.trellis/tasks/
-/.trellis/workspace/
-/.trellis/.runtime/
-/.trellis/.developer
-/.trellis/.current-task
-
-# Local cross-repo handoff cards and build-time distribution artifacts
+# Local working notes, drafts, and build-time distribution artifacts
 /_work/
 /dist/
+/reports/
