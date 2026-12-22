@@ -77,7 +77,13 @@ Get-ChildItem -Directory ".agents\skills" | ForEach-Object { $n = $_.Name; @("$H
 | `threat-modeling` | L3 完整安全威胁建模（信任边界、数据流与 STRIDE） |
 | `workflow-debug` | 仅在用户显式要求复盘 AI 工作流时触发 |
 
-## 4. 维护约定
+## 4. 从 1.1.x 升级到 1.2.0（老成员必看）
+
+- **无需再把业务仓放进 `ai-dev-hub`**：直接把业务仓放回你习惯的目录，在本仓执行第 1 节的一条安装命令后，直接在业务仓打开 AI 客户端即可。
+- **不再调用 `hub-start` / `hub-check` / `.trellis`**：日常全流程对应关系见 [全流程 Skill 路由地图](WORKFLOW.md) 与 [团队使用手册](workflows/team-guide.md)。
+- **清理旧镜像**：若你之前手动把旧版 `hub-*` Skill 拷进过 `~/.gemini/skills`、`~/.agents/skills`、`~/.codex/skills` 或 `~/.claude/skills`，直接删除对应 `hub-*` 目录即可。
+
+## 5. 维护约定
 
 - 仅维护 `.agents/skills/` 唯一发布源，不维护 `.claude/`、`.agent/` 或 `.trellis/` 镜像。
 - 每个 `SKILL.md` ≤ 100 行，细则放同目录 `references/`，且不得存在指向本 Skill 目录以外的链接。
