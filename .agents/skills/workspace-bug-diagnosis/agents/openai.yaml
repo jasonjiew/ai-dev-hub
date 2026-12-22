@@ -1,4 +1,4 @@
 interface:
   display_name: "Bug 证据与根因定位"
   short_description: "只读排查 Bug、失败测试或异常调用链，给出根因证据、验证命令卡与缺陷回复草稿"
-  default_prompt: "使用 $workspace-bug-diagnosis，只读调查当前仓库的 Bug、失败测试或异常调用链，核对调用方契约，输出已证实根因、待验证假设与验证命令卡；如要求再起草缺陷回复。"
+  default_prompt: "使用 $workspace-bug-diagnosis，只读调查当前仓库的 Bug、失败测试或异常调用链，核对调用方契约，输出已证实根因、待验证假设、优先失败复现用例建议与验证命令卡；如要求再起草缺陷回复（未提交标待提交）。"

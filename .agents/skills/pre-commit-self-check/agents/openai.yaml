@@ -1,4 +1,4 @@
 interface:
   display_name: "提交前自查"
   short_description: "提交代码或提测前逐条对照团队已确认打回点扫描 git diff，输出命中位置"
-  default_prompt: "使用 $pre-commit-self-check，只读扫描当前仓库 git diff，逐条对照团队已确认的打回点与踩坑清单，输出精确的命中文件、行号、依据与最小修正建议。"
+  default_prompt: "使用 $pre-commit-self-check，只读扫描当前仓库 git diff，逐条对照团队已确认的打回点与踩坑清单，按 P0/P1/待人工核实 分级输出精确命中位置（文件:行号）、依据与最小修正建议。"
