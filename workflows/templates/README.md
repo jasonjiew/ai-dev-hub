@@ -7,6 +7,7 @@
 | 模板 | 建议复制到业务仓路径 | 用途 |
 | --- | --- | --- |
 | [project-agents.md](project-agents.md) | `<业务仓>/AGENTS.md` | 业务仓速查卡（≤50 行）：技术栈、构建/单测命令、禁区目录与安全护栏 |
+| [frontend-agents.md](frontend-agents.md) | `<前端业务仓>/AGENTS.md` | 前端独立业务仓速查卡模板（≤30 行，仅含通用工程护栏，不编造栈内细节） |
 | [gitlab-mr-template.md](gitlab-mr-template.md) | `<业务仓>/.gitlab/merge_request_templates/Default.md` | GitLab MR 描述模板，对齐 1.2.0 已确认的提交前自查点与真实验证记录 |
 | [release-checklist.md](release-checklist.md) | 每次发布复制到发布单/变更工单 | 上线前核查最新 HEAD 验证、两阶段库表变更与可执行回滚方案（`C-13` / `C-16` / `C-17`） |
 | [bug-reply-template.md](bug-reply-template.md) | 缺陷单回复「已解决」时直接复制 | 规范填写根因、修复措施、真实修复提交/待提交、源码位置与回归用例（`C-14` / `C-15`） |
