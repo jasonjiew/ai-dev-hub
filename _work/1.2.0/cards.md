@@ -34,3 +34,13 @@
 | C-28 | 开发（前端通用） | 表单提交进行中必须禁用防连点，搜索/切换类异步请求须取消或丢弃过期响应，组件卸载时清理事件监听与定时器。 | 快速切换筛选条件时旧请求晚于新请求返回，页面列表被旧数据覆盖。 | Community: Frontend System Design & Frontend Engineering Pitfalls | 待确认 |
 | C-29 | 开发（移动端通用） | 弱网或离线重试场景下，幂等键必须按“单次用户意图”生成并在重试时复用，禁止每次重试生成新键，且重试须设上限并明确反馈用户。 | 弱网重试逻辑每次重新生成请求 ID，网络恢复后同一提交被重复落库 3 次。 | Community: Slow Mobile Networks Idempotency Checklist | 待确认 |
 | C-30 | 开发（移动端/边缘端通用） | 关键写操作在弱网断连或切后台恢复时必须以服务端权威结果为准，不得仅凭客户端按钮禁用或本地内存状态判定业务成功。 | 请求发出后 App 被系统杀进程，用户重开后以为失败再次提交，产生重复单据。 | Community: Mobile Observability Architecture & Store-and-Forward Design | 待确认 |
+| C-31 | 开发 | 关键业务入口与跨服务调用必须输出结构化日志并透传关联 ID（Trace/Correlation ID），字段名保持稳定，预期业务分支不得打 `ERROR`。 | 线上多服务串联失败时日志无关联 ID，排查只能靠秒级时间戳人工对表。 | Community: Structured Logging PR Review & OpenObserve Logging Best Practices | 待确认 |
+| C-32 | 开发 | 文件上传必须在服务端按白名单校验扩展名与真实文件头（不信 `Content-Type`），限制大小、重命名为系统生成名并存放在 Web 根目录外，防路径穿越。 | 直接用前端上传的原文件名拼接磁盘路径，被传入 `../` 覆盖服务器配置文件。 | OWASP File Upload Cheat Sheet & REST Security Cheat Sheet | 待确认 |
+| C-33 | 开发 | 大批量数据导出或下载必须限制单次规模并采用流式/分页或异步生成，禁止一次性将全量结果集加载到内存导致 OOM。 | 导出全年明细时一次性查全表装入内存生成 Excel，触发容器 OOM 重启影响同节点其他接口。 | OWASP REST Security Cheat Sheet & Production Performance Best Practices | 待确认 |
+| C-34 | 详细设计 | 公共或跨端 API 变更必须区分兼容与破坏性改动；未经过弃用通知、调用监控与版本过渡期前，禁止直接删字段、改类型或收紧必填校验。 | 后端直接把响应字段从字符串改为数组，未发版本过渡通知导致老版本客户端首页崩溃。 | Community: API Backward Compatibility & Deprecation Plan Checklist | 待确认 |
+| C-35 | 开发 | 服务端存储与跨端传输时间统一使用 UTC（ISO 8601 带时区标识），仅在展示层按明确时区转换，禁止用无时区本地时间做跨区比较。 | 客户端传本地无时区时间字符串，跨时区或夏令时切换时出现账单/记录归属日期错乱。 | Community: Data Quality Playbook & OpenObserve Logging Best Practices | 待确认 |
+| C-36 | 开发 | 涉及金额、费率、计费或高精度测量值计算必须使用定点数/十进制类型（或最小整数单位），禁止使用二进制浮点数（`float`/`double`）直接运算比对。 | 优惠折扣用 `double` 累加导致出现 `0.01` 分差，对账校验持续报错。 | Community: Finance Data Quality Playbook | 待确认 |
+| C-37 | 上线 | 临时特性开关（Feature Flag）创建时必须登记负责人与清理到期日，全量放开后及时删除旧分支，且禁止用客户端开关替代服务端鉴权。 | 过期一年的灰度开关未清理，配置误触重新开启旧分支，引发线上资损与权限绕过。 | Community: Unleash / GrowthBook / Vercel Feature Flag Lifecycle Best Practices | 待确认 |
+| C-38 | 开发 | 新增或升级第三方依赖必须同时提交锁文件并固定版本，禁止在生产构建中使用浮动版本或未核实来源的依赖包。 | 未提交锁文件，CI 自动拉取了带破坏性改动的小版本升级导致生产构建异常。 | Community: Aikido Supply Chain Security Checklist | 待确认 |
+| C-39 | 提测 | 使用特性开关控制核心逻辑时，自动化测试与提测验证必须同时覆盖开关“开”和“关”两条路径，防止回滚关开关时崩溃。 | 上线前只测了开关打开的新逻辑，故障回滚关闭开关后发现旧路径已被改坏直接报 500。 | Community: Vercel & Unleash Feature Flag Testing Best Practices | 待确认 |
+| C-40 | 开发 | 异常只在真正处理或顶层边界记录一次完整上下文，禁止底层 `catch` 打完 `ERROR` 后又直接 `rethrow` 导致同一异常重复刷屏告警。 | Service、Controller、全局拦截器三层都打 `ERROR` 并重抛，单次超时触发三次 P1 告警风暴。 | Community: OpenObserve Logging Best Practices & Structured Logging PR Review | 待确认 |
