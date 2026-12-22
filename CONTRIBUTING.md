@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 跨项目复用的检查点、工作流或文档写作方法 | `.agents/skills/<skill-name>/` | 优先完善已有 Skill；触发场景与目标明显不同再新增 |
 | 业务仓专属的构建/单测命令、目录地图与安全护栏 | 对应业务仓根目录 `AGENTS.md` | 参考 [单仓速查模板](workflows/templates/project-agents.md)，不要写入本仓 |
-| 通用 MR / 交接卡 / 单仓模板 | `workflows/templates/` | 脱敏后供各业务仓直接复制使用 |
+| 通用 MR / 交接卡 / 单仓模板 | [模板索引](workflows/templates/README.md) | 脱敏后供各业务仓直接复制使用 |
 
 ## 2. 团队经验入库流程（防拍脑袋）
 
