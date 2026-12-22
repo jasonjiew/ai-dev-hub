@@ -26,17 +26,41 @@ for d in "$HOME/.gemini/skills" "$HOME/.agents/skills" "$HOME/.claude/skills"; d
 @("$HOME\.gemini\skills","$HOME\.agents\skills","$HOME\.claude\skills") | ForEach-Object { New-Item -ItemType Directory -Force -Path $_ | Out-Null; Copy-Item -Recurse -Force ".agents\skills\*" $_ }
 ```
 
+### 按需单端安装与卸载
+
+只用单个客户端时，把上面命令中的目录列表改为对应单个路径即可（如只装 Gemini CLI：`mkdir -p "$HOME/.gemini/skills" && cp -R .agents/skills/* "$HOME/.gemini/skills/"`）。
+
+如需仅卸载本仓发布的 Skill（保留你自己在用户目录里放的其他个人 Skill），在本仓根目录执行：
+
+**Linux / macOS / Git Bash：**
+
+```bash
+for s in .agents/skills/*/; do name="$(basename "$s")"; for d in "$HOME/.gemini/skills" "$HOME/.agents/skills" "$HOME/.claude/skills"; do rm -rf "$d/$name"; done; done
+```
+
+**Windows PowerShell：**
+
+```powershell
+Get-ChildItem -Directory ".agents\skills" | ForEach-Object { $n = $_.Name; @("$HOME\.gemini\skills","$HOME\.agents\skills","$HOME\.claude\skills") | ForEach-Object { Remove-Item -Recurse -Force -ErrorAction SilentlyContinue (Join-Path $_ $n) } }
+```
+
 ## 2. 5 分钟上手说明
 
 1. **拉取本发布源（1 分钟）**：将 `ai-dev-hub` 克隆到本地任意目录（无需把业务仓放进本仓）。
 2. **安装 Skill（30 秒）**：在 `ai-dev-hub` 根目录运行上方一条命令。
 3. **验证发现（1 分钟）**：切回你自己的业务仓，启动任意客户端验证 Skill 已加载：
-   - Gemini CLI：会话中输入 `/skills list`
+   - Gemini CLI：会话中输入 `/skills list`（若已开会话未刷新，执行 `/skills reload`）
    - Codex：会话中输入 `/skills` 或 `$`
-   - Claude Code：会话中输入 `/` 查看已发现的 Skill
+   - Claude Code：会话中输入 `/` 查看已发现的 Skill（如未显示请重开会话）
 4. **照常干活（2 分钟）**：在业务仓直接用自然语言接需求、做提交前自查、写需求/详设/故障报告、拆计划、查 Bug 或做 MR 只读审查，客户端会按 `description` 自动触发对应 Skill。
 5. **按需补业务仓 `AGENTS.md`（30 秒）**：若业务仓还没有 `AGENTS.md`，可参考 [单仓速查模板](workflows/templates/project-agents.md) 写 20 行以内的构建命令、单测命令与安全护栏。
 6. **后续升级**：团队发布新版本时，在本仓 `git pull` 后重新执行上方一条安装命令即可覆盖更新。
+
+### 常见排查
+
+- **Codex 出现重复 Skill**：检查旧路径 `~/.codex/skills/` 是否留有同名目录，删除旧副本仅保留 `~/.agents/skills/`。
+- **Gemini CLI 仍读到旧版规则**：在会话中执行 `/skills reload` 或重启终端。
+- **Windows PowerShell 复制报错**：确认当前工作目录是 `ai-dev-hub` 根目录（含 `.agents\skills`）；直接粘贴单行命令运行，不依赖执行策略（ExecutionPolicy）。
 
 ## 3. 已发布的自包含 Skill（`.agents/skills/`，共 10 个）
 
