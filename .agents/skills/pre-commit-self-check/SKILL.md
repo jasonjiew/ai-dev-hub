@@ -1,6 +1,6 @@
 ---
 name: pre-commit-self-check
-description: "提交代码、发起 MR/PR 或提测前的 diff 自查。当开发者完成改动准备 commit、提交 MR 或提测，需要逐条对照团队已确认的打回点与踩坑清单扫描 git diff 并输出精确命中位置时触发；独立深度代码评审请用 workspace-change-review。"
+description: "提交代码、发起 MR/PR 或提测前的快速 diff 自查（pre-commit / pre-MR self-check）。当开发者完成改动准备 git commit、提交 MR/PR 或提测，需要逐条对照团队已确认的打回点与踩坑清单扫描 git diff 并输出精确命中位置时触发；不用于跨栈深度代码评审（请用 workspace-change-review）。"
 metadata:
   scope: team
 ---

@@ -1,6 +1,6 @@
 ---
 name: requirement-intake
-description: "接需求澄清与开发准入核对。当刚接到口头需求、PRD 草稿、需求变更意向或评审前体检，需要梳理澄清问题并逐条核对开发准入 20 项、输出缺项与依据时触发；编写正式 KF-2090 需求文档请用 requirement-doc-writer。"
+description: "接需求澄清与开发准入核对（requirement intake / Definition of Ready）。当刚接到口头需求、PRD 草稿、需求变更意向、评审前体检，或需要梳理澄清问题并逐条核对开发准入 20 项、输出缺项与依据时触发；不用于编写正式 KF-2090 需求文档（请用 requirement-doc-writer）。"
 metadata:
   scope: team
 ---
