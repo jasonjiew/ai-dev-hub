@@ -21,3 +21,4 @@
 | [task-facts.json](task-facts.json) | 可选的单任务结构化事实记录模板（供跨排障/故障报告阶段交接参考） |
 | [stack-entry.md](stack-entry.md) | 可选的技术栈差异说明模板（按真实语言/构建差异补充，不替其他端编造经验） |
 | `mobile-agents.md` | 移动端独立业务仓 `AGENTS.md` 模板（仅含通用工程护栏） | 移动端业务仓负责人启用 |
+| `team-rollout-notice.md` | 团队群 5 分钟装包与 2 周双节点试点通知模板 | 技术负责人推广试点 |
