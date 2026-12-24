@@ -28,3 +28,5 @@
 1. 同一类打回点或线上踩坑出现 **≥ 2 次**，按 [贡献指南](CONTRIBUTING.md) 提炼为「可执行的一句话检查点 + 脱敏反例 + 依据」写入经验卡（初始状态 `待确认`）。
 2. 经技术负责人核实改为 `已确认` 后，合入对应 Skill 的 `references/`。
 3. 成员在本地 `ai-dev-hub` 执行 `git pull` 并重跑 [README.md](README.md) 中的一条安装命令，即可在所有业务仓同步最新团队经验。
+
+> **试点落地建议**：团队首次推广建议先抓两个最高频动作——接需求用 `requirement-intake`、提 MR 前用 `pre-commit-self-check`，群推广模板见 [团队试点通知](workflows/templates/team-rollout-notice.md)。
