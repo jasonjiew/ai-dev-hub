@@ -1,7 +1,7 @@
 # ai-dev-hub 1.2.0 状态记录
 
 ## 当前轮次
-- 轮次：60（第 1–10 轮完成 1.2.0 全部待办与 4 项自查项；第 11–50 轮完成两批 40 轮探索优化；第 51–60 轮完成三波 8 关卡靶场盲测实战校准，8/10 个发布 Skill 已通过独立盲测并全量验收通过）
+- 轮次：80（第 1–10 轮完成 1.2.0 全部待办与 4 项自查项；第 11–50 轮完成两批 40 轮探索优化；第 51–80 轮完成四波 10 关卡全覆盖实战盲测与团队落地强化，**10/10 个发布 Skill 全部通过独立盲测**并全量验收通过）
 - 分支：`release/1.2.0`
 - 基线提交：`a656855`
 
@@ -36,7 +36,12 @@
 - **第 56 轮 (`cd7fdcc`)**（第三波盲测修复 — `design-doc-writer`）：Level 6 盲测覆盖 `C-04`–`C-06` 与两阶段迁移；修复 `review-checklist.md` 增加纯只读/纯函数 `C-06` 显式 N/A 豁免与纯 Markdown 交付模式，并在 `template-scope.md` 明确显式调用通用仓库时的 `TODO` 标注规则。
 - **第 57 轮 (`cddf550`)**（第三波盲测修复 — `threat-modeling`）：Level 7 盲测命中 8/8 威胁（含 IDOR、SQL 注入、敏感日志、输入校验、吞异常、删列可用性、`None` 崩溃与跳测门禁）；新增 `references/general-stride-guide.md` 统一非 HCP 仓库 STRIDE 表头与严重度分级，统一 `SKILL.md` 版本号为 `1.2.0` 并清理 `SOURCE.md` 外部工具路径假设。
 - **第 58 轮 (`9b48d29`)**（第三波盲测修复 — `fault-analysis-report-writer`）：Level 8 盲测忠实还原时间线与源码证据、未知项全部标 `待提交/未知`；清除 `template-skeleton.md` 中的本机 Windows 硬编码路径并修正第 6 章二级标题层级表述，在 `fact-intake.md` 补充无 `incident-facts.json` 的纯 Markdown 轻量模式，在 `section-writing-rules.md` 补充多缺陷叠加 5 Whys 建模规则。
-- **第 59–60 轮（本轮最终验收）**：对齐靶场素材至 8 关卡，更新 `CHANGELOG.md` 与 `STATE.md`，重装 10 个 Skill 到三端用户目录，复跑 4 项自查、`eval_skills.py` 10/10、本机路径/乱码零残留扫描与空目录三端安装/安全卸载/重装演练，导出最新 `release/1.2.0` (`r60`) 离线补丁包与 8 关卡靶场演练包。
+- **第 59–60 轮 (`bc50cf8`)**：完成第三波盲测验收并导出 `r60` 补丁包与 8 关卡靶场。
+- **第 61–62 轮 (`b9e405c`..`21318f0`)**（第四波盲测修复 — 达成 **10/10 Skill 盲测全覆盖**）：修复 `requirement-doc-writer` 示例断表、CRLF/LF 混杂并补充通用仓库/纯后端改造降级规则；为 `workflow-debug` 新增 `references/skill-install-troubleshooting.md` 覆盖三端目录错配、静态拷贝未更新与安全卸载红线。
+- **第 63–65 轮 (`1185dd5`..`fbc9c36`)**：为 `workspace-change-review` 补充 Linux/macOS 只读 git 取证命令与高频负例/假绿核对清单；在 `README.md` 增加已安装副本版本核对命令与双节点试点建议。
+- **第 66–70 轮 (`43239f5`..`e3e3d8b`)**：打磨 `requirement-intake` 下游交接、`pre-commit-self-check` P0/P1 例外说明规范、`workspace-bug-diagnosis` 症状 vs 根因自检、`project-plan-writer` 单仓符号可追溯性，并同步升级 `workflows/templates/gitlab-mr-template.md`。
+- **第 71–75 轮 (`e7cd09b`..`747fbc9`)**：为后端/前端 `AGENTS.md` 模板补齐 5 分钟填写提示，新增移动端通用 `mobile-agents.md`（14 行，零栈内编造）与团队群 `team-rollout-notice.md` 试点通知模板；在 `cards.md` 增加 `C-21`–`C-40` 快速评审分级索引并扩展路由反例集。
+- **第 76–80 轮（本轮最终验收）**：对齐 `skill-routing-cases.json` 负例校验与 `WORKFLOW.md`/`team-guide.md` 试点入口，全仓统一 LF 换行符并同步 `openai.yaml` 与 `CHANGELOG.md`；重装 10 个 Skill 到三端目录，复跑 4 项必过自查、`eval_skills.py` 10/10 与空目录三端安装/安全卸载/重装演练，导出最终 `release/1.2.0` (`r80`) 离线补丁包与 10 关卡靶场演练包。
 
 ## 待你回答/确认的问题（非阻塞 1.2.0）
 1. **待确认的 20 条经验卡（`C-21`–`C-40`）是否确认合入 Skill（或挑选其中哪几条）？**（当前均标 `待确认`，0 条进入 Skill）
