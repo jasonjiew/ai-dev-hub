@@ -20,3 +20,4 @@
 | [hcp 业务仓 AGENTS 草稿](../../_work/1.2.0/drafts/hcp-AGENTS.md) | 基于 `project-agents.md` 起草的 `hcp` 单仓样例（28 行，待补齐精确命令后迁入 `hcp` 仓） |
 | [task-facts.json](task-facts.json) | 可选的单任务结构化事实记录模板（供跨排障/故障报告阶段交接参考） |
 | [stack-entry.md](stack-entry.md) | 可选的技术栈差异说明模板（按真实语言/构建差异补充，不替其他端编造经验） |
+| `mobile-agents.md` | 移动端独立业务仓 `AGENTS.md` 模板（仅含通用工程护栏） | 移动端业务仓负责人启用 |
