@@ -16,3 +16,14 @@
 - 人员、标题/分支和质量门禁口径存在冲突时，记录冲突并交负责人确认，不自行择宽放行。创建 MR、提交、推送、通知及审批另按授权执行。
 
 本文件沿用原 SKILL 对应章节并补充公司交付参考；原来源与完整许可通知维护时见 [SOURCE](../SOURCE.md)、[LICENSE](../LICENSE.txt) 和 [THIRD_PARTY_LICENSES](../THIRD_PARTY_LICENSES.md)。
+
+## Linux / macOS 只读取证等价命令
+
+在非 Windows 环境（或无 PowerShell）时，直接使用只读 `git` 命令收集同等证据：
+
+```bash
+git status -sb
+git diff --stat <base>...HEAD
+git diff <base>...HEAD -- <target_paths>
+git log --oneline <base>..HEAD
+```
