@@ -5,8 +5,13 @@
     {
       "name": "requirement-intake",
       "disable_model_invocation": false,
-      "must_mention": ["接需求", "开发准入 20 项"],
-      "anti_trigger_markers": ["不用于编写正式 KF-2090 需求文档"],
+      "must_mention": [
+        "接需求",
+        "开发准入 20 项"
+      ],
+      "anti_trigger_markers": [
+        "不用于编写正式 KF-2090 需求文档"
+      ],
       "positive_prompts": [
         "刚接到一个导出报表的新需求，先帮我列澄清问题并逐条核对开发准入 20 项",
         "评审前体检一下这份口头需求草稿，看看缺哪些准入项"
@@ -18,8 +23,13 @@
     {
       "name": "pre-commit-self-check",
       "disable_model_invocation": false,
-      "must_mention": ["git diff", "打回点"],
-      "anti_trigger_markers": ["不用于跨栈深度代码评审"],
+      "must_mention": [
+        "git diff",
+        "打回点"
+      ],
+      "anti_trigger_markers": [
+        "不用于跨栈深度代码评审"
+      ],
       "positive_prompts": [
         "准备 commit 了，按团队打回清单扫一下当前 git diff 输出命中位置",
         "提测前帮我做一次提交前自查，看看有没有踩坑项"
@@ -31,8 +41,13 @@
     {
       "name": "workspace-bug-diagnosis",
       "disable_model_invocation": false,
-      "must_mention": ["Bug", "根因"],
-      "anti_trigger_markers": ["纯代码现状查询不使用"],
+      "must_mention": [
+        "Bug",
+        "根因"
+      ],
+      "anti_trigger_markers": [
+        "纯代码现状查询不使用"
+      ],
       "positive_prompts": [
         "帮我定位 my-api 订单超时回调偶尔丢单的根因",
         "单元测试 TestDateBoundary 失败了，排查一下异常调用链"
@@ -44,8 +59,13 @@
     {
       "name": "workspace-change-review",
       "disable_model_invocation": false,
-      "must_mention": ["只读代码审查", "兼容风险"],
-      "anti_trigger_markers": ["开发者提交前按打回点快扫 diff 请用 pre-commit-self-check"],
+      "must_mention": [
+        "只读代码审查",
+        "兼容风险"
+      ],
+      "anti_trigger_markers": [
+        "开发者提交前按打回点快扫 diff 请用 pre-commit-self-check"
+      ],
       "positive_prompts": [
         "帮我只读审查一下当前分支的 MR 改动，深度排查架构、异常与测试质量问题"
       ],
@@ -56,8 +76,13 @@
     {
       "name": "threat-modeling",
       "disable_model_invocation": false,
-      "must_mention": ["L3", "STRIDE"],
-      "anti_trigger_markers": ["仅在需要 L3"],
+      "must_mention": [
+        "L3",
+        "STRIDE"
+      ],
+      "anti_trigger_markers": [
+        "仅在需要 L3"
+      ],
       "positive_prompts": [
         "我们要新增一套跨租户 OAuth2 信任边界，做一份完整 L3 STRIDE 威胁建模"
       ],
@@ -68,8 +93,13 @@
     {
       "name": "project-plan-writer",
       "disable_model_invocation": false,
-      "must_mention": ["阶段任务", "工时"],
-      "anti_trigger_markers": ["默认只评估立项阶段和开发阶段"],
+      "must_mention": [
+        "阶段任务",
+        "工时"
+      ],
+      "anti_trigger_markers": [
+        "默认只评估立项阶段和开发阶段"
+      ],
       "positive_prompts": [
         "根据这份 PRD 帮我拆解开发任务并估算工时，按团队阶段任务模板输出计划表"
       ],
@@ -80,8 +110,13 @@
     {
       "name": "requirement-doc-writer",
       "disable_model_invocation": false,
-      "must_mention": ["KF-2090", "功能需求"],
-      "anti_trigger_markers": ["刚接需求做澄清提问与开发准入 20 项核对请用 requirement-intake"],
+      "must_mention": [
+        "KF-2090",
+        "功能需求"
+      ],
+      "anti_trigger_markers": [
+        "刚接需求做澄清提问与开发准入 20 项核对请用 requirement-intake"
+      ],
       "positive_prompts": [
         "按公司 KF-2090 格式把这几条已确认的业务要点扩写成正式软件需求说明书"
       ],
@@ -92,8 +127,13 @@
     {
       "name": "design-doc-writer",
       "disable_model_invocation": false,
-      "must_mention": ["详细设计", "六块"],
-      "anti_trigger_markers": ["仅当目标项目已确认采用固定六块结构"],
+      "must_mention": [
+        "详细设计",
+        "六块"
+      ],
+      "anti_trigger_markers": [
+        "仅当目标项目已确认采用固定六块结构"
+      ],
       "positive_prompts": [
         "按康尚健康云固定六块结构补全随访管理模块的详细设计文档"
       ],
@@ -104,8 +144,13 @@
     {
       "name": "fault-analysis-report-writer",
       "disable_model_invocation": false,
-      "must_mention": ["YMOP-RD-03-501", "5 Whys"],
-      "anti_trigger_markers": ["普通开发自查Bug不适用"],
+      "must_mention": [
+        "YMOP-RD-03-501",
+        "5 Whys"
+      ],
+      "anti_trigger_markers": [
+        "普通开发自查Bug不适用"
+      ],
       "positive_prompts": [
         "昨晚现场设备断连导致真实客诉，按 YMOP-RD-03-501 出 12 章研发故障分析报告"
       ],
@@ -116,8 +161,13 @@
     {
       "name": "workflow-debug",
       "disable_model_invocation": true,
-      "must_mention": ["复盘", "只读"],
-      "anti_trigger_markers": ["不重做业务分析"],
+      "must_mention": [
+        "复盘",
+        "只读"
+      ],
+      "anti_trigger_markers": [
+        "不重做业务分析"
+      ],
       "positive_prompts": [
         "流程 debug：复盘一下刚才这轮 AI 工具流实际走了哪些节点"
       ],
