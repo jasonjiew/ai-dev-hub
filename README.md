@@ -88,3 +88,14 @@ Get-ChildItem -Directory ".agents\skills" | ForEach-Object { $n = $_.Name; @("$H
 - 仅维护 `.agents/skills/` 唯一发布源，不维护 `.claude/`、`.agent/` 或 `.trellis/` 镜像。
 - 每个 `SKILL.md` ≤ 100 行，细则放同目录 `references/`，且不得存在指向本 Skill 目录以外的链接。
 - 严禁将客户名、患者数据、内网地址、密钥或未确认的经验写入发布内容。
+
+## 核对已安装版本与快速同步
+
+由于安装采用静态拷贝，在 `ai-dev-hub` 执行 `git pull` 后请重新运行对应客户端的安装命令（覆盖安装不会影响你的个人 Skill）。如需确认已安装副本是否与当前仓库一致，可运行只读对比：
+
+```bash
+# 以 Codex 为例（Gemini CLI 改为 ~/.gemini/skills，Claude Code 改为 ~/.claude/skills）
+diff -rq .agents/skills/pre-commit-self-check ~/.agents/skills/pre-commit-self-check
+```
+
+> **团队试点建议**：首次在业务组推广时，不必一次记住全部 10 个 Skill，先全员统一两个高频动作即可挡掉大部分返工与线上缺陷——**接需求时用 `requirement-intake`**、**提 MR 前用 `pre-commit-self-check`**。
