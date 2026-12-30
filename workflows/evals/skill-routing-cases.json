@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "description": "Positive/negative trigger & invocation-policy evaluation cases for AI Dev Hub v1.3.0 skills (12 skills including architecture pilot)",
+  "description": "Positive/negative trigger & invocation-policy evaluation cases for AI Dev Hub v1.3.0-beta skills (12 skills including architecture pilot)",
   "skills": [
     {
       "name": "requirement-intake",

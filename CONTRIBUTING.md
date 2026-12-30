@@ -1,4 +1,4 @@
-# 贡献指南（ai-dev-hub 1.3.0）
+# 贡献指南（ai-dev-hub 1.3.0-beta）
 
 本仓是团队 **Skill 与模板的发布源**，不再作为父工作目录。所有共享 Skill 仅维护在 `.agents/skills/`，不再维护 `.claude/`、`.agent/` 或 `.trellis/` 镜像。
 

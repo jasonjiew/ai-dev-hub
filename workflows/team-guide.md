@@ -1,4 +1,4 @@
-# AI Dev Hub 团队使用手册（v1.3.0）
+# AI Dev Hub 团队使用手册（v1.3.0-beta）
 
 > **核心变化（1.2.0）**：`ai-dev-hub` 现在只是**Skill 与模板的发布源**，不再是父工作目录。你无需把业务仓挪进 `ai-dev-hub`，直接在自己的业务仓打开 Gemini CLI、Codex 或 Claude Code 即可自动带上团队经验。
 
@@ -46,6 +46,8 @@
 > 请先只读比较现有架构最小收敛与重新划分职责两种方案。用真实调用链、下一次类似需求的变更范围和不变量验证决定首选，不改变已确认的业务语义。
 
 ### 场景 F：为项目建立验证入口（`verification-skill-builder`，按需）
+
+这个 Skill 不会自动触发，要点名：Claude Code 在提示词前加 `/verification-skill-builder`，Codex 加 `$verification-skill-builder`。
 
 > 为指定业务仓生成可重复的验证 Skill，复用已有构建/驱动，先让真实正常路径通过，再让同一验证入口拒绝安全的合成反例；顺便为 3–5 个主要功能建功能地图。
 
