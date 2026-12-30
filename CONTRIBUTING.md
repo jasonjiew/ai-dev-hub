@@ -27,5 +27,5 @@
 
 1. 运行 `python -B .agents/tools/eval_skills.py`，自动检查行数、元数据、目录外链接与失效链接。
 2. 确认新增检查点均有明确依据。
-3. 按 [README.md](README.md) 中的一条安装命令在空目录演练一次，确认 Gemini CLI / Codex / Claude Code 三端目录均可正常拷贝。
+3. 按[发布工具说明](.agents/tools/README.md)运行单元测试，核对临时目录三端安装、冲突保留、单端卸载和 Git 分叉用例的实际结果。
 4. 新增或改变工程方法时，按需做 [Skill 实效对照](workflows/evals/behavioral-pilot.md)；静态校验不是实际触发或实效证明。

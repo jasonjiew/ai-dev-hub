@@ -4,13 +4,9 @@
 
 ## 1. 首次配置（5 分钟）
 
-1. **拉取发布源**：在本地任意目录克隆或 `git pull` 本仓 `ai-dev-hub`。
-2. **一条命令装到用户级 Skill 目录**：见 [README.md](../README.md#1-一条命令安装用户级-skill-目录)（同时覆盖 `~/.gemini/skills/`、`~/.agents/skills/`、`~/.claude/skills/`，或按需单端安装）。
-3. **回到你的业务仓验证**：打开你日常工作的业务仓目录（如 `hcp`、`hcp-boot-ui` 或其他业务仓），在客户端输入：
-   - Gemini CLI：`/skills list`（若已开会话未刷新执行 `/skills reload`）
-   - Codex：`/skills` 或 `$`
-   - Claude Code：`/`
-4. **按需给业务仓加 `AGENTS.md`**：若业务仓还没有 `AGENTS.md`，从 [模板索引](templates/README.md) 复制 [project-agents.md](templates/project-agents.md) 到业务仓根目录，填写真实构建/单测命令与禁区目录（未知项写 `未知`，≤ 50 行）。
+按 [README 快速接入](../README.md#快速接入)给当前客户端安装 Skill，再回业务仓新开会话试用。需要手动安装或同时安装到三个客户端时，见[安装目录与检查](../README.md#安装目录与检查)。
+
+若业务仓还没有 `AGENTS.md`，可将 [project-agents.md](templates/project-agents.md) 复制到业务仓根目录并改名为 `AGENTS.md`，填写真实构建、单测命令与禁区目录（未知项写 `未知`，≤ 50 行）。
 
 ## 2. 日常高频场景与可直接复制的提示词
 
@@ -26,7 +22,13 @@
 ### 场景 B：写完代码准备提交或提测（`pre-commit-self-check`）
 
 ```text
-我准备提交当前改动，请用 pre-commit-self-check 逐条对照 git diff 排查团队打回点和踩坑项，输出命中位置（文件:行号）和阻断项；先只读检查，不要修改文件或提交。
+我准备提交当前改动，请用 pre-commit-self-check 只读检查暂存区和工作区，单列未跟踪文件，输出命中位置和阻断项。
+```
+
+已经提交，准备发 MR 时可用下面这句。
+
+```text
+我要向 <目标分支> 提 MR，请用 pre-commit-self-check 核对本分支已提交的改动，把本地未提交内容单列。
 ```
 
 ### 场景 C：复杂 Bug 定位与缺陷回复草稿（`workspace-bug-diagnosis`）
@@ -60,5 +62,5 @@
 
 ## 4. 升级与经验沉淀
 
-- **同步最新团队经验**：在本地 `ai-dev-hub` 执行 `git pull` 后，重新运行 [README.md](../README.md#1-一条命令安装用户级-skill-目录) 的一条安装命令即可覆盖更新。
+- **同步最新团队经验**请按 [README 更新说明](../README.md#更新与卸载)操作。受管副本自动更新，手动安装或本地修改的同名目录默认保留。
 - **反馈新踩坑**：同一类打回点或线上问题出现 ≥ 2 次时，按 [贡献指南](../CONTRIBUTING.md) 提交脱敏经验卡，优先验证可执行防线；经技术负责人确认后合入正式 Skill，全组即可自动受益。

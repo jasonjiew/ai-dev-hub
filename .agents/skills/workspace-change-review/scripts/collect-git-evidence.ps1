@@ -4,7 +4,9 @@ param(
     [Parameter(Mandatory = $true)]
     [ValidateNotNullOrEmpty()]
     [string]$RepoPath,
-    [string]$BaseRef
+    [string]$BaseRef,
+    [ValidateSet('MergeBase', 'Endpoints')]
+    [string]$Comparison = 'MergeBase'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -73,16 +75,26 @@ try {
     $headSha = (Invoke-GitReadOnly @('rev-parse', '--verify', 'HEAD') | Select-Object -First 1)
     $branch = (Invoke-GitReadOnly @('rev-parse', '--abbrev-ref', 'HEAD') | Select-Object -First 1)
     $baseSha = $null
+    $diffBase = $null
     $committedDiff = @()
+    if ($PSBoundParameters.ContainsKey('Comparison') -and -not $PSBoundParameters.ContainsKey('BaseRef')) {
+        throw 'Specify BaseRef when selecting a comparison.'
+    }
     if ($PSBoundParameters.ContainsKey('BaseRef')) {
         if ([string]::IsNullOrWhiteSpace($BaseRef) -or $BaseRef.StartsWith('-')) {
             throw 'BaseRef must be a non-empty local commit or ref, not an option.'
         }
         $baseSha = (Invoke-GitReadOnly @('rev-parse', '--verify', '--end-of-options', ($BaseRef + '^{commit}')) | Select-Object -First 1)
-        $committedDiff = @(Invoke-GitReadOnly @('diff', '--no-ext-diff', '--no-textconv', '--name-status', $baseSha, $headSha, '--'))
+        $diffBase = $baseSha
+        if ($Comparison -eq 'MergeBase') {
+            $bases = @(Invoke-GitReadOnly @('merge-base', '--all', $baseSha, $headSha))
+            if ($bases.Count -ne 1) { throw 'MR comparison requires a unique merge base.' }
+            $diffBase = $bases[0]
+        }
+        $committedDiff = @(Invoke-GitReadOnly @('diff', '--no-ext-diff', '--no-textconv', '--name-status', $diffBase, $headSha, '--'))
     }
     [ordered]@{
-        schemaVersion = 1
+        schemaVersion = 2
         repository = $reportedRoot
         gitVersion = (Invoke-GitReadOnly @('--version') | Select-Object -First 1)
         head = $headSha
@@ -90,8 +102,10 @@ try {
         detachedHead = ($branch -eq 'HEAD')
         baseRef = $BaseRef
         base = $baseSha
+        comparison = if ($baseSha) { $Comparison } else { 'Local' }
+        diffBase = $diffBase
         committedBaseToHead = $committedDiff
-        statusPorcelainV1 = @(Invoke-GitReadOnly @('status', '--porcelain=v1', '--untracked-files=normal'))
+        statusPorcelainV1 = @(Invoke-GitReadOnly @('status', '--porcelain=v1', '--untracked-files=all'))
         staged = @(Invoke-GitReadOnly @('diff', '--no-ext-diff', '--no-textconv', '--cached', '--name-status', '--'))
         unstaged = @(Invoke-GitReadOnly @('diff', '--no-ext-diff', '--no-textconv', '--name-status', '--'))
         diagnostics = @($gitDiagnostics.ToArray())

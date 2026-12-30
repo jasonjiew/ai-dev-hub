@@ -19,12 +19,12 @@ ls -la ~/.gemini/skills/ ~/.agents/skills/ ~/.claude/skills/ 2>/dev/null || true
 # 2. 判断是独立拷贝目录还是软链接（静态拷贝在 git pull 后不会自动更新）
 stat ~/.agents/skills/pre-commit-self-check 2>/dev/null || true
 
-# 3. 对比 ai-dev-hub 源目录与已安装副本的差异
-diff -rq <ai-dev-hub>/.agents/skills/pre-commit-self-check ~/.agents/skills/pre-commit-self-check
+# 3. 在发布源根目录对比源目录与已安装副本的差异
+diff -rq .agents/skills/pre-commit-self-check ~/.agents/skills/pre-commit-self-check
 ```
 
-## 3. 安全更新与卸载
+## 3. 更新与卸载排查
 
-- **静态拷贝必须重跑安装**：在 `ai-dev-hub` 执行 `git pull` 只更新源码仓，必须重新执行对应客户端的覆盖拷贝命令，并**新开客户端会话**验证。
-- **严禁整目录 `rm -rf` 用户 Skill 目录**：清空 `~/.claude/skills/` 或 `~/.agents/skills/` 会永久误删同事自建的个人 Skill。
-- **按白名单精准卸载**：仅按 `ai-dev-hub/.agents/skills/` 下的目录名逐个移除，保留其他个人目录；动手前先 `ls -ld` 预览并检查是否为软链接（`readlink -f`）。
+- 若安装时生成了清单，先核对客户端、记录版本、相对文件名和摘要。检查文件缺失、内容变化、额外文件和链接。
+- 拉取源码后还须同步本地副本并重开会话。安装版本与实际调用分别验证。
+- 按安装记录判断归属。手动安装、个人改动及来源不明的同名目录单列为冲突。先核对备份和恢复位置，再给出对应客户端的建议。只读排查期间不执行覆盖或删除。

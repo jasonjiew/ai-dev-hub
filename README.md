@@ -1,46 +1,54 @@
 # AI Dev Hub v1.3.0-beta
 
-团队共用的 AI Skill 和模板。装到自己电脑后，在任意业务仓打开 Gemini CLI、Codex 或 Claude Code，就能按团队的检查点接需求、查 Bug、审 MR、写文档。业务代码留在各自的业务仓，不用放进本仓。
+让 Codex、Claude Code 或 Gemini CLI 按团队规范接需求、查 Bug、审代码、写文档。安装一次，各业务仓都能用。
 
-> **当前为 `v1.3.0-beta` 试用版（已合入 `main`）。** 静态检查、单元测试和安装演练已通过；客户端里能否正确触发、真实任务效果如何，还在等试用结果。想用上一版，见[退回 1.2.0](#退回-120)。
+## 快速接入
 
-## 1.3.0-beta 改了什么
+**第一步，在本仓安装。** 克隆或下载解压 `ai-dev-hub`，用你的 AI 客户端打开该目录，发送下面这句话。
 
-- **查 Bug**：先复现，再查当初为什么这么写；两次没修好就回头查前提，不接着猜。你要求修复时，定位清楚后直接改并跑回归。
-- **审 MR**：每条结论标 1–5 级证据等级，能看出是实际跑过的，还是推断的。
-- **架构方案（新增）**：`architecture-design`，先比较方案，你认可后再动手。
-- **项目验证（新增）**：`verification-skill-builder`，给业务仓建一套能反复执行的真实验证，应用改版后可以接着维护。
-- **去掉红线条款**：移除 `POLICY.md` 和各处重复的授权说明。能不能读写文件、执行命令、提交推送，由你所用客户端的权限设置决定。
-
-业务代码检查点（越权、SQL 注入、密钥混进 diff 等）、正式文档格式，以及“没跑测试就写没跑”的要求都保留。完整记录见 [CHANGELOG](CHANGELOG.md)。
-
-## 1. 一条命令安装（用户级 Skill 目录）
-
-拉取最新 `main`（或切到 `1.3.0-beta` 分支）后，在本仓根目录执行下面的命令，会同时装到三个客户端。同名 Skill 会被覆盖，你自己的其他 Skill 不受影响。
-
-**Windows PowerShell：**
-
-```powershell
-@("$HOME\.gemini\skills","$HOME\.agents\skills","$HOME\.claude\skills") | ForEach-Object { New-Item -ItemType Directory -Force -Path $_ | Out-Null; Copy-Item -Recurse -Force ".agents\skills\*" $_ }
+```text
+请按 README 用随仓安装工具给当前客户端安装 Skill，核对结果并列出冲突。
 ```
 
-**Linux / macOS / Git Bash：**
+**第二步，回业务仓试用。** 在平时写代码的项目里新开一个会话，试着发一句。
+
+```text
+用 requirement-intake 梳理“订单列表支持导出 Excel”这个需求，列出要向产品确认的问题。
+```
+
+看到 `requirement-intake` 被调用后，就可以换成自己的任务了。无需移动业务仓或修改项目配置。
+
+## 安装目录与检查
+
+<details>
+<summary>安装工具、旧版替换和客户端目录</summary>
+
+在本仓根目录使用 Python 3.10+。只选当前客户端，无法判断时先确认。以 Codex 为例，Claude Code 和 Gemini CLI 分别将 `codex` 换成 `claude` 和 `gemini`。
 
 ```bash
-for d in "$HOME/.gemini/skills" "$HOME/.agents/skills" "$HOME/.claude/skills"; do mkdir -p "$d" && cp -R .agents/skills/* "$d/"; done
+python -B .agents/tools/install_skills.py install codex
+python -B .agents/tools/install_skills.py check codex
 ```
 
-只用一个客户端时，命令里只留对应的目录。装完到业务仓新开一个会话，确认能看到 Skill：
+已由工具安装且没有本地改动的副本会直接更新。**以前手动复制的 Beta 版**或本地改过的同名目录会提示冲突。确认要替换当前客户端的全部同名副本时，使用以下命令，工具会先备份旧目录。
 
-| 客户端 | 安装目录 | 怎么确认 | 官方文档 |
-| --- | --- | --- | --- |
-| Gemini CLI | `~/.gemini/skills/` | 输入 `/skills list` | [Skills](https://geminicli.com/docs/cli/skills/) |
-| Codex | `~/.agents/skills/` | 输入 `/skills` 或 `$` | [Skills](https://learn.chatgpt.com/docs/build-skills) |
-| Claude Code | `~/.claude/skills/` | 输入 `/` | [Skills](https://code.claude.com/docs/en/skills) |
+```bash
+python -B .agents/tools/install_skills.py install codex --replace
+```
 
-## 2. 怎么用
+仅需同时管理三个客户端时才用 `all`，此模式不接受 `--replace`。安装清单和备份按客户端保存在 `~/.ai-dev-hub/<客户端>/`。没有可用的 Python 时可手动复制本仓 `.agents/skills/` 下的文件夹，手动副本不会自动纳入管理。
 
-在业务仓里直接说要做什么，客户端会自动选对应的 Skill：
+| 客户端 | 用户级安装目录 | 在新会话里查看已安装的 Skill |
+| --- | --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/` | 输入 `/skills` 或 `$` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | 输入 `/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.gemini/skills/` | 输入 `/skills list` |
+
+</details>
+
+## 日常使用
+
+平时在业务仓里直接描述任务即可。如果没有自动触发，在消息里加上对应的 Skill 名称。
 
 | 你要做的事 | 可以这样说 | 用到的 Skill |
 | --- | --- | --- |
@@ -50,12 +58,12 @@ for d in "$HOME/.gemini/skills" "$HOME/.agents/skills" "$HOME/.claude/skills"; d
 | 比较架构方案 | “重新划分这几个模块的职责，比较两种方案” | `architecture-design` |
 | 排计划、估工时 | “根据这份 PRD 拆开发任务并估工时” | `project-plan-writer` |
 | 完整安全建模 | “新增跨租户登录，做一份 L3 STRIDE 威胁建模” | `threat-modeling` |
-| 查 Bug、改 Bug | “订单超时回调偶尔丢单，定位原因并修掉” | `workspace-bug-diagnosis` |
+| 查 Bug、修复、查性能 | “订单导出越来越慢，帮我定位、修复并验证效果” | `workspace-bug-diagnosis` |
 | 提交前自查 | “准备提交了，按打回清单扫一下当前 diff” | `pre-commit-self-check` |
 | 审 MR | “只读审查这个 MR，标出证据等级” | `workspace-change-review` |
 | 写客户故障报告 | “按 YMOP-RD-03-501 写这次现场故障的分析报告” | `fault-analysis-report-writer` |
-| 建项目验证 | 需要点名，见下方 | `verification-skill-builder` |
-| 复盘 AI 执行过程 | 需要点名，见下方 | `workflow-debug` |
+| 建项目验证 | “给这个项目建验证入口，改版时检查表格有没有错位” | `verification-skill-builder`（点名） |
+| 复盘 AI 执行过程 | “对比这两轮记录，看看用了 Skill 后少漏了哪些问题” | `workflow-debug`（点名） |
 
 故障报告要导出 DOCX 时，需另装外部 DocTool 并配置 `DOC_TOOL_CLI`。
 
@@ -67,7 +75,8 @@ for d in "$HOME/.gemini/skills" "$HOME/.agents/skills" "$HOME/.claude/skills"; d
 - **Codex**：`$verification-skill-builder 给这个项目建验证入口`
 - **Gemini CLI**：官方文档没有按名称调用的命令，在对话里说明要用哪个 Skill。
 
-### 审 MR 的证据等级
+<details>
+<summary>审 MR 的证据等级</summary>
 
 | 等级 | 含义 |
 | --- | --- |
@@ -77,68 +86,38 @@ for d in "$HOME/.gemini/skills" "$HOME/.agents/skills" "$HOME/.claude/skills"; d
 | 4 | 用脚本或测试跑过真实代码 |
 | 5 | 在运行中的应用里复现 |
 
-## 3. 试用建议
+</details>
 
-第一次用，先从两个高频动作开始：接需求用 `requirement-intake`，提 MR 前用 `pre-commit-self-check`。
+## 更新与卸载
 
-评估 1.3.0-beta 时，挑 2–3 个真实 Bug 或 MR，用 1.2.0 和 1.3.0-beta 各做一遍，记下：
+更新时在本仓 `git pull`（下载版重新解压），再按[快速接入](#快速接入)安装并新开会话。检查和卸载都按客户端区分。以下以 Codex 为例，按需选一条。
 
-- 有没有触发对的 Skill；
-- 结论有没有错报或漏报；
-- 你人工纠正了几次。
+| 操作 | 在本仓根目录执行 |
+| --- | --- |
+| 检查已安装的文件 | `python -B .agents/tools/install_skills.py check codex` |
+| 卸载未改动的受管副本 | `python -B .agents/tools/install_skills.py uninstall codex` |
 
-详细的对照方法和记录表见 [Skill 实效对照](workflows/evals/behavioral-pilot.md)。
-
-## 4. 更新、核对、退回与卸载
-
-### 更新
-
-安装是静态拷贝，本仓更新后不会自动同步。`git pull` 后重新执行第 1 节的安装命令。
-
-### 核对已安装的版本
-
-在本仓根目录执行，没有输出就是一致。下面以 Codex 为例，其他客户端换成对应的安装目录。
-
-```powershell
-$d = "$HOME\.agents\skills"; $s = (Resolve-Path ".agents\skills").Path; Get-ChildItem -Recurse -File $s | ForEach-Object { $r = $_.FullName.Substring($s.Length); if (-not (Test-Path "$d$r") -or (Get-FileHash $_.FullName).Hash -ne (Get-FileHash "$d$r").Hash) { "不一致：$r" } }
-```
-
-```bash
-for s in .agents/skills/*/; do diff -rq "$s" "$HOME/.agents/skills/$(basename "$s")"; done
-```
-
-装有透明加密软件的电脑请用 PowerShell 核对，Git Bash 可能读到密文，把相同的文件误报为不同。
+卸载会把受管副本移到备份区。来源不明或内容改过的文件夹保留原位。需要恢复时，从命令输出的备份位置将对应目录复制回[原安装位置](#安装目录与检查)。
 
 ### 退回 1.2.0
 
-1. 在 1.3.0-beta 的目录里执行下面的卸载命令，新增的 2 个 Skill 会一并移除。
-2. 切到 `release/1.2.0` 分支，重新执行安装命令。
-
-### 卸载
-
-只删除本仓发布的 Skill，在本仓根目录执行：
-
-```powershell
-Get-ChildItem -Directory ".agents\skills" | ForEach-Object { $n = $_.Name; @("$HOME\.gemini\skills","$HOME\.agents\skills","$HOME\.claude\skills") | ForEach-Object { Remove-Item -Recurse -Force -ErrorAction SilentlyContinue (Join-Path $_ $n) } }
-```
-
-```bash
-for s in .agents/skills/*/; do name="$(basename "$s")"; for d in "$HOME/.gemini/skills" "$HOME/.agents/skills" "$HOME/.claude/skills"; do rm -rf "$d/$name"; done; done
-```
+先用当前工具卸载对应客户端的受管副本，核对并备份本地修改。切到 `release/1.2.0` 分支，只将该版本的 Skill 复制到原客户端。
 
 ### 从 1.1.x 升级
 
 - 业务仓不用再放进 `ai-dev-hub`，放回你习惯的目录即可。
-- `hub-start`、`hub-check` 和 `.trellis` 已停用。以前拷到 `~/.gemini/skills`、`~/.agents/skills`、`~/.codex/skills` 或 `~/.claude/skills` 的 `hub-*` 目录可以直接删除。
+- `hub-start`、`hub-check` 和 `.trellis` 已停用。旧版手动复制的 `hub-*` 目录没有安装清单，先核对来源并备份个人修改，再移除确认属于旧版的副本。
 
-## 5. 常见问题
+## 常见问题
 
 - **看不到新 Skill**：重开会话；Gemini CLI 也可以执行 `/skills reload`。
 - **没有自动触发**：先看是不是[需要点名的两个 Skill](#需要点名的两个-skill)；其他的在话里直接写上 Skill 名称再试。
-- **Codex 里出现重复 Skill**：删除旧目录 `~/.codex/skills/` 下的同名副本，只保留 `~/.agents/skills/`。
-- **PowerShell 复制报错**：确认当前目录是 `ai-dev-hub` 根目录，能看到 `.agents\skills`。
+- **Codex 里出现重复 Skill**：核对 `~/.codex/skills/` 和 `~/.agents/skills/`，确认旧副本来源并备份个人修改后再移除。
+- **Python 无法启动**时可用本机已验证可用的 Python 3.10+ 绝对路径运行，详见[运行说明](workflows/python-runtime.md)。
 
-## 6. 更多文档与维护
+## 版本与维护
+
+`v1.3.0-beta` 为试用版。安装文件核对和客户端实际触发分别验证，真实任务效果仍待试用。详见[更新记录](CHANGELOG.md)和[试用对照方法](workflows/evals/behavioral-pilot.md)。
 
 | 文档 | 内容 |
 | --- | --- |
@@ -146,5 +125,7 @@ for s in .agents/skills/*/; do name="$(basename "$s")"; for d in "$HOME/.gemini/
 | [团队使用手册](workflows/team-guide.md) | 日常使用说明 |
 | [业务仓模板](workflows/templates/README.md) | `AGENTS.md`、GitLab MR、上线检查、交接卡等模板 |
 | [贡献指南](CONTRIBUTING.md) | 怎么新增经验或修改 Skill |
+| [发布工具说明](.agents/tools/README.md) | 安装清单、备份位置、校验与测试 |
+| [pstack 对照工作卡](workflows/evals/pstack-adoption.md) | 已吸纳的六项方法、验证记录和待确认的候选项 |
 
-维护时只改 `.agents/skills/`，不建 `.claude/`、`.agent/` 或 `.trellis/` 镜像。每个 `SKILL.md` 不超过 100 行，链接不能指向自身目录以外。改完运行 `python -B .agents/tools/eval_skills.py` 检查。
+共享 Skill 只在 `.agents/skills/` 维护，不建 `.claude/`、`.agent/` 或 `.trellis/` 镜像。每个 `SKILL.md` 不超过 100 行，链接不能指向自身目录以外。改完运行 `python -B .agents/tools/eval_skills.py` 检查。

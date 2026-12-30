@@ -33,7 +33,8 @@
       ],
       "positive_prompts": [
         "准备 commit 了，按团队打回清单扫一下当前 git diff 输出命中位置",
-        "提测前帮我做一次提交前自查，看看有没有踩坑项"
+        "提测前对比上次交付版本和本次交付提交，检查有没有踩坑项",
+        "代码已经提交，工作区干净，发 MR 前帮我按团队清单自查这个分支"
       ],
       "negative_prompts": [
         "对这个大重构 MR 做一次完整的跨技术栈架构与测试质量深度评审",
@@ -45,17 +46,26 @@
       "disable_model_invocation": false,
       "must_mention": [
         "Bug",
-        "根因"
+          "根因",
+          "TDD",
+          "性能退化",
+          "运行时采样",
+          "已有 trace"
       ],
       "anti_trigger_markers": [
         "纯代码现状查询不使用"
       ],
       "positive_prompts": [
         "帮我定位 my-api 订单超时回调偶尔丢单的根因",
-        "单元测试 TestDateBoundary 失败了，排查一下异常调用链"
+          "单元测试 TestDateBoundary 失败了，排查一下异常调用链",
+          "历史订单为空时报错，先补个能复现的测试再修",
+          "这版导出据说快了两成，帮我核实前后做的工作是否一样",
+          "应用空闲时 CPU 一直很高，帮我在本地采样定位",
+          "只有这份 cpuprofile，帮我找出卡顿热点，不要重启应用"
       ],
       "negative_prompts": [
         "只读解释一下 my-api 的订单状态机怎么流转的",
+          "只介绍一下性能测试的概念，不分析任何应用",
         "这次线上故障已经恢复并复盘完毕，请按正式模板整理一份 12 章研发故障分析报告。"
       ]
     },
@@ -169,16 +179,19 @@
       "disable_model_invocation": true,
       "must_mention": [
         "复盘",
+          "评估 Skill 效果",
         "只读"
       ],
       "anti_trigger_markers": [
         "不重做业务分析"
       ],
       "positive_prompts": [
-        "流程 debug：复盘一下刚才这轮 AI 工具流实际走了哪些节点"
+          "流程 debug：复盘一下刚才这轮 AI 工具流实际走了哪些节点",
+          "用 workflow-debug 对照这几轮原始记录，看看加入 Skill 后漏项和人工纠正有何变化"
       ],
       "negative_prompts": [
-        "代码改完了，帮我总结一下改了什么"
+          "代码改完了，帮我总结一下改了什么",
+          "帮我分析这个接口优化前后的耗时样本"
       ]
     },
     {
@@ -206,6 +219,8 @@
       "disable_model_invocation": true,
       "must_mention": [
         "项目验证 Skill",
+          "视觉回归",
+          "像素对比",
         "验证入口"
       ],
       "anti_trigger_markers": [
@@ -213,10 +228,13 @@
       ],
       "positive_prompts": [
         "请为指定业务仓生成项目验证 Skill，要求正例通过、反例拒绝",
-        "应用改版了，维护一下这个业务仓已有的验证 Skill 和功能地图"
+          "应用改版了，维护一下这个业务仓已有的验证 Skill 和功能地图",
+          "用 verification-skill-builder 给现有验证入口加视觉回归，表格迁移后要与原图逐像素一致"
       ],
       "negative_prompts": [
         "运行现有单测",
+          "把订单页面标题向左移动一点",
+          "运行已有截图测试，告诉我哪些页面失败",
         "只读审查这个 MR",
         "任务完成后总结改动"
       ]

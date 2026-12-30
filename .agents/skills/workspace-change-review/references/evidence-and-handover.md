@@ -17,13 +17,23 @@
 
 本文件沿用原 SKILL 对应章节并补充公司交付参考；原来源与完整许可通知维护时见 [SOURCE](../SOURCE.md)、[LICENSE](../LICENSE.txt) 和 [THIRD_PARTY_LICENSES](../THIRD_PARTY_LICENSES.md)。
 
-## Linux / macOS 只读取证等价命令
+## 比较范围
 
-在非 Windows 环境（或无 PowerShell）时，直接使用只读 `git` 命令收集同等证据：
+依据 [git diff](https://git-scm.com/docs/git-diff) 和 [git merge-base](https://git-scm.com/docs/git-merge-base) 的比较语义，先核对源提交。以下脚本以当前 HEAD 为源。若 MR 源版本不同，用实际源提交替换下列 Git 命令中的 HEAD，无需切分支。
+
+| 目的 | PowerShell 脚本参数 | 对应 Git 差异 |
+| --- | --- | --- |
+| 本地改动 | 仅 `-RepoPath` | 暂存、未暂存及未跟踪状态分别查看 |
+| MR/PR 贡献 | 加 `-BaseRef <target>` | `git diff <target>...HEAD --` |
+| 完整版本对比 | 加 `-BaseRef <baseline> -Comparison Endpoints` | `git diff <baseline> HEAD --` |
+
+JSON v2 中 `base` 是指定引用解析到的提交，`diffBase` 是实际比较起点，`committedBaseToHead` 从该起点计算。Local 模式没有检查已提交差异。旧版直接对比两端的调用方需显式选择 Endpoints。
+
+MR 基线须来自真实目标分支。以下第一条命令必须成功且只返回一个提交，否则报告基线缺口。目标引用缺失、无共同祖先或命令失败时不能判为零变更。
 
 ```bash
-git status -sb
-git diff --stat <base>...HEAD
-git diff <base>...HEAD -- <target_paths>
-git log --oneline <base>..HEAD
+git merge-base --all <target> HEAD
+git diff --no-ext-diff --no-textconv --name-status <target>...HEAD --
+git diff <target>...HEAD -- <target_paths>
+git log --oneline <target>..HEAD
 ```

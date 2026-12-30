@@ -17,7 +17,7 @@
 ## 2. 已确定的设计
 
 - 父工作区负责授权入口、场景路由、通用执行标准、共享方法；各业务仓保留 Git、版本、代码与业务规范。
-- 本期技术栈入口为六份：现代 Java、遗留 Java、Web、Android、.NET、iOS。每份内按实际版本/架构分支选择，WAR 与 Dubbo、Vue2 与 Vue3、现代与遗留 Android 不混用；数量不是框架长期上限，有实际新栈时按 [扩展步骤](../framework-evolution.md#2-新增技术栈或架构变体) 增量维护。用户已将512hcp/Java17专项适配排除本期；识别到Java17时不套Java8，沿项目规范并说明专项覆盖局限。项目名称只用于证据与本次目标定位，不用作分发规则或 Skill 名。
+- 本期技术栈入口为六份：现代 Java、遗留 Java、Web、Android、.NET、iOS。每份内按实际版本/架构分支选择，WAR 与 Dubbo、Vue2 与 Vue3、现代与遗留 Android 不混用；数量不是框架长期上限，有实际新栈时按 [扩展步骤](../framework-evolution.md#新增技术栈或架构变体) 增量维护。用户已将512hcp/Java17专项适配排除本期；识别到Java17时不套Java8，沿项目规范并说明专项覆盖局限。项目名称只用于证据与本次目标定位，不用作分发规则或 Skill 名。
 - 规则只放一处：路由在 AGENTS，通用标准在 WORKFLOW，专项操作在 workflows，Skills 通过链接使用。`.agents/skills` 是权威内容，`.claude/skills` 保持薄入口，不维护正文副本。
 - 本轮新增 Skill 为 **0**，本次总任务允许的上限仍为2，不是后续所有迭代的永久上限。测试真相使用确定性只读脚本；黄金快照复用已有 Verify 脚本与受控基线。没有充分新增职责和行为用例，不为凑数量创建 Skill；未来扩展仍优先复用已有层，并按当次任务确定范围。
 - hcp AGENTS/docs/openspec、somnus 快照脚本、logeye 是优先复用资产；不复制业务实现、协议全集、凭据、部署地址或现成规则全文。

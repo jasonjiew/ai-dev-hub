@@ -1,6 +1,6 @@
 interface:
   display_name: "生成项目验证 Skill"
-  short_description: "为指定业务仓生成或维护可实测、能拒绝错误的验证入口与功能地图"
-  default_prompt: "使用 $verification-skill-builder，为我指定的业务仓梳理一个可重复验证真实行为的入口，复用既有工具，并建功能地图；通过正例和同入口负例验证，未知项明确列出。"
+  short_description: "生成或维护项目验证入口与功能地图，按需加入视觉回归"
+  default_prompt: "使用 $verification-skill-builder 为指定业务仓生成或维护可重复的验证入口和功能地图，复用既有工具，实跑正反例。要求视觉一致时对照固定基线。"
 policy:
   allow_implicit_invocation: false

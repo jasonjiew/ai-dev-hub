@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | [project-agents.md](project-agents.md) | `<业务仓>/AGENTS.md` | 业务仓速查卡（≤50 行）：技术栈、构建/单测命令、禁区目录与安全护栏 |
 | [frontend-agents.md](frontend-agents.md) | `<前端业务仓>/AGENTS.md` | 前端独立业务仓速查卡模板（≤30 行，仅含通用工程护栏，不编造栈内细节） |
-| [gitlab-mr-template.md](gitlab-mr-template.md) | `<业务仓>/.gitlab/merge_request_templates/Default.md` | GitLab MR 描述模板，对齐 1.2.0 已确认的提交前自查点与真实验证记录 |
+| [gitlab-mr-template.md](gitlab-mr-template.md) | `<业务仓>/.gitlab/merge_request_templates/Default.md` | GitLab MR 描述模板，对齐已确认的提交前自查点与真实验证记录 |
 | [release-checklist.md](release-checklist.md) | 每次发布复制到发布单/变更工单 | 上线前核查最新 HEAD 验证、两阶段库表变更与可执行回滚方案（`C-13` / `C-16` / `C-17`） |
 | [bug-reply-template.md](bug-reply-template.md) | 缺陷单回复「已解决」时直接复制 | 规范填写根因、修复措施、真实修复提交/待提交、源码位置与回归用例（`C-14` / `C-15`） |
 | [handoff-card.md](handoff-card.md) | 跨人/跨会话交接时复制到任务评论或临时交接单 | 记录代码 HEAD、已完成/未完成项、验证状态与阻塞项，不依赖父目录 |
@@ -21,5 +21,5 @@
 | [hcp 业务仓 AGENTS 草稿](../../_work/1.2.0/drafts/hcp-AGENTS.md) | 基于 `project-agents.md` 起草的 `hcp` 单仓样例（28 行，待补齐精确命令后迁入 `hcp` 仓） |
 | [task-facts.json](task-facts.json) | 可选的单任务结构化事实记录模板（供跨排障/故障报告阶段交接参考） |
 | [stack-entry.md](stack-entry.md) | 可选的技术栈差异说明模板（按真实语言/构建差异补充，不替其他端编造经验） |
-| `mobile-agents.md` | 移动端独立业务仓 `AGENTS.md` 模板（仅含通用工程护栏） | 移动端业务仓负责人启用 |
-| `team-rollout-notice.md` | 团队群 5 分钟装包与 2 周双节点试点通知模板 | 技术负责人推广试点 |
+| [mobile-agents.md](mobile-agents.md) | 移动端独立业务仓 `AGENTS.md` 模板，仅含通用工程护栏 |
+| [team-rollout-notice.md](team-rollout-notice.md) | 团队群安装与试点通知模板 |
