@@ -6,7 +6,7 @@
 - **Vue2**：按本仓 Vue CLI/webpack、UI 库、Node 和依赖兼容审查，不套 Vue3/Pinia 代码。
 - **uni-app**：先分 HBuilderX 与 CLI 工程，读取现有 manifest/pages 和目标平台配置；Web 预览不能代替小程序/真机行为。
 - **静态 H5**：沿用现有入口与交付方式，不为无构建工程增加 npm 平台。
-- **验证**：以实际 scripts 区分 typecheck、lint、build、单测、E2E 与人工验收。没有测试脚本不推断有测试；构建成功不代表业务通过。依赖安装按 R-01。
+- **验证**：以实际 scripts 区分 typecheck、lint、build、单测、E2E 与人工验收。没有测试脚本不推断有测试；构建成功不代表业务通过。
 - **人工出口**：按影响检查登录、权限、字典、上传、打印和真实后端交互；页面能打开只证明该入口可打开。跨仓以 [任务契约](../task-contract.md#多仓协同) 关联接口与两端证据。
 
 历史来源见 [S09](../context/stack-survey-evidence.md#s09)，历史卡见 [C07](../validation-cards/stack-adaptation.md#c07)，仅作定位线索。

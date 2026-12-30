@@ -2,7 +2,8 @@
 
 Validates that every skill has valid metadata, negative boundaries (anti-triggers),
 expected manual-only flags, and that routing test cases map cleanly without
-unexpected overlap. Standard library only.
+unexpected overlap. Also rejects Markdown links that leave a skill's own directory
+or point to missing files. Standard library only.
 """
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 FORMAT_VERSION = 1
@@ -32,25 +34,63 @@ def parse_skill(skill_md: Path) -> dict:
         'description': desc_m.group(1).strip(),
         'disable_model_invocation': bool(disable_m and disable_m.group(1).lower() == 'true'),
         'body_lines': len(text[match.end():].splitlines()),
+        'total_lines': len(text.splitlines()),
     }
+
+
+CODE = re.compile(r'^(`{3,}|~{3,}).*?^\1[^\n]*$|`[^`\n]+`', re.S | re.M)
+LINK = re.compile(r'\]\(\s*<?([^)\s>]+)|^\s{0,3}\[[^\]\n]+\]:\s*<?([^\s>]+)', re.M)
+
+
+def check_links(skill_dir: Path) -> list[str]:
+    """Report links that would break once the skill is installed on its own."""
+    skill_dir = skill_dir.resolve()
+    issues = []
+    for md in sorted(skill_dir.rglob('*.md')):
+        where = md.relative_to(skill_dir).as_posix()
+        text = CODE.sub('', md.read_text(encoding='utf-8-sig'))
+        for match in LINK.finditer(text):
+            raw = match.group(1) or match.group(2)
+            if raw.startswith('#') or re.match(r'(?:https?|mailto):', raw, re.I):
+                continue
+            target = (md.parent / unquote(raw.split('#', 1)[0])).resolve()
+            if not target.is_relative_to(skill_dir):
+                issues.append(f'{where}: link leaves the skill directory: {raw} (copy the content into references/)')
+            elif not target.exists():
+                issues.append(f'{where}: link target not found: {raw}')
+    return issues
 
 
 def evaluate_skills(root: Path, cases_path: Path | None = None) -> dict:
     root = root.resolve()
     skills_dir = root / '.agents/skills'
     skills = {}
+    errors: list[str] = []
     for skill_md in sorted(skills_dir.glob('*/SKILL.md')):
         info = parse_skill(skill_md)
-        skills[info['name']] = info
+        name = info['name']
+        if name != skill_md.parent.name:
+            errors.append(f'{skill_md.parent.name}: name must match directory')
+        if name in skills:
+            errors.append(f'{name}: duplicate skill name')
+            continue
+        if info['total_lines'] > 100:
+            errors.append(f'{name}: SKILL.md exceeds 100 lines ({info["total_lines"]})')
+        if not (skill_md.parent / 'agents/openai.yaml').is_file():
+            errors.append(f'{name}: missing agents/openai.yaml')
+        errors.extend(f'{name}: {issue}' for issue in check_links(skill_md.parent))
+        skills[name] = info
 
     cases_file = cases_path or (root / 'workflows/evals/skill-routing-cases.json')
     spec = json.loads(cases_file.read_text(encoding='utf-8-sig'))
-    errors: list[str] = []
     results: list[dict] = []
 
     covered = set()
     for case in spec.get('skills', []):
         name = case['name']
+        if name in covered:
+            errors.append(f'{name}: duplicate routing case')
+            continue
         covered.add(name)
         if name not in skills:
             errors.append(f'{name}: declared in eval cases but missing from .agents/skills')

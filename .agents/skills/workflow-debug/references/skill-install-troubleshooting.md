@@ -23,8 +23,8 @@ stat ~/.agents/skills/pre-commit-self-check 2>/dev/null || true
 diff -rq <ai-dev-hub>/.agents/skills/pre-commit-self-check ~/.agents/skills/pre-commit-self-check
 ```
 
-## 3. 安全更新与卸载红线
+## 3. 安全更新与卸载
 
 - **静态拷贝必须重跑安装**：在 `ai-dev-hub` 执行 `git pull` 只更新源码仓，必须重新执行对应客户端的覆盖拷贝命令，并**新开客户端会话**验证。
 - **严禁整目录 `rm -rf` 用户 Skill 目录**：清空 `~/.claude/skills/` 或 `~/.agents/skills/` 会永久误删同事自建的个人 Skill。
-- **按白名单精准卸载**：仅按 `ai-dev-hub/.agents/skills/` 下的 10 个目录名逐个移除，保留其他个人目录；动手前先 `ls -ld` 预览并检查是否为软链接（`readlink -f`）。
+- **按白名单精准卸载**：仅按 `ai-dev-hub/.agents/skills/` 下的目录名逐个移除，保留其他个人目录；动手前先 `ls -ld` 预览并检查是否为软链接（`readlink -f`）。

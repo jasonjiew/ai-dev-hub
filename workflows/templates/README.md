@@ -12,6 +12,7 @@
 | [release-checklist.md](release-checklist.md) | 每次发布复制到发布单/变更工单 | 上线前核查最新 HEAD 验证、两阶段库表变更与可执行回滚方案（`C-13` / `C-16` / `C-17`） |
 | [bug-reply-template.md](bug-reply-template.md) | 缺陷单回复「已解决」时直接复制 | 规范填写根因、修复措施、真实修复提交/待提交、源码位置与回归用例（`C-14` / `C-15`） |
 | [handoff-card.md](handoff-card.md) | 跨人/跨会话交接时复制到任务评论或临时交接单 | 记录代码 HEAD、已完成/未完成项、验证状态与阻塞项，不依赖父目录 |
+| [experience-enforcement-card.md](experience-enforcement-card.md) | 现有经验卡/缺陷/MR 证据记录 | 重复错误固化为机器可验证防线，保留负责人确认 |
 
 ## 参考草稿与可选结构
 

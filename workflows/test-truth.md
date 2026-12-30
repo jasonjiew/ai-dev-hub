@@ -1,6 +1,6 @@
 # 测试真相
 
-适用于编写测试结论或审查验证证据；范围和状态遵循 [POLICY R-04/R-08/R-10](../POLICY.md)。依据为 [S02](context/stack-survey-evidence.md#s02)，不是所有语言强制使用同一测试框架。
+适用于编写测试结论或审查验证证据；状态只用 `passed`、`failed`、`not-run`、`blocked`、`not-applicable`。依据为 [S02](context/stack-survey-evidence.md#s02)，不是所有语言强制使用同一测试框架。
 
 ## 判定
 
@@ -13,7 +13,7 @@
 
 先从获准的脱敏片段确认 skip / ignore 属性和 Surefire/Failsafe 版本。测试卡显式覆盖 `-DskipTests=false -Dmaven.test.skip=false -Dmaven.test.failure.ignore=false`，保留项目其他必要参数；POM 若字面写死 ignore，这些参数未必覆盖插件配置，仍以实际报告为准。定向用例名必须取真实测试，JUnit4/5/TestNG 按项目选择。（[S02](context/stack-survey-evidence.md#s02)）
 
-`-pl/-am` 会包含未命中用例的依赖模块；分别核对目标模块报告，不把其他模块测试抵作目标测试。构建卡中的 `-DskipTests` / `-Dmaven.test.skip=true` 只能用于明确的打包目标，不作为测试卡。缺制品或旧 Nexus 时按 [遗留前提](repository-entry.md#遗留构建前提) 停止，不用 `mvn install` 绕过 R-01。
+`-pl/-am` 会包含未命中用例的依赖模块；分别核对目标模块报告，不把其他模块测试抵作目标测试。构建卡中的 `-DskipTests` / `-Dmaven.test.skip=true` 只能用于明确的打包目标，不作为测试卡。缺制品或旧 Nexus 时按 [遗留前提](repository-entry.md#遗留构建前提) 停止，不用 `mvn install` 绕过。
 
 ## 可选只读解析器
 

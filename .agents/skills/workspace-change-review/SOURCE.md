@@ -31,3 +31,5 @@
 
 - 2026-10-22：Git 取证参考按宿主 Shell 调用，不再强制经 Bash；原取证脚本保持不变。
 - 2026-12-21：1.2.0 自包含与脱敏改造，移除指向 Skill 目录外的相对链接与内网地址。
+- 2026-12-30：参考 Lauren Tan（poteto）pstack（MIT）的 blast-radius、minimize-reader-load 和 test-behavior-not-implementation 方法，补充关键安全事实、读者负担、负例断言。仅中文独立适配，保留只读与授权边界。https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/README.md
+- 2026-12-30（1.3.0）：按 [blast-radius](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/blast-radius/SKILL.md) 增加五级证据等级与“关键事实”写法；未引入多模型并行。来源固定到提交 `af458a9b16b38f5777f6961c27cd628910380dfa`，许可并入 THIRD_PARTY_LICENSES.md。移除重复的授权说明。

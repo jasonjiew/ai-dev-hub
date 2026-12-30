@@ -22,10 +22,10 @@ Bug 场景可以把文件命名为 `incident-facts.json`。两者结构相同，
 
 | 字段 | 记录什么 |
 | --- | --- |
-| scope / repositories | scope 记录授权出处（用户原话）、允许和禁止的操作。`repositories` 条目只允许 `path / head / base / diff_scope`；每仓的角色、授权出处和禁止操作写入顶层 `extensions.repository_scopes`，以仓库 `path` 为键（每个 `repositories[].path` 一项，`prohibited` 为字符串数组）；检查归属写入 `extensions.check_repositories`（检查 ID → 仓库路径或非空路径数组，联调可属于多个仓）；没有检查的仓须在其 `repository_scopes` 项中写 `no_check_reason`。JSON 本身不是授权凭证（R-02） |
+| scope / repositories | scope 记录授权出处（用户原话）、允许和禁止的操作。`repositories` 条目只允许 `path / head / base / diff_scope`；每仓的角色、授权出处和禁止操作写入顶层 `extensions.repository_scopes`，以仓库 `path` 为键（每个 `repositories[].path` 一项，`prohibited` 为字符串数组）；检查归属写入 `extensions.check_repositories`（检查 ID → 仓库路径或非空路径数组，联调可属于多个仓）；没有检查的仓须在其 `repository_scopes` 项中写 `no_check_reason`。JSON 本身不是授权凭证 |
 | sources / claims | 证据 ID 和定位。每条结论标为 reported、static、runtime 或 hypothesis 之一 |
-| checks | 类型、版本、环境、命令、结果（R-08）、实际用例数、退出码、证据引用。计划执行和实际执行分开记 |
-| delivery | 实现、静态检查、运行验证、部署、客户恢复，分别记状态（R-10）。不涉及的阶段写 `not-applicable` 并说明原因 |
+| checks | 类型、版本、环境、命令、结果、实际用例数、退出码、证据引用。计划执行和实际执行分开记 |
+| delivery | 实现、静态检查、运行验证、部署、客户恢复，分别记状态。不涉及的阶段写 `not-applicable` 并说明原因 |
 | incident | 只在需要故障报告时填写：真实影响、定级、审批、现场版本和事件时间（都要有来源） |
 | todos / artifacts | 待补项、负责人和期限（未知填 null）、产物位置 |
 
@@ -76,7 +76,7 @@ Java 项目额外注意两点：
 4. **完成步骤不等于已验证。** 续接时已勾选的步骤只说明当时做过；验证状态以运行记录为准，且只能由本次获准的执行更新。
 5. **未知版本或格式不冒充。** 事实文件或报告的生产者、格式版本不认识时，按 [框架迭代](framework-evolution.md) 的旧证据约定处理：说明不支持，人工核对，不按当前字段默认值补齐。
 6. **续接后更新记录。** 每次续接写明：读取了哪份事实文件、哪些证据失效、哪些待补项已关闭、本次新增了哪些证据。
-注：`workflow.py validate` 只检查结构与来源引用，不做 ref 比对。`summary` 输出事实文件的 `facts_sha256`；`snapshot --root <父目录> --rule <规则文件>` 记录 POLICY、AGENTS、WORKFLOW 及指定规则的 SHA-256。它只是文件快照，不证明规则已加载或已授权。文件与 Git 摘要可用下述 evidence.py 辅助；未记录的环境、工具、外部依赖和范围完整性仍须人工核对。
+注：`workflow.py validate` 只检查结构与来源引用，不做 ref 比对。`summary` 输出事实文件的 `facts_sha256`；`snapshot --root <父目录> --rule <规则文件>` 记录 AGENTS、WORKFLOW 及指定规则的 SHA-256。它只是文件快照，不证明规则已加载或已授权。文件与 Git 摘要可用下述 evidence.py 辅助；未记录的环境、工具、外部依赖和范围完整性仍须人工核对。
 
 ## 多仓协同
 
@@ -85,7 +85,7 @@ Java 项目额外注意两点：
 1. **先列仓库清单。** 每个仓写明角色（提供方、消费方、共享库、前端或脚本）、目标 ref。其中 `path / head / base / diff_scope` 写入 `repositories`；角色、授权范围和禁止操作写入 `extensions.repository_scopes`，检查归属写入 `extensions.check_repositories`（字段见上表）。
 2. **先定契约。** 写明共享契约的文件或版本（接口文档、错误码、协议字段）以及由哪个仓或谁维护。未确定就写「待确认」，不由某一方单方定义。
 3. **排依赖顺序。** 通常先上线兼容扩展的提供方，再切换消费方，最后移除旧路径。框架只记录顺序与前提；上线和部署由项目人员执行，不触发流水线。
-4. **逐仓记录结果。** 每个仓单独记录实现、静态检查、运行验证、部署、客户恢复的状态（R-10）。测试报告按仓分开，不用一个仓的通过代表其他仓。新任务不手填 `extensions.repository_delivery`：`summary` 从 checks 和 check_repositories 派生逐仓阶段。需要但尚未执行的验证先建立 not-run 检查，避免范围遗漏；无检查的仓必须说明 no_check_reason；未记录的逐仓阶段默认为 not-run，确不适用时在该仓 scope.stage_exemptions 中按阶段写明理由。全局阶段也必须等于派生的逐仓汇总，不能用一个仓的通过覆盖另一仓缺测。旧手填 repository_delivery 仍可读取，须与各仓检查一致且全局阶段等于各仓汇总。汇总规则：失败优先，其次阻塞；不适用为中性，剩余全通过才通过，其余 not-run。每个检查必须映射到声明的仓；真实联调可映射多个仓。
+4. **逐仓记录结果。** 每个仓单独记录实现、静态检查、运行验证、部署、客户恢复的状态。测试报告按仓分开，不用一个仓的通过代表其他仓。新任务不手填 `extensions.repository_delivery`：`summary` 从 checks 和 check_repositories 派生逐仓阶段。需要但尚未执行的验证先建立 not-run 检查，避免范围遗漏；无检查的仓必须说明 no_check_reason；未记录的逐仓阶段默认为 not-run，确不适用时在该仓 scope.stage_exemptions 中按阶段写明理由。全局阶段也必须等于派生的逐仓汇总，不能用一个仓的通过覆盖另一仓缺测。旧手填 repository_delivery 仍可读取，须与各仓检查一致且全局阶段等于各仓汇总。汇总规则：失败优先，其次阻塞；不适用为中性，剩余全通过才通过，其余 not-run。每个检查必须映射到声明的仓；真实联调可映射多个仓。
 5. **模拟与联调分开。** 本地 Mock、沙箱和现场联调各自记录；Mock 通过不写成联调完成。
 6. **缺证据就不写端到端完成。** 任一仓缺运行证据或契约未定，总任务状态只能写到已确认的范围，并列出缺口。
 
@@ -96,7 +96,7 @@ Java 项目额外注意两点：
 先完成并保存事实，再捕获 receipt；receipt 放在捕获范围以外，避免自身摘要循环。目录范围只读取显式 Git 仓中该范围的受跟踪/未忽略文件；被 Git 忽略的报告和配置需逐文件指定。父仓不能代替子仓；凭据、链接目录和隐式嵌套仓拒绝读取。示例中的路径须替换成当前已获准的实际文件：
 
 ```text
-python -B .agents/tools/evidence.py capture --root D:/work/hub --repo api --path api/src --path api/pom.xml --path evidence/tasks/T/task-facts.json --path evidence/tasks/T/report.xml --path POLICY.md --label command="mvn test" --label toolchain="JDK8 Maven3.9" --label environment="local test"
+python -B .agents/tools/evidence.py capture --root D:/work/hub --repo api --path api/src --path api/pom.xml --path evidence/tasks/T/task-facts.json --path evidence/tasks/T/report.xml --label command="mvn test" --label toolchain="JDK8 Maven3.9" --label environment="local test"
 python -B .agents/tools/evidence.py resume evidence/tasks/T/receipt.json --root D:/work/hub --facts D:/work/hub/evidence/tasks/T/task-facts.json --label command="mvn test" --label toolchain="JDK8 Maven3.9" --label environment="local test"
 ```
 

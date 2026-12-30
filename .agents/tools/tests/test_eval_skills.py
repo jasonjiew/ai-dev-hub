@@ -17,9 +17,9 @@ class SkillEvalTests(unittest.TestCase):
     def test_live_repo_skill_eval_passes_with_expected_manual_policy(self):
         report = eval_skills.evaluate_skills(ROOT)
         self.assertTrue(report['ok'], msg=report['errors'])
-        self.assertEqual(10, report['total_skills'])
-        self.assertEqual(['workflow-debug'], report['manual_only_skills'])
-        self.assertEqual(9, len(report['auto_invocable_skills']))
+        self.assertEqual(12, report['total_skills'])
+        self.assertEqual(['verification-skill-builder', 'workflow-debug'], report['manual_only_skills'])
+        self.assertEqual(10, len(report['auto_invocable_skills']))
 
     def test_eval_catches_missing_anti_trigger_and_wrong_invocation_flag(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -40,6 +40,67 @@ class SkillEvalTests(unittest.TestCase):
             self.assertFalse(report['ok'])
             self.assertTrue(any('disable-model-invocation' in e for e in report['errors']))
             self.assertTrue(any('anti-trigger' in e for e in report['errors']))
+
+    def test_same_gate_accepts_good_skill_and_rejects_oversize_and_duplicate_case(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            skill = root / '.agents/skills/demo/SKILL.md'
+            skill.parent.mkdir(parents=True)
+            (skill.parent / 'agents').mkdir()
+            (skill.parent / 'agents/openai.yaml').write_text('interface:\n  display_name: demo\n', encoding='utf-8')
+            good = '---\nname: demo\ndescription: "Run demo task."\n---\nBody\n'
+            skill.write_text(good, encoding='utf-8')
+            cases = root / 'cases.json'
+            case = {'name': 'demo', 'must_mention': ['demo']}
+            cases.write_text(json.dumps({'skills': [case]}), encoding='utf-8')
+            report = eval_skills.evaluate_skills(root, cases)
+            self.assertTrue(report['ok'], msg=report['errors'])
+
+            skill.write_text(good + 'Extra\n' * 100, encoding='utf-8')
+            report = eval_skills.evaluate_skills(root, cases)
+            self.assertFalse(report['ok'])
+            self.assertTrue(any('exceeds 100 lines' in e for e in report['errors']))
+
+            skill.write_text(good, encoding='utf-8')
+            cases.write_text(json.dumps({'skills': [case, case]}), encoding='utf-8')
+            report = eval_skills.evaluate_skills(root, cases)
+            self.assertFalse(report['ok'])
+            self.assertTrue(any('duplicate routing case' in e for e in report['errors']))
+
+    def test_link_gate_accepts_internal_links_and_rejects_escaping_or_missing_targets(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            demo = root / '.agents/skills/demo'
+            (demo / 'agents').mkdir(parents=True)
+            (demo / 'references').mkdir()
+            (demo / 'agents/openai.yaml').write_text('interface:\n  display_name: demo\n', encoding='utf-8')
+            (root / 'outside.md').write_text('outside\n', encoding='utf-8')
+            (demo / 'references/guide.md').write_text('[back](../SKILL.md#top)\n', encoding='utf-8')
+            head = '---\nname: demo\ndescription: "Run demo task."\n---\n'
+            cases = root / 'cases.json'
+            cases.write_text(json.dumps({'skills': [{'name': 'demo', 'must_mention': ['demo']}]}), encoding='utf-8')
+
+            def errors_for(body):
+                (demo / 'SKILL.md').write_text(head + body, encoding='utf-8')
+                return eval_skills.evaluate_skills(root, cases)['errors']
+
+            accepted = [
+                '[guide](references/guide.md) [web](https://example.com/a) [here](#top)\n',
+                '```markdown\n[sample](../../outside.md)\n```\n`[inline](../../outside.md)`\n',
+            ]
+            for body in accepted:
+                self.assertEqual([], errors_for(body), msg=body)
+
+            rejected = {
+                '[out](../../../outside.md)\n': 'leaves the skill directory',
+                '[out]: ../../../outside.md\n': 'leaves the skill directory',
+                '[abs](/etc/hosts)\n': 'leaves the skill directory',
+                '[gone](references/missing.md)\n': 'target not found',
+            }
+            for body, expected in rejected.items():
+                found = errors_for(body)
+                self.assertEqual(1, len(found), msg=body)
+                self.assertIn(expected, found[0])
 
 
 if __name__ == '__main__':

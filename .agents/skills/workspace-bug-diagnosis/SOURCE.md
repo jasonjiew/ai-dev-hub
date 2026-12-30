@@ -11,3 +11,4 @@
 
 - 2026-10-22：明确跨仓调用方必须属于本次获准范围；方法本身不扩大授权。
 - 2026-12-21：1.2.0 自包含改造，内联进仓与验证边界，移除指向 Skill 目录外的相对链接。
+- 2026-12-30（1.3.0）：参考 Lauren Tan（poteto）pstack（MIT，固定提交 `af458a9b16b38f5777f6961c27cd628910380dfa`）的 [attack-the-premise](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-attack-the-premise/SKILL.md)、[fix-root-causes](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-fix-root-causes/SKILL.md)、[why](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/why/SKILL.md) 和 [bug-fix](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode/playbooks/bug-fix.md)，增加复现优先、前提检验、异常状态合法性判断、历史原因与同类排查；移除重复的授权说明，用户要求修复时可直接改。许可见 [新增来源许可](THIRD_PARTY_LICENSES.md)。

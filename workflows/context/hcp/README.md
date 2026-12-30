@@ -17,5 +17,5 @@
 
 ## 已知宿主问题（2026-10）
 
-- 本机透明加密（Esafenet）会加密受信进程写出的源码文件；未被信任的 AI CLI（如 agy）读取这些文件得到密文，表现为 “unsupported mime type application/octet-stream”。此时按 R-06 报告“读不到”，不要猜路径或改读其他目录。需要让 CLI 读真实代码时，由 IT 将该 CLI 加入加密白名单。
+- 本机透明加密（Esafenet）会加密受信进程写出的源码文件；未被信任的 AI CLI（如 agy）读取这些文件得到密文，表现为 “unsupported mime type application/octet-stream”。此时直接报告“读不到”，不要猜路径或改读其他目录。需要让 CLI 读真实代码时，由 IT 将该 CLI 加入加密白名单。
 - 宿主无法执行隔离或权限限制时如实说明，继续遵守本次只读、禁测和范围要求，不把提示词约束称为硬隔离。

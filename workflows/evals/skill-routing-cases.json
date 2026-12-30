@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "description": "Positive/negative trigger & invocation-policy evaluation cases for AI Dev Hub v1.2.0 skills (10 published skills)",
+  "description": "Positive/negative trigger & invocation-policy evaluation cases for AI Dev Hub v1.3.0 skills (12 skills including architecture pilot)",
   "skills": [
     {
       "name": "requirement-intake",
@@ -179,6 +179,46 @@
       ],
       "negative_prompts": [
         "代码改完了，帮我总结一下改了什么"
+      ]
+    },
+    {
+      "name": "architecture-design",
+      "disable_model_invocation": false,
+      "must_mention": [
+        "重大架构设计",
+        "复杂度降低"
+      ],
+      "anti_trigger_markers": [
+        "不替代正式详细设计文档或基于 diff 的代码审查"
+      ],
+      "positive_prompts": [
+        "请先只读比较共用报告核心模块的架构优化方案，降低复杂度且不改变行为",
+        "重新设计跨模块职责边界，比较两种方案"
+      ],
+      "negative_prompts": [
+        "按公司六块模板撰写详细设计说明书",
+        "只读审查当前 MR 的实际 diff",
+        "修正一个按钮文案"
+      ]
+    },
+    {
+      "name": "verification-skill-builder",
+      "disable_model_invocation": true,
+      "must_mention": [
+        "项目验证 Skill",
+        "验证入口"
+      ],
+      "anti_trigger_markers": [
+        "不用于常规单测执行或只读代码审查"
+      ],
+      "positive_prompts": [
+        "请为指定业务仓生成项目验证 Skill，要求正例通过、反例拒绝",
+        "应用改版了，维护一下这个业务仓已有的验证 Skill 和功能地图"
+      ],
+      "negative_prompts": [
+        "运行现有单测",
+        "只读审查这个 MR",
+        "任务完成后总结改动"
       ]
     }
   ]

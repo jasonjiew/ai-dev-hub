@@ -1,0 +1,4 @@
+interface:
+  display_name: "架构设计与收敛"
+  short_description: "基于真实调用链比较架构方案，以可维护性和行为等价证据决策"
+  default_prompt: "使用 $architecture-design，只读梳理目标模块真实职责与调用链，比较最小收敛和重新划分边界两种方案，说明下一次同类需求的变更影响，给出首选及验证办法。"

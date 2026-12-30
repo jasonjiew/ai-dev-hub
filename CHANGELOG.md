@@ -1,5 +1,21 @@
 # 工作流变更记录
 
+## v1.3.0（试用，未发布）— 2026-12-30
+
+- **移除红线与授权约束**：删除 `POLICY.md`、`AGENTS.md` §3，以及各 Skill、模板和 `workflows/` 文档中重复的授权与禁止条款；读写、运行和推送权限由各客户端自身设置决定。保留业务代码检查点（`C-xx`）、正式文档格式规则与 `passed/failed/not-run/blocked` 状态口径。
+- **Bug 诊断**：`workspace-bug-diagnosis` 改为先复现，再查引入历史；连续两次修复无效时回头验证共同前提；修复后排查同类问题。用户要求修复时，定位清楚后直接改并跑回归。
+- **变更审查**：`workspace-change-review` 新增 1–5 级证据等级，每条结论标明依据强度。
+- **验证 Skill**：`verification-skill-builder` 区分生成、维护、交付三种方式，新增功能地图与维护说明。
+- **静态检查**：`eval_skills.py` 新增链接检查，拒绝指向 Skill 目录以外或不存在文件的链接。
+- **来源**：以上方法改编自 `cursor/plugins` 的 `pstack`（MIT），上游链接固定到提交 `af458a9b16b38f5777f6961c27cd628910380dfa`，许可证文本随 Skill 分发。
+- **验证**：`eval_skills.py` 12/12 通过，20 项单测通过；在临时目录按三个客户端路径演练 Bash 与 PowerShell 安装，副本与源文件一致。未测试真实客户端触发和真实业务任务，也未做新旧版本效果对比。
+
+### 架构试点增量（并入 1.3.0）
+
+- 新增 `architecture-design` 和显式调用的 `verification-skill-builder`，共 12 个 Skill；保留独立业务仓及单一发布源定位。
+- 强化变更审查的跨端影响、阅读成本与负例断言；经验卡优先验证代码/类型/静态检查/测试防线，保留既有审批与合规规则；新增行为对照评估模板。
+- 更新路由用例、静态工具和单测。验证：Windows 本地独立只读检查 12/12 Skill 元数据、100 行限制、目录内链接及路由边界均无问题，`git diff --check` 通过；本机 Python 启动报 `getpath` 错误，未执行本地 suite。云端仅用本次静态校验器、测试代码与元数据快照（不含业务代码）实际运行，12/12 静态校验与 3/3 单测通过（含同入口正常/超长/重复路由正反例）。未运行其他测试、实际客户端触发、业务项目运行或三端部署，不声称已发布。
+
 ## v1.2.0 — 2026-12-21
 
 - **定位升级为 Skill 与模板发布源**：移除 `hub-*`、`.trellis/`、`.agents/tools/workflow.py`、`.agents/tools/evidence.py`、`.claude/`、`.agent/` 与 `workflow.workspace.example.json`；重写 `README.md`（含 1.1.x 迁移指南、安全卸载与常见排查）、`AGENTS.md`（24 行）、`WORKFLOW.md`（全流程 Skill 地图）、`POLICY.md`、`CONTRIBUTING.md`（30 行）、`workflows/team-guide.md`、`workflows/architecture.md` 与 `.gitignore`。
